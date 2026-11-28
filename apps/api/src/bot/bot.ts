@@ -37,6 +37,8 @@ export function crearBot(token: string, s: Servicios, opciones: OpcionesBot = {}
   bot.use(async (ctx, next) => {
     if (ctx.chat && ctx.chat.type !== 'private') return;
     if (!ctx.from) return;
+    // La cuenta de DUENO_TELEGRAM_ID queda como dueña con cualquier mensaje (para las demás no consulta la base).
+    await s.asegurarDueno(idDe(ctx), nombreCuentaDe(ctx));
     await next();
   });
 
@@ -50,7 +52,6 @@ export function crearBot(token: string, s: Servicios, opciones: OpcionesBot = {}
   });
 
   bot.command('start', async (ctx) => {
-    await s.asegurarDueno(idDe(ctx), nombreCuentaDe(ctx));
     const codigo = typeof ctx.match === 'string' ? ctx.match.trim() : '';
     if (codigo) return entrarConCodigo(ctx, s, codigo);
     await s.sesiones.terminar(idDe(ctx));

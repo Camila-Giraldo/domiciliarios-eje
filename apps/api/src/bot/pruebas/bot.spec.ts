@@ -344,3 +344,20 @@ describe('bot — reglas del canal', () => {
     expect(faltan).toEqual([]);
   });
 });
+
+describe('bot — dueño de la plataforma', () => {
+  it('la cuenta de DUENO_TELEGRAM_ID ve las opciones de dueño con /menu aunque no haya usado /start', async () => {
+    const anterior = process.env.DUENO_TELEGRAM_ID;
+    process.env.DUENO_TELEGRAM_ID = '900000088';
+    try {
+      const sim = new Simulador(entorno.prisma);
+      await sim.texto('900000088', '/menu');
+      expect(sim.ultimo('900000088').texto).toMatch(/Opciones del dueño de la plataforma/);
+      await sim.texto('900000089', '/menu');
+      expect(sim.ultimo('900000089').texto).not.toMatch(/dueño/);
+    } finally {
+      if (anterior === undefined) delete process.env.DUENO_TELEGRAM_ID;
+      else process.env.DUENO_TELEGRAM_ID = anterior;
+    }
+  });
+});

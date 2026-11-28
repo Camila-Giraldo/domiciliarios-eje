@@ -1,6 +1,6 @@
 /**
  * Textos de las autorizaciones (borrador docs/legal/avisos-de-privacidad.md v0.1, DEC-E36 a DEC-E39, DEC-E77, DEC-E81).
- * Los campos entre corchetes los completa la plataforma antes de operar con datos reales.
+ * Los datos de la plataforma como Responsable vienen de las variables PLATAFORMA_* (ver .env.example).
  */
 
 export const VERSION_TEXTOS = 'v1';
@@ -12,9 +12,20 @@ const DERECHOS =
 
 const EDAD = 'Al aceptar declaras que eres mayor de 18 años; el servicio es solo para mayores de edad.';
 
+/**
+ * Identificación de la plataforma como Responsable (Decreto 1377 art. 12). Se lee del entorno (.env local y Vercel)
+ * para no dejar datos de contacto personales en el repositorio; sin configurar, el texto muestra el campo pendiente.
+ */
+const PLATAFORMA = {
+  razonSocial: process.env.PLATAFORMA_RAZON_SOCIAL?.trim() || '[Razón social de la plataforma]',
+  ciudad: process.env.PLATAFORMA_CIUDAD?.trim() || '[ciudad]',
+  correo: process.env.PLATAFORMA_CORREO_PRIVACIDAD?.trim() || '[correo de privacidad]',
+  telefono: process.env.PLATAFORMA_TELEFONO?.trim() || '[teléfono]',
+};
+
 export const TEXTO_GENERAL_PLATAFORMA =
-  'Tratamiento de tus datos personales. [Razón social de la plataforma], con domicilio en [ciudad], correo [correo de privacidad] ' +
-  'y teléfono [teléfono], es responsable de tus datos. Qué datos: identificador y nombre de tu cuenta de Telegram, el teléfono que ' +
+  `Tratamiento de tus datos personales. ${PLATAFORMA.razonSocial}, con domicilio en ${PLATAFORMA.ciudad}, correo ${PLATAFORMA.correo} ` +
+  `y teléfono ${PLATAFORMA.telefono}, es responsable de tus datos. Qué datos: identificador y nombre de tu cuenta de Telegram, el teléfono que ` +
   'compartas con el botón de Telegram y los datos que registres en la plataforma. Para qué: crear y administrar tu cuenta, verificar ' +
   'tu identidad, gestionar tu vinculación y enviarte avisos del servicio. No los usamos para publicidad ni los vendemos. ' +
   `${DERECHOS} Cuánto tiempo: mientras dure tu relación con la plataforma y 1 año después (DEC-E87). ${EDAD}`;
