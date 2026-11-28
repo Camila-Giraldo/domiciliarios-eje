@@ -29,8 +29,9 @@ S2 (hecho por el asistente) diseñó 19 TC (TC-148 a TC-166) en qa/casos/TC-segu
 
 | TC | AC | Resultado esperado | Origen del dato | Propuesta de S2 | Decisión humana | Estado |
 |---|---|---|---|---|---|---|
-| TC-155 | SPEC-006/AC-057 | Alertas de señal perdida | RF-056 no dice si la alerta se repite cada minuto | Una alerta por interrupción al personal y un aviso al domiciliario para que reactive su ubicación |  | pendiente |
-| TC-156 | SPEC-006/AC-058 | Señal recuperada | AC-058 solo dice que se reanuda | Además se avisa al personal que la señal volvió |  | pendiente |
-| TC-158 | SPEC-006/AC-070 | Versión del consentimiento de ubicación | AC-070 habla de «la versión que incluye la cláusula» | Se exige v1 o posterior (v1 ya incluye la difusión en chats y el envío al servicio de mapas) |  | pendiente |
-| TC-164 | SPEC-004/AC-025 | «Ver estado» con varios negocios | AC-025 trata un solo negocio | La respuesta se agrupa por negocio y cada negocio aplica su opción |  | pendiente |
+| TC-155 | SPEC-006/AC-057 | Alertas de señal perdida | RF-056 no dice si la alerta se repite cada minuto | Una alerta por interrupción al personal y un aviso al domiciliario para que reactive su ubicación | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-156 | SPEC-006/AC-058 | Señal recuperada | AC-058 solo dice que se reanuda | Además se avisa al personal que la señal volvió | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-158 | SPEC-006/AC-070 | Versión del consentimiento de ubicación | AC-070 habla de «la versión que incluye la cláusula» | Se exige v1 o posterior (v1 ya incluye la difusión en chats y el envío al servicio de mapas) | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-164 | SPEC-004/AC-025 | «Ver estado» con varios negocios | AC-025 trata un solo negocio | La respuesta se agrupa por negocio y cada negocio aplica su opción | Aprobada por Camila (2026-11-28) | aprobado |
 
+Camila aprobó el 2026-11-28 los 19 casos del incremento 3 y las cuatro propuestas de S2.

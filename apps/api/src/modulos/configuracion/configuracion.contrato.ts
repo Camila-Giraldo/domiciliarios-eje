@@ -3,7 +3,7 @@
  * El contrato se escribió en S3; la implementación la hizo el asistente sin cambiar firmas ni códigos.
  */
 import { EstadoPedido, PrismaClient, TipoFormaPago } from '@prisma/client';
-import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
+import { NoImplementado, Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { esDueno, esPersonal, personalDe, rolEn } from '../../comunes/acceso';
 import { numeroPedido } from '../../comunes/pedido-estado';
 import { enColombia, fallo, minutosDe, normalizar, ok, okVacio, vacio } from '../../comunes/util';
@@ -352,5 +352,10 @@ export class ConfiguracionServicio {
   async admitePedidos(negocioId: string): Promise<boolean> {
     const n = await this.prisma.negocio.findUnique({ where: { id: negocioId } });
     return !!n && n.activo && n.estadoSuscripcion === 'AL_DIA';
+  }
+
+  /** SPEC-002 RF-022, AC-023 (incremento 3): activa o desactiva «ver estado» para los clientes, con confirmación. */
+  async configurarConsultaEstado(actorTelegramId: string, negocioId: string, activa: boolean, confirmacion: { confirmado: boolean }): Promise<Resultado> {
+    throw new NoImplementado('ConfiguracionServicio.configurarConsultaEstado');
   }
 }

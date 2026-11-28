@@ -1,0 +1,86 @@
+$ npx jest src/modulos/pedidos/pruebas
+código 1
+
+FAIL src/modulos/pedidos/pruebas/ver-estado.spec.ts (14.619 s)
+  ● pedidos — «ver estado» (SPEC-004 REQ-013) › AC-022 / TC-162: con la consulta activa muestra el estado y el resumen del pedido
+
+    NoImplementado: No implementado: PedidosServicio.verEstado
+
+    [0m [90m 401 |[39m [90m   */[39m
+     [90m 402 |[39m   [36masync[39m verEstado(clienteTelegramId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mEstadoPorNegocio[39m[][33m>>[39m {
+    [31m[1m>[22m[39m[90m 403 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.verEstado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 404 |[39m   }
+     [90m 405 |[39m }
+     [90m 406 |[39m[0m
+
+      at PedidosServicio.verEstado (modulos/pedidos/pedidos.contrato.ts:403:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/ver-estado.spec.ts:62:30)
+
+  ● pedidos — «ver estado» (SPEC-004 REQ-013) › AC-023 / TC-163: con la consulta inactiva informa que no está activa y no muestra el pedido
+
+    NoImplementado: No implementado: PedidosServicio.verEstado
+
+    [0m [90m 401 |[39m [90m   */[39m
+     [90m 402 |[39m   [36masync[39m verEstado(clienteTelegramId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mEstadoPorNegocio[39m[][33m>>[39m {
+    [31m[1m>[22m[39m[90m 403 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.verEstado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 404 |[39m   }
+     [90m 405 |[39m }
+     [90m 406 |[39m[0m
+
+      at PedidosServicio.verEstado (modulos/pedidos/pedidos.contrato.ts:403:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/ver-estado.spec.ts:75:30)
+
+  ● pedidos — «ver estado» (SPEC-004 REQ-013) › AC-025 / TC-164: lista todos los pedidos activos por negocio, sin los terminados; cada negocio aplica su opción
+
+    NoImplementado: No implementado: PedidosServicio.verEstado
+
+    [0m [90m 401 |[39m [90m   */[39m
+     [90m 402 |[39m   [36masync[39m verEstado(clienteTelegramId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mEstadoPorNegocio[39m[][33m>>[39m {
+    [31m[1m>[22m[39m[90m 403 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.verEstado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 404 |[39m   }
+     [90m 405 |[39m }
+     [90m 406 |[39m[0m
+
+      at PedidosServicio.verEstado (modulos/pedidos/pedidos.contrato.ts:403:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/ver-estado.spec.ts:87:33)
+
+  ● pedidos — «ver estado» (SPEC-004 REQ-013) › sin pedidos activos la respuesta viene vacía
+
+    NoImplementado: No implementado: PedidosServicio.verEstado
+
+    [0m [90m 401 |[39m [90m   */[39m
+     [90m 402 |[39m   [36masync[39m verEstado(clienteTelegramId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mEstadoPorNegocio[39m[][33m>>[39m {
+    [31m[1m>[22m[39m[90m 403 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.verEstado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 404 |[39m   }
+     [90m 405 |[39m }
+     [90m 406 |[39m[0m
+
+      at PedidosServicio.verEstado (modulos/pedidos/pedidos.contrato.ts:403:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/ver-estado.spec.ts:97:48)
+
+  ● configuracion — parámetro de «ver estado» (SPEC-002 REQ-014) › AC-023 / TC-165: el administrador lo cambia con confirmación; el empleado no puede
+
+    NoImplementado: No implementado: ConfiguracionServicio.configurarConsultaEstado
+
+    [0m [90m 357 |[39m   [90m/** SPEC-002 RF-022, AC-023 (incremento 3): activa o desactiva «ver estado» para los clientes, con confirmación. */[39m
+     [90m 358 |[39m   [36masync[39m configurarConsultaEstado(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m activa[33m:[39m boolean[33m,[39m confirmacion[33m:[39m { confirmado[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 359 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.configurarConsultaEstado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 360 |[39m   }
+     [90m 361 |[39m }
+     [90m 362 |[39m[0m
+
+      at ConfiguracionServicio.configurarConsultaEstado (modulos/configuracion/configuracion.contrato.ts:359:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/ver-estado.spec.ts:106:36)
+
+PASS src/modulos/pedidos/pruebas/integracion.spec.ts (22.852 s)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       5 failed, 26 passed, 31 total
+Snapshots:   0 total
+Time:        23.452 s
+Ran all test suites matching /src\\modulos\\pedidos\\pruebas/i.

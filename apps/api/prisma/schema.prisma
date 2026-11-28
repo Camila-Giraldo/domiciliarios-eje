@@ -257,6 +257,11 @@ model Pedido {
   puntoEntregaLng         Float?
   formaPagoId             String?
   origen                  String       @default("BOT_CLIENTE")
+  telefonoContacto        String?      // pedidos registrados por el negocio (SPEC-009); define a quién avisar (DEC-E93)
+  senalPerdidaEn          DateTime?    // señal de ubicación interrumpida (SPEC-006 RF-056)
+  senalUltimaLat          Float?
+  senalUltimaLng          Float?
+  senalUltimaEn           DateTime?
   cobradoConfirmado       Boolean      @default(false)
   motivoCancelacion       String?
   canceladoPor            String?
@@ -451,4 +456,15 @@ model TramitePrivacidad {
 
   @@index([negocioId, estado])
   @@index([titularTelegramId])
+}
+
+/// Mensaje de ubicación en tiempo real enviado a un chat por un pedido «en camino» (SPEC-006 RF-062, ADR-005).
+model MensajeUbicacionChat {
+  id             String  @id @default(uuid())
+  pedidoId       String
+  chatTelegramId String
+  messageId      Int
+  activo         Boolean @default(true)
+
+  @@index([pedidoId, activo])
 }

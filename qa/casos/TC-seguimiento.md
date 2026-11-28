@@ -216,7 +216,7 @@ Origen del oráculo: CONFIRMADO (proyecto.json, datos sensibles; contexto 3.3)
 
 # Incremento 3 (seguimiento visual y en los chats)
 
-Diseñados por S2 (realizado por el asistente Claude Code con el prompt y los skills del agente S2, por decisión de Camila) el 2026-11-28; pendientes de su aprobación.
+Diseñados por S2 (realizado por el asistente Claude Code con el prompt y los skills del agente S2, por decisión de Camila) el 2026-11-28; aprobados por Camila el 2026-11-28.
 Alcance: SPEC-006/REQ-011 (AC-059 a AC-063, AC-068 y el enlace al mapa de AC-051, DEC-E101) y SPEC-006/REQ-012 (AC-057, AC-058, AC-069 a AC-073). Decisiones: DEC-E73, DEC-E93, DEC-E95, DEC-E116.
 Datos sintéticos: negocio N1 con administrador A1 (900000002), empleado E1 (900000021), domiciliarios D1 (900000011) y D2 (900000012); clientes C1 (900000031, +57 300 000 0031) y C2 (900000032) de N1; negocio N2 con administrador A2 (900000003). Punto de entrega 5.0700,-75.5100; ubicación sintética del domiciliario 5.0680,-75.5170. Reloj: 2026-12-01 10:00 (Colombia).
 Los pedidos registrados por el negocio (AC-071, AC-072) se crean directamente en la base con origen «REGISTRADO_NEGOCIO» y un teléfono de contacto: el registro por el negocio es del incremento 4 (SPEC-009).

@@ -552,7 +552,7 @@ Origen del oráculo: CONFIRMADO (proyecto.json, datos sensibles; contexto 3.3)
 
 # Incremento 3 («ver estado» y su parámetro)
 
-Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; pendientes de la aprobación de Camila.
+Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; aprobados por Camila el 2026-11-28.
 Alcance: SPEC-004/REQ-013 (AC-022, AC-023, AC-025) y SPEC-002/REQ-014 (AC-023, AC-024). Decisiones: DEC-E68, DEC-E100.
 
 ## TC-162. SPEC-004/AC-022 («ver estado» habilitado)

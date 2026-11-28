@@ -4,7 +4,7 @@
  * El contrato se escribió en S3; la implementación la hizo el asistente sin cambiar firmas ni códigos.
  */
 import { PrismaClient } from '@prisma/client';
-import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
+import { NoImplementado, Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { personalDe } from '../../comunes/acceso';
 import { ESTADOS_FINALES, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
 import { MINUTO_MS, fallo, formatoPesos, ok, vacio } from '../../comunes/util';
@@ -35,13 +35,87 @@ const NOMBRES_NOVEDAD: Record<TipoNovedad, string> = {
   OTRO: 'otro motivo',
 };
 
+/**
+ * Puerto de mensajes de ubicación en tiempo real en Telegram (ADR-005: sendLocation con live_period,
+ * editMessageLiveLocation y stopMessageLiveLocation). En pruebas se reemplaza por un espía.
+ */
+export interface UbicacionesChat {
+  /** Envía el mensaje de ubicación en vivo; devuelve su message_id, o null si no se pudo enviar. */
+  iniciar(chatTelegramId: string, lat: number, lng: number): Promise<number | null>;
+  actualizar(chatTelegramId: string, messageId: number, lat: number, lng: number): Promise<void>;
+  detener(chatTelegramId: string, messageId: number): Promise<void>;
+}
+
+/** Sin canal de chat (por ejemplo, en pruebas del incremento 1): no envía nada. */
+export const SIN_UBICACIONES_CHAT: UbicacionesChat = {
+  iniciar: async () => null,
+  actualizar: async () => undefined,
+  detener: async () => undefined,
+};
+
+export interface Punto {
+  lat: number;
+  lng: number;
+}
+
+/** Lo que ve el cliente (o el personal) de un pedido en la Mini App (RF-057, BR-023). */
+export interface VistaSeguimiento {
+  pedidoId: string;
+  numero: string;
+  estado: string;
+  /** true en «entregado», «con novedad», «cancelado» o «rechazado»: el mapa se inhabilita (AC-060). */
+  finalizado: boolean;
+  /** Solo en «en camino». */
+  domiciliario?: Punto & { recibidaEn: Date; senalInterrumpida: boolean };
+  /** Solo en «en camino». */
+  entrega?: Punto;
+}
+
+/** Vista de monitoreo del negocio (RF-058). */
+export interface DomiciliarioEnRuta {
+  nombreCuenta: string;
+  pedidoId: string;
+  numero: string;
+  posicion: (Punto & { recibidaEn: Date }) | null;
+  senalInterrumpida: boolean;
+}
+
 export class SeguimientoServicio {
   constructor(
     protected readonly prisma: PrismaClient,
     protected readonly notificador: Notificador,
     protected readonly reloj: Reloj,
     protected readonly registro: Registro,
+    protected readonly ubicaciones: UbicacionesChat = SIN_UBICACIONES_CHAT,
   ) {}
+
+  /** RF-057, AC-059 a AC-061: seguimiento de un pedido para su cliente (o el personal de su negocio). */
+  async seguimientoPedido(actorTelegramId: string, pedidoId: string): Promise<Resultado<VistaSeguimiento>> {
+    throw new NoImplementado('SeguimientoServicio.seguimientoPedido');
+  }
+
+  /** RF-058, AC-062, AC-063: domiciliarios del negocio con pedidos «en camino». */
+  async monitoreo(actorTelegramId: string, negocioId: string): Promise<Resultado<DomiciliarioEnRuta[]>> {
+    throw new NoImplementado('SeguimientoServicio.monitoreo');
+  }
+
+  /** RF-061, AC-068: origen (su posición en vivo) y destino (punto de entrega) para dibujar la ruta. */
+  async rutaDomiciliario(domiciliarioTelegramId: string, pedidoId: string): Promise<Resultado<{ origen: Punto & { recibidaEn: Date }; destino: Punto }>> {
+    throw new NoImplementado('SeguimientoServicio.rutaDomiciliario');
+  }
+
+  /** RF-056, AC-057, AC-073: la llama el cron de cada minuto. Devuelve cuántas interrupciones nuevas registró. */
+  async revisarSenal(): Promise<number> {
+    throw new NoImplementado('SeguimientoServicio.revisarSenal');
+  }
+
+  /** AC-070: el domiciliario acepta el texto vigente del uso de su ubicación. */
+  async aceptarConsentimientoUbicacion(
+    domiciliarioTelegramId: string,
+    aceptacion: { leyoTextoCompleto: boolean; mayorDeEdad: boolean; aceptaTratamiento: boolean; versionTexto: string },
+  ): Promise<Resultado> {
+    throw new NoImplementado('SeguimientoServicio.aceptarConsentimientoUbicacion');
+  }
 
   /** Entrada del webhook: una ubicación del domiciliario. enVivo = mensaje con live_period de Telegram. */
   async recibirUbicacion(domiciliarioTelegramId: string, ubicacion: { lat: number; lng: number; enVivo: boolean }): Promise<void> {

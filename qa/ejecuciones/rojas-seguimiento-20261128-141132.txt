@@ -1,0 +1,286 @@
+$ npx jest src/modulos/seguimiento/pruebas
+código 1
+
+PASS src/modulos/seguimiento/pruebas/integracion.spec.ts (13.885 s)
+FAIL src/modulos/seguimiento/pruebas/incremento3.spec.ts (15.204 s)
+  ● seguimiento — mapa de la Mini App (REQ-011) › AC-051 / TC-148: el aviso «en camino» al cliente lleva el pedido para abrir su mapa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 4
+
+      Array [
+    -   ObjectContaining {
+    -     "datos": ObjectContaining {
+    -       "pedidoId": "449db817-32f7-408e-a021-dee07fb69df3",
+    +   Object {
+    +     "datos": Object {
+    +       "pedido": "449DB8",
+          },
+          "plantilla": "pedido_en_camino",
+    +     "telegramId": "900000031",
+        },
+      ]
+
+    [0m [90m 108 |[39m     [36mawait[39m ctx[33m.[39mservicio[33m.[39mrecibirUbicacion([33mD1[39m[33m,[39m { [33m...[39m[33mPOS_D1[39m[33m,[39m enVivo[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m 109 |[39m     expect([36mawait[39m ctx[33m.[39mservicio[33m.[39miniciarRecorrido([33mD1[39m[33m,[39m p1[33m.[39mid[33m,[39m [36mtrue[39m))[33m.[39mtoMatchObject({ ok[33m:[39m [36mtrue[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 110 |[39m     expect(ctx[33m.[39mnotificador[33m.[39mpara([33mC1[39m))[33m.[39mtoEqual([expect[33m.[39mobjectContaining({ plantilla[33m:[39m [32m'pedido_en_camino'[39m[33m,[39m datos[33m:[39m expect[33m.[39mobjectContaining({ pedidoId[33m:[39m p1[33m.[39mid }) })])[33m;[39m
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 111 |[39m   })[33m;[39m
+     [90m 112 |[39m
+     [90m 113 |[39m   it([32m'AC-059 / TC-149: el cliente ve solo la posición de su domiciliario y su punto de entrega'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:110:38)
+
+  ● seguimiento — mapa de la Mini App (REQ-011) › AC-059 / TC-149: el cliente ve solo la posición de su domiciliario y su punto de entrega
+
+    NoImplementado: No implementado: SeguimientoServicio.seguimientoPedido
+
+    [0m [90m 92 |[39m   [90m/** RF-057, AC-059 a AC-061: seguimiento de un pedido para su cliente (o el personal de su negocio). */[39m
+     [90m 93 |[39m   [36masync[39m seguimientoPedido(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mVistaSeguimiento[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 94 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.seguimientoPedido'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 95 |[39m   }
+     [90m 96 |[39m
+     [90m 97 |[39m   [90m/** RF-058, AC-062, AC-063: domiciliarios del negocio con pedidos «en camino». */[39m[0m
+
+      at SeguimientoServicio.seguimientoPedido (modulos/seguimiento/seguimiento.contrato.ts:94:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:120:34)
+
+  ● seguimiento — mapa de la Mini App (REQ-011) › AC-060 / TC-150: antes de «en camino» y en estados finales no hay posición; al finalizar se indica
+
+    NoImplementado: No implementado: SeguimientoServicio.seguimientoPedido
+
+    [0m [90m 92 |[39m   [90m/** RF-057, AC-059 a AC-061: seguimiento de un pedido para su cliente (o el personal de su negocio). */[39m
+     [90m 93 |[39m   [36masync[39m seguimientoPedido(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mVistaSeguimiento[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 94 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.seguimientoPedido'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 95 |[39m   }
+     [90m 96 |[39m
+     [90m 97 |[39m   [90m/** RF-058, AC-062, AC-063: domiciliarios del negocio con pedidos «en camino». */[39m[0m
+
+      at SeguimientoServicio.seguimientoPedido (modulos/seguimiento/seguimiento.contrato.ts:94:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:137:38)
+
+  ● seguimiento — mapa de la Mini App (REQ-011) › AC-061 / TC-151: el cliente no ve el pedido de otro cliente ni de otro negocio
+
+    NoImplementado: No implementado: SeguimientoServicio.seguimientoPedido
+
+    [0m [90m 92 |[39m   [90m/** RF-057, AC-059 a AC-061: seguimiento de un pedido para su cliente (o el personal de su negocio). */[39m
+     [90m 93 |[39m   [36masync[39m seguimientoPedido(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mVistaSeguimiento[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 94 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.seguimientoPedido'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 95 |[39m   }
+     [90m 96 |[39m
+     [90m 97 |[39m   [90m/** RF-058, AC-062, AC-063: domiciliarios del negocio con pedidos «en camino». */[39m[0m
+
+      at SeguimientoServicio.seguimientoPedido (modulos/seguimiento/seguimiento.contrato.ts:94:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:156:36)
+
+  ● seguimiento — mapa de la Mini App (REQ-011) › AC-062 / TC-152: el administrador y el empleado ven a todos sus domiciliarios en ruta, no a los de otro negocio
+
+    NoImplementado: No implementado: SeguimientoServicio.monitoreo
+
+    [0m [90m  97 |[39m   [90m/** RF-058, AC-062, AC-063: domiciliarios del negocio con pedidos «en camino». */[39m
+     [90m  98 |[39m   [36masync[39m monitoreo(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mDomiciliarioEnRuta[39m[][33m>>[39m {
+    [31m[1m>[22m[39m[90m  99 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.monitoreo'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 100 |[39m   }
+     [90m 101 |[39m
+     [90m 102 |[39m   [90m/** RF-061, AC-068: origen (su posición en vivo) y destino (punto de entrega) para dibujar la ruta. */[39m[0m
+
+      at SeguimientoServicio.monitoreo (modulos/seguimiento/seguimiento.contrato.ts:99:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:171:36)
+
+  ● seguimiento — mapa de la Mini App (REQ-011) › AC-063 / TC-153: domiciliario, cliente y administrador de otro negocio no ven el monitoreo
+
+    NoImplementado: No implementado: SeguimientoServicio.monitoreo
+
+    [0m [90m  97 |[39m   [90m/** RF-058, AC-062, AC-063: domiciliarios del negocio con pedidos «en camino». */[39m
+     [90m  98 |[39m   [36masync[39m monitoreo(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mDomiciliarioEnRuta[39m[][33m>>[39m {
+    [31m[1m>[22m[39m[90m  99 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.monitoreo'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 100 |[39m   }
+     [90m 101 |[39m
+     [90m 102 |[39m   [90m/** RF-061, AC-068: origen (su posición en vivo) y destino (punto de entrega) para dibujar la ruta. */[39m[0m
+
+      at SeguimientoServicio.monitoreo (modulos/seguimiento/seguimiento.contrato.ts:99:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:184:33)
+
+  ● seguimiento — mapa de la Mini App (REQ-011) › AC-068 / TC-154: el domiciliario recibe su posición como origen y el punto de entrega como destino
+
+    NoImplementado: No implementado: SeguimientoServicio.rutaDomiciliario
+
+    [0m [90m 102 |[39m   [90m/** RF-061, AC-068: origen (su posición en vivo) y destino (punto de entrega) para dibujar la ruta. */[39m
+     [90m 103 |[39m   [36masync[39m rutaDomiciliario(domiciliarioTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ origen[33m:[39m [33mPunto[39m [33m&[39m { recibidaEn[33m:[39m [33mDate[39m }[33m;[39m destino[33m:[39m [33mPunto[39m }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 104 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.rutaDomiciliario'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 105 |[39m   }
+     [90m 106 |[39m
+     [90m 107 |[39m   [90m/** RF-056, AC-057, AC-073: la llama el cron de cada minuto. Devuelve cuántas interrupciones nuevas registró. */[39m[0m
+
+      at SeguimientoServicio.rutaDomiciliario (modulos/seguimiento/seguimiento.contrato.ts:104:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:194:31)
+
+  ● seguimiento — chats y señal (REQ-012) › AC-057 y AC-073 / TC-155: a 1:59 no hay alerta; a los 2 minutos se registra, se avisa una vez y se puede entregar
+
+    NoImplementado: No implementado: SeguimientoServicio.revisarSenal
+
+    [0m [90m 107 |[39m   [90m/** RF-056, AC-057, AC-073: la llama el cron de cada minuto. Devuelve cuántas interrupciones nuevas registró. */[39m
+     [90m 108 |[39m   [36masync[39m revisarSenal()[33m:[39m [33mPromise[39m[33m<[39m[33mnumber[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 109 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.revisarSenal'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 110 |[39m   }
+     [90m 111 |[39m
+     [90m 112 |[39m   [90m/** AC-070: el domiciliario acepta el texto vigente del uso de su ubicación. */[39m[0m
+
+      at SeguimientoServicio.revisarSenal (modulos/seguimiento/seguimiento.contrato.ts:109:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:209:31)
+
+  ● seguimiento — chats y señal (REQ-012) › AC-058 / TC-156: al reactivar la ubicación se borra la interrupción, se actualizan los chats y se avisa al personal
+
+    NoImplementado: No implementado: SeguimientoServicio.revisarSenal
+
+    [0m [90m 107 |[39m   [90m/** RF-056, AC-057, AC-073: la llama el cron de cada minuto. Devuelve cuántas interrupciones nuevas registró. */[39m
+     [90m 108 |[39m   [36masync[39m revisarSenal()[33m:[39m [33mPromise[39m[33m<[39m[33mnumber[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 109 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.revisarSenal'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 110 |[39m   }
+     [90m 111 |[39m
+     [90m 112 |[39m   [90m/** AC-070: el domiciliario acepta el texto vigente del uso de su ubicación. */[39m[0m
+
+      at SeguimientoServicio.revisarSenal (modulos/seguimiento/seguimiento.contrato.ts:109:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:234:24)
+
+  ● seguimiento — chats y señal (REQ-012) › AC-069 / TC-157: la ubicación en vivo llega a cliente, administrador y empleado; se actualiza y se detiene al entregar
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 1
+
+    - Array [
+    -   "900000002",
+    -   "900000021",
+    -   "900000031",
+    - ]
+    + Array []
+
+    [0m [90m 248 |[39m     [36mawait[39m ctx[33m.[39mservicio[33m.[39mrecibirUbicacion([33mD1[39m[33m,[39m { [33m...[39m[33mPOS_D1[39m[33m,[39m enVivo[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m 249 |[39m     [36mawait[39m ctx[33m.[39mservicio[33m.[39miniciarRecorrido([33mD1[39m[33m,[39m p1[33m.[39mid[33m,[39m [36mtrue[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 250 |[39m     expect(ctx[33m.[39mubicaciones[33m.[39mchats([32m'iniciar'[39m))[33m.[39mtoEqual([n1[33m.[39madmin[33m,[39m [33mE1[39m[33m,[39m [33mC1[39m][33m.[39msort())[33m;[39m
+     [90m     |[39m                                              [31m[1m^[22m[39m
+     [90m 251 |[39m     expect(ctx[33m.[39mubicaciones[33m.[39mllamadas[33m.[39mfilter((l) [33m=>[39m l[33m.[39maccion [33m===[39m [32m'iniciar'[39m)[33m.[39mevery((l) [33m=>[39m l[33m.[39mlat [33m===[39m [33mPOS_D1[39m[33m.[39mlat [33m&&[39m l[33m.[39mlng [33m===[39m [33mPOS_D1[39m[33m.[39mlng))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 252 |[39m     [36mawait[39m ctx[33m.[39mservicio[33m.[39mrecibirUbicacion([33mD1[39m[33m,[39m { lat[33m:[39m [35m5.0685[39m[33m,[39m lng[33m:[39m [33m-[39m[35m75.515[39m[33m,[39m enVivo[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m 253 |[39m     [36mawait[39m ctx[33m.[39mservicio[33m.[39mrecibirUbicacion([33mD1[39m[33m,[39m { lat[33m:[39m [35m5.069[39m[33m,[39m lng[33m:[39m [33m-[39m[35m75.513[39m[33m,[39m enVivo[33m:[39m [36mtrue[39m })[33m;[39m[0m
+
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:250:46)
+
+  ● seguimiento — chats y señal (REQ-012) › AC-070 / TC-158: con un consentimiento de ubicación anterior a v1 no sale hasta aceptar el texto vigente
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 1
+
+      Object {
+    -   "error": "CONSENTIMIENTO_REQUERIDO",
+    -   "ok": false,
+    +   "ok": true,
+      }
+
+    [0m [90m 267 |[39m     [36mawait[39m ctx[33m.[39mservicio[33m.[39mrecibirUbicacion([33mD1[39m[33m,[39m { [33m...[39m[33mPOS_D1[39m[33m,[39m enVivo[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m 268 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m ctx[33m.[39mservicio[33m.[39miniciarRecorrido([33mD1[39m[33m,[39m p1[33m.[39mid[33m,[39m [36mtrue[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 269 |[39m     expect(r)[33m.[39mtoMatchObject({ ok[33m:[39m [36mfalse[39m[33m,[39m error[33m:[39m [33mErrorSeguimiento[39m[33m.[39m[33mCONSENTIMIENTO_REQUERIDO[39m })[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 270 |[39m     [36mif[39m ([33m![39mr[33m.[39mok) expect(r[33m.[39mmensaje)[33m.[39mtoMatch([35m/Uso de tu ubicación[\s\S]*mayor de 18 años/[39m)[33m;[39m
+     [90m 271 |[39m     expect(([36mawait[39m ctx[33m.[39mservicio[33m.[39maceptarConsentimientoUbicacion([33mD1[39m[33m,[39m { leyoTextoCompleto[33m:[39m [36mtrue[39m[33m,[39m mayorDeEdad[33m:[39m [36mtrue[39m[33m,[39m aceptaTratamiento[33m:[39m [36mtrue[39m[33m,[39m versionTexto[33m:[39m [32m'v1'[39m }))[33m.[39mok)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 272 |[39m     [36mconst[39m vigente [33m=[39m [36mawait[39m entorno[33m.[39mprisma[33m.[39mautorizacionDatos[33m.[39mfindFirstOrThrow({ where[33m:[39m { tipo[33m:[39m [32m'UBICACION_DOMICILIARIO'[39m[33m,[39m version[33m:[39m [32m'v1'[39m[33m,[39m usuario[33m:[39m { telegramId[33m:[39m [33mD1[39m } } })[33m;[39m[0m
+
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:269:15)
+
+  ● seguimiento — chats y señal (REQ-012) › AC-071 / TC-159: un pedido del negocio cuyo teléfono no es de un cliente solo avisa al personal
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 1
+
+    - Array [
+    -   "900000002",
+    -   "900000021",
+    - ]
+    + Array []
+
+    [0m [90m 283 |[39m     expect([36mawait[39m ctx[33m.[39mservicio[33m.[39miniciarRecorrido([33mD1[39m[33m,[39m p4[33m.[39mid[33m,[39m [36mtrue[39m))[33m.[39mtoMatchObject({ ok[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m 284 |[39m     [36mawait[39m ctx[33m.[39mservicio[33m.[39mrecibirUbicacion([33mD1[39m[33m,[39m { lat[33m:[39m [35m5.0685[39m[33m,[39m lng[33m:[39m [33m-[39m[35m75.515[39m[33m,[39m enVivo[33m:[39m [36mtrue[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 285 |[39m     expect(ctx[33m.[39mubicaciones[33m.[39mchats([32m'iniciar'[39m))[33m.[39mtoEqual([n1[33m.[39madmin[33m,[39m [33mE1[39m][33m.[39msort())[33m;[39m
+     [90m     |[39m                                              [31m[1m^[22m[39m
+     [90m 286 |[39m     expect(ctx[33m.[39mubicaciones[33m.[39mchats([32m'actualizar'[39m))[33m.[39mtoEqual([n1[33m.[39madmin[33m,[39m [33mE1[39m][33m.[39msort())[33m;[39m
+     [90m 287 |[39m     [36mfor[39m ([36mconst[39m cliente [36mof[39m [[33mC1[39m[33m,[39m [33mC2[39m[33m,[39m [33mC3[39m]) expect(ctx[33m.[39mnotificador[33m.[39mpara(cliente))[33m.[39mtoHaveLength([35m0[39m)[33m;[39m
+     [90m 288 |[39m   })[33m;[39m[0m
+
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:285:46)
+
+  ● seguimiento — chats y señal (REQ-012) › AC-072 / TC-160: un pedido del negocio con el teléfono de un cliente de ese negocio le avisa como en un pedido del bot
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 1
+
+    - Array [
+    -   "900000002",
+    -   "900000021",
+    -   "900000031",
+    - ]
+    + Array []
+
+    [0m [90m 294 |[39m     [36mawait[39m ctx[33m.[39mservicio[33m.[39mrecibirUbicacion([33mD1[39m[33m,[39m { [33m...[39m[33mPOS_D1[39m[33m,[39m enVivo[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m 295 |[39m     expect([36mawait[39m ctx[33m.[39mservicio[33m.[39miniciarRecorrido([33mD1[39m[33m,[39m p5[33m.[39mid[33m,[39m [36mtrue[39m))[33m.[39mtoMatchObject({ ok[33m:[39m [36mtrue[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 296 |[39m     expect(ctx[33m.[39mubicaciones[33m.[39mchats([32m'iniciar'[39m))[33m.[39mtoEqual([n1[33m.[39madmin[33m,[39m [33mE1[39m[33m,[39m [33mC1[39m][33m.[39msort())[33m;[39m
+     [90m     |[39m                                              [31m[1m^[22m[39m
+     [90m 297 |[39m     expect(ctx[33m.[39mnotificador[33m.[39mpara([33mC1[39m)[33m.[39mmap((m) [33m=>[39m m[33m.[39mplantilla))[33m.[39mtoEqual([[32m'pedido_en_camino'[39m])[33m;[39m
+     [90m 298 |[39m     expect(ctx[33m.[39mnotificador[33m.[39mpara([33mC3[39m))[33m.[39mtoHaveLength([35m0[39m)[33m;[39m
+     [90m 299 |[39m   })[33m;[39m[0m
+
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:296:46)
+
+  ● seguimiento — chats y señal (REQ-012) › SPEC-002 AC-024 / TC-166: con «ver estado» desactivado siguen el aviso «en camino» y el mapa del cliente
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "900000031"
+    Received array: []
+
+    [0m [90m 307 |[39m     [36mawait[39m ctx[33m.[39mservicio[33m.[39miniciarRecorrido([33mD1[39m[33m,[39m p1[33m.[39mid[33m,[39m [36mtrue[39m)[33m;[39m
+     [90m 308 |[39m     expect(ctx[33m.[39mnotificador[33m.[39mpara([33mC1[39m)[33m.[39mmap((m) [33m=>[39m m[33m.[39mplantilla))[33m.[39mtoContain([32m'pedido_en_camino'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 309 |[39m     expect(ctx[33m.[39mubicaciones[33m.[39mchats([32m'iniciar'[39m))[33m.[39mtoContain([33mC1[39m)[33m;[39m
+     [90m     |[39m                                              [31m[1m^[22m[39m
+     [90m 310 |[39m     expect([36mawait[39m ctx[33m.[39mservicio[33m.[39mseguimientoPedido([33mC1[39m[33m,[39m p1[33m.[39mid))[33m.[39mtoMatchObject({ ok[33m:[39m [36mtrue[39m[33m,[39m valor[33m:[39m { domiciliario[33m:[39m { lat[33m:[39m [33mPOS_D1[39m[33m.[39mlat } } })[33m;[39m
+     [90m 311 |[39m   })[33m;[39m
+     [90m 312 |[39m[0m
+
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:309:46)
+
+  ● seguimiento — chats y señal (REQ-012) › Reglas críticas / TC-161: los logs no traen coordenadas ni datos del cliente; las alertas al personal tampoco
+
+    NoImplementado: No implementado: SeguimientoServicio.revisarSenal
+
+    [0m [90m 107 |[39m   [90m/** RF-056, AC-057, AC-073: la llama el cron de cada minuto. Devuelve cuántas interrupciones nuevas registró. */[39m
+     [90m 108 |[39m   [36masync[39m revisarSenal()[33m:[39m [33mPromise[39m[33m<[39m[33mnumber[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 109 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.revisarSenal'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 110 |[39m   }
+     [90m 111 |[39m
+     [90m 112 |[39m   [90m/** AC-070: el domiciliario acepta el texto vigente del uso de su ubicación. */[39m[0m
+
+      at SeguimientoServicio.revisarSenal (modulos/seguimiento/seguimiento.contrato.ts:109:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/incremento3.spec.ts:320:24)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       15 failed, 10 passed, 25 total
+Snapshots:   0 total
+Time:        15.835 s, estimated 16 s
+Ran all test suites matching /src\\modulos\\seguimiento\\pruebas/i.

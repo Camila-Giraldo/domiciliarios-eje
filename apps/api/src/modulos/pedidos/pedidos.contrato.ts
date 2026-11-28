@@ -3,7 +3,7 @@
  * El contrato se escribió en S3; la implementación la hizo el asistente sin cambiar firmas ni códigos.
  */
 import { EstadoPedido, PrismaClient } from '@prisma/client';
-import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
+import { NoImplementado, Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { esClienteDe, esPersonal, personalDe } from '../../comunes/acceso';
 import { ESTADOS_FINALES, bloquear, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
 import { VERSION_TEXTOS, textoClienteNegocio } from '../../comunes/textos-legales';
@@ -83,6 +83,14 @@ export interface OpcionesEnvio {
 const CANCELABLES: EstadoPedido[] = ['RECIBIDO', 'EN_PREPARACION', 'LISTO_PARA_RECOGER'];
 /** Ventana de posible duplicado: 5 minutos inclusive (RF-016, AC-012, AC-026). */
 const VENTANA_DUPLICADO_MS = 5 * MINUTO_MS;
+
+export interface EstadoPorNegocio {
+  negocioId: string;
+  nombreComercial: string;
+  /** false: la consulta manual está inactiva en este negocio y no se muestran los pedidos. */
+  consultaActiva: boolean;
+  pedidos: { pedidoId: string; numero: string; estado: string; total: number; productos: { nombre: string; cantidad: number }[] }[];
+}
 
 export class PedidosServicio {
   private readonly configuracion: ConfiguracionServicio;
@@ -385,5 +393,13 @@ export class PedidosServicio {
       (await this.prisma.negocio.findMany({ where: { id: { in: pedidos.map((p) => p.negocioId) } } })).map((n) => [n.id, n.nombreComercial]),
     );
     return pedidos.map((p) => ({ pedidoId: p.id, numero: numeroPedido(p.id), estado: p.estado, total: p.total, negocio: negocios.get(p.negocioId) ?? '' }));
+  }
+
+  /**
+   * SPEC-004 RF-019, AC-022, AC-023, AC-025 (incremento 3): «ver estado». Por cada negocio donde el cliente tiene pedidos
+   * activos: si el negocio tiene activa la consulta, sus pedidos con estado y resumen; si no, solo el aviso (DEC-E68, DEC-E100).
+   */
+  async verEstado(clienteTelegramId: string): Promise<Resultado<EstadoPorNegocio[]>> {
+    throw new NoImplementado('PedidosServicio.verEstado');
   }
 }
