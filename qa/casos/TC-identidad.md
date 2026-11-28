@@ -484,3 +484,156 @@ Origen del oráculo: CONFIRMADO (proyecto.json, datos sensibles; contexto 3.3)
 
 ### Resultado esperado
 - Ningún mensaje dirigido a un usuario no autorizado ni ninguna línea de log contiene el teléfono, la dirección exacta, el Telegram ID del cliente ni coordenadas del domiciliario (se buscan los valores sintéticos +57 300 000 00xx, 900000xxx y las coordenadas de prueba).
+
+---
+
+# Incremento 4 (suspensión, eliminación y reactivación de personal)
+
+Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; pendientes de la aprobación de Camila.
+Alcance: SPEC-001/REQ-016 (AC-021, AC-022, AC-026, AC-027; RF-021, RF-022, RF-026; BR-005, BR-007, BR-015, BR-017). Los AC-023 y AC-024 se prueban con REQ-017 en TC-despacho.md (TC-193 a TC-195). Decisiones: DEC-E70, DEC-E83.
+
+Datos sintéticos: N1 con administrador A1, empleado E1 y domiciliario D1 (sin pedidos en curso); N2 con administrador A2. Motivo de prueba: «Ausencias sin aviso».
+
+## TC-186. SPEC-001/AC-021 (suspender con motivo)
+
+Origen: SPEC-001/AC-021
+REQ del MVP: SPEC-001/REQ-016
+Técnica: GWT
+Oráculo: definitivo
+Origen del oráculo: APROBADO (SPEC-001 RF-021, BR-007, BR-015, BR-017) y CONFIRMADO (DEC-E70)
+@supuesto: no
+
+### Pasos
+1. A1 elige suspender a E1, escribe el motivo y confirma.
+2. E1 intenta usar una función de empleado de N1 (por ejemplo, la consola de despacho o el catálogo de gestión).
+
+### Resultado esperado
+- Paso 1: la vinculación de E1 queda «suspendida»; la auditoría guarda fecha, hora, A1 como responsable y el motivo; E1 recibe un aviso con el motivo.
+- Paso 2: rechazado con el aviso de que su acceso en N1 está suspendido.
+- A1 ve a E1 como suspendido con la opción de reactivarlo.
+
+---
+
+## TC-187. SPEC-001/AC-021 y AC-022 (motivo obligatorio y confirmación)
+
+Origen: SPEC-001/AC-021, AC-022 (BR-007)
+REQ del MVP: SPEC-001/REQ-016
+Técnica: Partición de equivalencia y valores límite
+Oráculo: supuesto (largo máximo del motivo)
+Origen del oráculo: APROBADO (SPEC-001 BR-007, RF-017)
+@supuesto: sí (ver qa/oraculos-pendientes.md)
+
+### Pasos y resultado esperado
+| Acción | Motivo | Confirmado | Resultado |
+|---|---|---|---|
+| Suspender | vacío o solo espacios | sí | rechazado: el motivo es obligatorio |
+| Eliminar | vacío | sí | rechazado: el motivo es obligatorio |
+| Suspender | «Ausencias sin aviso» | no | pide confirmación; la vinculación no cambia |
+| Suspender | 300 caracteres | sí | aplicado |
+| Suspender | 301 caracteres | sí | rechazado: máximo 300 caracteres |
+
+---
+
+## TC-188. SPEC-001/AC-022 (eliminar conservando el nombre)
+
+Origen: SPEC-001/AC-022
+REQ del MVP: SPEC-001/REQ-016
+Técnica: GWT
+Oráculo: definitivo
+Origen del oráculo: APROBADO (SPEC-001 RF-022, BR-005, BR-007, BR-015) y CONFIRMADO (DEC-E70)
+@supuesto: no
+
+### Precondiciones
+- D1 entregó antes un pedido P0 de N1.
+
+### Pasos
+1. A1 elimina a D1 con motivo y confirma.
+2. A1 consulta la trazabilidad de P0.
+3. D1 se postula como domiciliario en N2.
+
+### Resultado esperado
+- Paso 1: la vinculación queda «eliminada» con fecha de terminación; la auditoría guarda fecha, hora, responsable y motivo; D1 recibe el aviso con el motivo y ya no aparece en el personal activo de N1.
+- Paso 2: el nombre de D1 sigue en la trazabilidad de P0.
+- Paso 3: la solicitud queda pendiente (D1 está libre para postularse, BR-005).
+- Un eliminado no se puede reactivar: debe volver a postularse.
+
+---
+
+## TC-189. SPEC-001/AC-026 (reactivar)
+
+Origen: SPEC-001/AC-026
+REQ del MVP: SPEC-001/REQ-016
+Técnica: Transición de estados
+Oráculo: definitivo
+Origen del oráculo: APROBADO (SPEC-001 RF-026)
+@supuesto: no
+
+### Pasos
+1. Con E1 suspendido, A1 elige reactivarlo sin confirmar; luego confirma.
+2. E1 vuelve a usar la función de TC-186.
+3. A1 intenta reactivar a alguien activo y a alguien eliminado.
+
+### Resultado esperado
+- Paso 1: primero pide confirmación sin cambiar nada; al confirmar la vinculación vuelve a «activa», la auditoría guarda fecha, hora y responsable y E1 recibe el aviso de reactivación.
+- Paso 2: permitido.
+- Paso 3: rechazado (solo se reactiva a un suspendido).
+
+---
+
+## TC-190. SPEC-001/AC-027 (alcance de la suspensión)
+
+Origen: SPEC-001/AC-027
+REQ del MVP: SPEC-001/REQ-016
+Técnica: GWT
+Oráculo: definitivo
+Origen del oráculo: APROBADO (SPEC-001 BR-017)
+@supuesto: no
+
+### Pasos
+1. A1 suspende a D1 (disponible, sin pedidos).
+2. E1 abre la consola de despacho de N1 para asignar un pedido «listo para recoger».
+3. D1 intenta marcarse disponible y abre /privacidad para consultar sus datos.
+
+### Resultado esperado
+- Paso 2: D1 no aparece entre los domiciliarios para asignar.
+- Paso 3: no puede marcarse disponible (acceso suspendido); sí puede consultar sus datos en /privacidad.
+
+---
+
+## TC-191. SPEC-001/AC-021 (quién puede suspender, eliminar o reactivar)
+
+Origen: SPEC-001/AC-021, AC-022, AC-026 (RF-021, RF-022, RF-026)
+REQ del MVP: SPEC-001/REQ-016
+Técnica: Partición de equivalencia
+Oráculo: definitivo
+Origen del oráculo: APROBADO (SPEC-001 RF-021, RF-022, RF-026; contexto 3.2 y 3.3)
+@supuesto: no
+
+### Pasos
+1. E1 y D1 intentan suspender a otro trabajador de N1.
+2. A2 (administrador de N2) intenta suspender, eliminar o reactivar a E1 de N1.
+3. A1 intenta suspender o eliminar a un administrador de N1 (a sí mismo o a otro).
+
+### Resultado esperado
+- Pasos 1 y 2: rechazado por falta de permisos, sin revelar datos del personal de N1.
+- Paso 3: rechazado: la función aplica a empleados y domiciliarios.
+
+---
+
+## TC-192. SPEC-001/AC-021 (persona con varios papeles en el negocio)
+
+Origen: SPEC-001/AC-021 (BR-015, BR-017)
+REQ del MVP: SPEC-001/REQ-016
+Técnica: GWT
+Oráculo: supuesto
+Origen del oráculo: APROBADO (SPEC-001 RF-021) e interpretación de S2: la suspensión es de un papel
+@supuesto: sí (ver qa/oraculos-pendientes.md)
+
+### Precondiciones
+- La cuenta X es empleado y domiciliario de N1.
+
+### Pasos
+1. A1 suspende a X como domiciliario.
+
+### Resultado esperado
+- Solo se suspende su papel de domiciliario: X no aparece para asignar, pero sigue usando las funciones de empleado de N1.

@@ -358,3 +358,70 @@ Origen del oráculo: CONFIRMADO (proyecto.json, datos sensibles; contexto 3.3)
 
 ### Resultado esperado
 - Ningún mensaje dirigido a un usuario no autorizado ni ninguna línea de log contiene el teléfono, la dirección exacta, el Telegram ID del cliente ni coordenadas del domiciliario (se buscan los valores sintéticos +57 300 000 00xx, 900000xxx y las coordenadas de prueba).
+
+---
+
+# Incremento 4 (pedidos de un domiciliario suspendido o eliminado)
+
+Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; pendientes de la aprobación de Camila.
+Alcance: SPEC-005/REQ-017 (AC-015, AC-016; RF-013, BR-010, CL-006) y SPEC-001/REQ-016 (AC-023, AC-024; RF-023, RF-024, CL-007). Decisiones: DEC-E31, DEC-E70, DEC-E83.
+
+Datos sintéticos: N1 con administrador A1, empleados E1 y E2 y domiciliario D1. Motivo «Ausencias sin aviso».
+
+## TC-193. SPEC-005/AC-016 y SPEC-001/AC-023 (se liberan los pedidos no recogidos)
+
+Origen: SPEC-005/AC-016; SPEC-001/AC-023
+REQ del MVP: SPEC-005/REQ-017
+Técnica: Tabla de decisión
+Oráculo: supuesto (ofertas sin responder)
+Origen del oráculo: APROBADO (SPEC-005 RF-013, BR-010; SPEC-001 RF-023, BR-015) y CONFIRMADO (DEC-E70, DEC-E31)
+@supuesto: sí (ver qa/oraculos-pendientes.md)
+
+### Precondiciones
+- P1 «en preparación» asignado a D1 por E1 (aceptado); P2 «listo para recoger» asignado a D1 por E2 (aceptado); P3 «listo para recoger» ofrecido a D1 por E1 sin responder.
+
+### Pasos
+1. A1 suspende a D1 con motivo y confirma. (Variante: lo elimina.)
+
+### Resultado esperado
+- La suspensión (o eliminación) se aplica.
+- P1, P2 y P3 quedan sin domiciliario, con la asignación «liberada» y su estado sin cambio («en preparación» o «listo para recoger»).
+- E1 recibe un aviso de liberación por P1 y por P3; E2 por P2. D1 recibe el aviso con el motivo.
+
+---
+
+## TC-194. SPEC-005/AC-015 y SPEC-001/AC-024 (bloqueo con un pedido en sus manos)
+
+Origen: SPEC-005/AC-015; SPEC-001/AC-024
+REQ del MVP: SPEC-005/REQ-017
+Técnica: Tabla de decisión
+Oráculo: definitivo
+Origen del oráculo: APROBADO (SPEC-005 RF-013, BR-010; SPEC-001 RF-024) y CONFIRMADO (DEC-E83)
+@supuesto: no
+
+### Pasos y resultado esperado
+| Pedido de D1 | Acción de A1 | Resultado |
+|---|---|---|
+| P1 «recogido» | Suspender | rechazado: no se puede mientras tenga un pedido en curso |
+| P1 «en camino» | Eliminar | rechazado: no se puede mientras tenga un pedido en curso |
+| P1 «recogido» y P2 «listo para recoger» | Suspender | rechazado; P2 sigue asignado a D1 |
+| P1 «entregado» | Suspender | aplicado |
+
+- En los rechazos la vinculación de D1 no cambia y no se envían avisos de liberación.
+
+---
+
+## TC-195. SPEC-001/CL-007 (suspender justo cuando marca «recogido»)
+
+Origen: SPEC-001/AC-024 (CL-007; RNF-003)
+REQ del MVP: SPEC-005/REQ-017
+Técnica: Concurrencia
+Oráculo: definitivo
+Origen del oráculo: APROBADO (SPEC-001 CL-007; SPEC-005 BR-010)
+@supuesto: no
+
+### Pasos
+1. Al mismo tiempo, A1 suspende a D1 y D1 marca «recogido» su pedido P2 «listo para recoger» (se repite 20 veces).
+
+### Resultado esperado
+- En cada repetición pasa una sola de las dos: o D1 queda suspendido y P2 liberado (y «recogido» se rechaza), o P2 queda «recogido» y la suspensión se rechaza. Nunca queda D1 suspendido con P2 «recogido».
