@@ -171,6 +171,7 @@ export class IdentidadServicio {
           data: {
             usuarioId: usuario.id, tipo, version: cmd.autorizacion.versionTexto,
             lecturaPreviaConfirmada: cmd.autorizacion.leyoTextoCompleto, mayorEdadConfirmada: true, fechaAceptacion: ahora,
+            textoAceptado: tipo === 'GENERAL_PLATAFORMA' ? TEXTO_GENERAL_PLATAFORMA : TEXTO_TERMINOS_Y_TRANSMISION, // SPEC-008 RF-005
           },
         });
       }
@@ -321,6 +322,7 @@ export class IdentidadServicio {
         data: {
           usuarioId: usuario.id, tipo: 'GENERAL_PLATAFORMA', version: cmd.autorizacion.versionTexto,
           lecturaPreviaConfirmada: cmd.autorizacion.leyoTextoCompleto, mayorEdadConfirmada: true, fechaAceptacion: ahora,
+          textoAceptado: TEXTO_GENERAL_PLATAFORMA,
         },
       });
       if (cmd.rol === 'DOMICILIARIO' && cmd.consentimientoUbicacion) {
@@ -328,6 +330,7 @@ export class IdentidadServicio {
           data: {
             usuarioId: usuario.id, negocioId, tipo: 'UBICACION_DOMICILIARIO', version: cmd.consentimientoUbicacion.versionTexto,
             lecturaPreviaConfirmada: cmd.autorizacion.leyoTextoCompleto, mayorEdadConfirmada: true, fechaAceptacion: ahora,
+            textoAceptado: TEXTO_UBICACION_DOMICILIARIO,
           },
         });
       }

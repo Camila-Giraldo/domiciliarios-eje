@@ -84,7 +84,7 @@ export class SeguimientoServicio {
     if (error) return error;
     if (pedido!.estado !== 'RECOGIDO') return fallo(ErrorSeguimiento.ESTADO_NO_PERMITE, 'Solo un pedido «recogido» puede salir «en camino».');
     const usuario = await this.prisma.usuario.findUniqueOrThrow({ where: { telegramId: domiciliarioTelegramId } });
-    if (!(await this.prisma.autorizacionDatos.findFirst({ where: { usuarioId: usuario.id, tipo: 'UBICACION_DOMICILIARIO' } }))) {
+    if (!(await this.prisma.autorizacionDatos.findFirst({ where: { usuarioId: usuario.id, tipo: 'UBICACION_DOMICILIARIO', revocadaEn: null } }))) {
       return fallo(ErrorSeguimiento.CONSENTIMIENTO_REQUERIDO, 'Antes de salir debes aceptar el uso de tu ubicación.');
     }
     const ahora = this.reloj.ahora();

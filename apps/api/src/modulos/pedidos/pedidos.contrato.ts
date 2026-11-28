@@ -5,7 +5,7 @@
 import { EstadoPedido, PrismaClient } from '@prisma/client';
 import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { esClienteDe, esPersonal, personalDe } from '../../comunes/acceso';
-import { ESTADOS_FINALES, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
+import { ESTADOS_FINALES, bloquear, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
 import { VERSION_TEXTOS, textoClienteNegocio } from '../../comunes/textos-legales';
 import { MINUTO_MS, fallo, formatoPesos, normalizar, ok, okVacio, vacio } from '../../comunes/util';
 import { ConfiguracionServicio } from '../configuracion/configuracion.contrato';
@@ -129,6 +129,7 @@ export class PedidosServicio {
     }
     const ahora = this.reloj.ahora();
     const negocioId = acceso.negocioId;
+    const negocio = await this.prisma.negocio.findUniqueOrThrow({ where: { id: negocioId } });
     await this.prisma.$transaction(async (tx) => {
       const usuario = await tx.usuario.upsert({
         where: { telegramId: cmd.telegramId },
@@ -139,6 +140,7 @@ export class PedidosServicio {
         data: {
           usuarioId: usuario.id, negocioId, tipo: 'CLIENTE_NEGOCIO', version: a.versionTexto,
           lecturaPreviaConfirmada: true, mayorEdadConfirmada: true, fechaAceptacion: ahora,
+          textoAceptado: textoClienteNegocio(negocio.nombreComercial, negocio.correoHabeasData), // SPEC-008 RF-005
         },
       });
       await tx.clienteNegocio.upsert({
@@ -258,6 +260,11 @@ export class PedidosServicio {
     if (suma.error) return suma.error;
     const { subtotal, tarifa, total } = cotizacion.valor;
     const pedido = await this.prisma.$transaction(async (tx) => {
+      // SPEC-008 CL-001: mismo candado que la supresión de datos de este cliente en el negocio; si ya se suprimió, no hay pedido.
+      await bloquear(tx, `cliente:${negocioId}:${clienteTelegramId}`);
+      const titular = await tx.usuario.findUnique({ where: { telegramId: clienteTelegramId } });
+      const sigueCliente = titular && (await tx.clienteNegocio.findUnique({ where: { negocioId_usuarioId: { negocioId, usuarioId: titular.id } } }));
+      if (!sigueCliente) return null;
       const p = await tx.pedido.create({
         data: {
           negocioId, estado: 'RECIBIDO', clienteTelegramId, zonaId: borrador.zonaId, tarifaDomicilio: tarifa,
@@ -277,6 +284,7 @@ export class PedidosServicio {
       await tx.clienteNegocio.update({ where: { negocioId_usuarioId: { negocioId, usuarioId: usuario.id } }, data: { ultimaActividadEn: ahora } });
       return p;
     });
+    if (!pedido) return fallo(ErrorPedidos.NO_ES_CLIENTE, 'Primero ingresa con el enlace o el código del negocio y acepta su autorización.');
     // AC-024: al personal solo el número del pedido y el total; nunca teléfono, dirección ni nombre del cliente.
     for (const destino of await personalDe(this.prisma, negocioId, ['ADMIN', 'EMPLEADO'])) {
       await this.notificador.enviar(destino, 'pedido_nuevo', { pedido: numeroPedido(pedido.id), pedidoId: pedido.id, total: formatoPesos(total) });
