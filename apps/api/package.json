@@ -10,7 +10,7 @@
     "prisma:validate": "prisma validate",
     "start": "node dist/main.js",
     "bot:local": "tsc -p tsconfig.json && node --env-file=.env dist/local.js",
-    "vercel-build": "npm run build && node -e \"require('fs').mkdirSync('public',{recursive:true})\""
+    "vercel-build": "npm run build && node vercel-salida.js"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0",

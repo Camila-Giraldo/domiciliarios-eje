@@ -17,6 +17,12 @@ async function arrancar() {
     servicios.identidad.expirarSolicitudesVencidas().catch((e) => console.error('cron diario:', (e as Error).message));
   }, 3_600_000);
 
+  // Si el bot ya recibe mensajes por el webhook de Vercel, el modo local lo dejaría sin servicio: no arranca.
+  const webhook = await bot.api.getWebhookInfo();
+  if (webhook.url && process.env.FORZAR_LOCAL !== 'si') {
+    console.error(`El bot está publicado (webhook en ${new URL(webhook.url).host}). El modo local lo desconectaría; usa FORZAR_LOCAL=si solo si quieres eso.`);
+    process.exit(1);
+  }
   await bot.api.deleteWebhook();
   await bot.api.setMyCommands([
     { command: 'menu', description: 'Ver mis opciones' },
