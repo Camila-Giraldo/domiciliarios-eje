@@ -43,6 +43,10 @@ model AutorizacionDatos {
   lecturaPreviaConfirmada  Boolean          @default(false)
   mayorEdadConfirmada      Boolean
   fechaAceptacion          DateTime         @default(now())
+  /// Texto exacto que la persona aceptó (copia para el titular, SPEC-008 RF-005).
+  textoAceptado            String?
+  /// Fecha de revocación aprobada (SPEC-008 RF-014); una autorización revocada ya no autoriza el tratamiento.
+  revocadaEn               DateTime?
 }
 
 enum EstadoSolicitud {
@@ -379,4 +383,72 @@ model SesionBot {
   datos          Json     @default("{}")
   negocioId      String?
   actualizadaEn  DateTime // la pone el reloj del servicio
+}
+
+// ---- Privacidad y derechos del titular (SPEC-008, incremento 2) ----
+
+enum TipoTramite {
+  CONSULTA
+  RECLAMO
+}
+
+enum ObjetoReclamo {
+  CORRECCION_NOMBRE
+  CORRECCION_TELEFONO
+  SUPRESION
+  REVOCACION
+  REVOCACION_UBICACION
+}
+
+enum EstadoTramite {
+  REGISTRADO
+  EN_TRAMITE
+  REQUIERE_SUBSANACION
+  APROBADO_DIFERIDO
+  RESUELTO
+  RESPONDIDO
+  NEGADO
+  DESISTIDO
+}
+
+enum CanalTramite {
+  BOT
+  CORREO
+}
+
+enum ResponsableTramite {
+  NEGOCIO
+  PLATAFORMA
+}
+
+/// Consulta o reclamo de habeas data con código de trámite consecutivo (SPEC-008 RF-007, RF-008, RF-020).
+model TramitePrivacidad {
+  id                    String             @id @default(uuid())
+  numero                Int                @unique @default(autoincrement())
+  tipo                  TipoTramite
+  objeto                ObjetoReclamo?
+  canal                 CanalTramite       @default(BOT)
+  responsable           ResponsableTramite
+  negocioId             String?
+  titularTelegramId     String?            // vacío si llegó por correo (DEC-E109)
+  nombreContacto        String?            // solo trámites por correo
+  correoContacto        String?
+  descripcion           String
+  valorNuevo            String?            // nombre o teléfono nuevo en una corrección (DEC-E115)
+  estado                EstadoTramite
+  recibidoEn            DateTime
+  fechaLimite           String             // AAAA-MM-DD en días hábiles (BR-007, BR-009)
+  limiteMarca           String?            // AAAA-MM-DD, 2 días hábiles (RF-011)
+  marcaActiva           Boolean            @default(false)
+  prorrogado            Boolean            @default(false)
+  motivoProrroga        String?
+  subsanacionPedidaEn   DateTime?
+  motivoSubsanacion     String?
+  textoSubsanacion      String?
+  respuesta             String?
+  resueltoPorTelegramId String?
+  resueltoEn            DateTime?
+
+  @@index([negocioId, estado])
+  @@index([titularTelegramId])
 }

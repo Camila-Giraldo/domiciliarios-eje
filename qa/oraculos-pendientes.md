@@ -15,9 +15,10 @@ S2 (hecho por el asistente) diseñó 27 TC (TC-121 a TC-147) en qa/casos/TC-priv
 
 | TC | AC | Resultado esperado | Origen del dato | Propuesta de S2 | Decisión humana | Estado |
 |---|---|---|---|---|---|---|
-| TC-128 | SPEC-008/AC-008 | Supresión con pedido activo | AC-008, AC-011 y Flujo 3 no dicen si el Responsable aprueba antes de la aplicación diferida | Se avisa al radicar; el Responsable aprueba; si el pedido sigue activo, se aplica sola al terminar (revisión de cada minuto) |  | pendiente |
-| TC-131 | SPEC-008/AC-010 | Subsanación después de 5 días hábiles | RF-012 dice «dentro de los 5 días hábiles» sin decir qué pasa después | Se rechaza con FUERA_DE_PLAZO |  | pendiente |
-| TC-132 | SPEC-008/AC-010 | Cómo subsana el titular | La SPEC no dice cómo responde el titular | Responde en /privacidad; el reclamo vuelve a «en trámite» y no desiste |  | pendiente |
-| TC-144 | SPEC-008/AC-019 | Avisos de un trámite recibido por correo | Sin Telegram no hay bot para avisar | El sistema no envía avisos; el administrador ve código y plazos para responder por correo |  | pendiente |
-| TC-145 | SPEC-008/AC-011 | Revocar solo la ubicación del domiciliario | El texto de ubicación dice «sin él no podrás llevar pedidos» | Se retira esa autorización; sigue vinculado pero no puede pasar pedidos a «en camino» |  | pendiente |
+| TC-128 | SPEC-008/AC-008 | Supresión con pedido activo | AC-008, AC-011 y Flujo 3 no dicen si el Responsable aprueba antes de la aplicación diferida | Se avisa al radicar; el Responsable aprueba; si el pedido sigue activo, se aplica sola al terminar (revisión de cada minuto) | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-131 | SPEC-008/AC-010 | Subsanación después de 5 días hábiles | RF-012 dice «dentro de los 5 días hábiles» sin decir qué pasa después | Se rechaza con FUERA_DE_PLAZO | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-132 | SPEC-008/AC-010 | Cómo subsana el titular | La SPEC no dice cómo responde el titular | Responde en /privacidad; el reclamo vuelve a «en trámite» y no desiste | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-144 | SPEC-008/AC-019 | Avisos de un trámite recibido por correo | Sin Telegram no hay bot para avisar | El sistema no envía avisos; el administrador ve código y plazos para responder por correo | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-145 | SPEC-008/AC-011 | Revocar solo la ubicación del domiciliario | El texto de ubicación dice «sin él no podrás llevar pedidos» | Se retira esa autorización; sigue vinculado pero no puede pasar pedidos a «en camino» | Aprobada por Camila (2026-11-28) | aprobado |
 
+Camila aprobó el 2026-11-28 los 27 casos de privacidad y las cinco propuestas de S2.

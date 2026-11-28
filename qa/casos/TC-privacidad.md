@@ -1,6 +1,6 @@
 # Casos de prueba — privacidad (SPEC-008 v1.2)
 
-Diseñados por S2 (realizado por el asistente Claude Code con el prompt y los skills del agente S2, por decisión de Camila); pendientes de su aprobación.
+Diseñados por S2 (realizado por el asistente Claude Code con el prompt y los skills del agente S2, por decisión de Camila); aprobados por Camila el 2026-11-28, con las cinco propuestas `@supuesto` de qa/oraculos-pendientes.md.
 Alcance: incremento 2 del MVP, SPEC-008/REQ-021, REQ-022 y REQ-023, con los AC de la revisión S1 que entraron al MVP (DEC-E112).
 Decisiones aplicadas: DEC-E104 (días hábiles), DEC-E105 (fin de la relación), DEC-E106 (reclamo negado), DEC-E109 (correo), DEC-E113 (supresión de cliente), DEC-E114 (supresión de personal), DEC-E115 (corrección).
 Política de oráculos: los resultados salen de la SPEC aprobada (APROBADO) o de decisiones del contexto (CONFIRMADO). Los que dependen de una interpretación de S2 quedan `@supuesto: sí` y están en qa/oraculos-pendientes.md para que Camila los apruebe o corrija.

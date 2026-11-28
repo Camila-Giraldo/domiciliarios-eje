@@ -1,0 +1,448 @@
+$ npx jest src/modulos/privacidad/pruebas
+código 1
+
+FAIL src/modulos/privacidad/pruebas/integracion.spec.ts (24.37 s)
+  privacidad — autorizaciones y consulta de datos (REQ-021)
+    × AC-001 / TC-121: los textos se leen completos con la declaración de mayoría de edad y la aceptación queda con su versión (287 ms)
+    × AC-002 / TC-122: sin mayoría de edad o sin aceptar no se guarda ningún dato (257 ms)
+    × AC-003 / TC-123: el titular ve todos sus datos, autorizaciones con fecha y versión, y sus pedidos (324 ms)
+    × AC-004 / TC-124: la copia es el texto exacto aceptado aunque el texto vigente haya cambiado (245 ms)
+    × AC-005 / TC-125: nadie ve los datos ni la copia de la autorización de otro titular (295 ms)
+  privacidad — consultas y reclamos (REQ-022)
+    × AC-006 / TC-126: la consulta recibe código, responsable y plazo de 10 días hábiles sin el festivo (299 ms)
+    × AC-007 / TC-127: los reclamos reciben códigos consecutivos, 15 días hábiles y van a su Responsable (280 ms)
+    × AC-008 / TC-128: con un pedido en camino la supresión se avisa, se aprueba diferida y se aplica sola al terminar (277 ms)
+    × AC-009 / TC-129: un reclamo pone la marca «reclamo en trámite»; una consulta no (313 ms)
+    × AC-010 / TC-130: «Requerir subsanación» con motivo avisa al titular con el plazo de 2 meses; sin motivo se rechaza (290 ms)
+    × AC-010 / TC-131: la subsanación se pide hasta el quinto día hábil; el sexto se rechaza (284 ms)
+    × AC-010 / TC-132: sin subsanar en 2 meses desiste; si el titular responde vuelve a «en trámite» (266 ms)
+    × AC-011 / TC-133: la supresión aprobada borra la cuenta de cliente en ese negocio y anonimiza sus pedidos; otro negocio no cambia (279 ms)
+    × AC-011 / TC-134: la revocación aprobada tiene el mismo efecto que la supresión en ese negocio (275 ms)
+    × AC-011 / TC-135: corrige el nombre escrito y el teléfono compartido con el botón nativo; a mano no (286 ms)
+    × AC-011 / TC-136: la supresión del personal termina su vínculo y borra sus datos; no si es el único administrador (276 ms)
+    × AC-012 / TC-137: el dueño ve solo los trámites del personal y los datos del titular, nunca pedidos ni clientes (310 ms)
+    × AC-013 / TC-138: empleados, domiciliarios y administradores de otro negocio no gestionan reclamos (283 ms)
+    × AC-015 / TC-140: una prórroga con motivo amplía 5 o 8 días hábiles y se avisa; la segunda y la sin motivo se rechazan (256 ms)
+    × AC-016 / TC-141: negar exige motivo; negado se cierra, se retira la marca y se avisa con la indicación de la SIC (260 ms)
+    × AC-017 / TC-142: un reclamo del viernes 2026-12-04 tiene la marca y su plazo de 2 días hábiles vence el miércoles 2026-12-09 (254 ms)
+    × AC-019 / TC-144: el administrador registra el trámite recibido por correo con su fecha de recibo; sin avisos por bot (253 ms)
+    × AC-011 / TC-145: revocar solo la ubicación deja al domiciliario vinculado, pero no puede salir «en camino» (265 ms)
+  privacidad — conservación de 1 año (REQ-023)
+    × AC-014 / TC-139: cumplido 1 año del fin de la relación se suprimen los datos y se anonimizan los pedidos (275 ms)
+    × AC-018 / TC-143: el último pedido fue el 2026-12-01: el 2027-11-30 sigue; el 2027-12-01 se suprime (284 ms)
+  privacidad — concurrencia y reglas críticas
+    × CL-001 / TC-146: supresión y pedido simultáneos nunca dejan un pedido activo de un cliente suprimido (296 ms)
+    × Reglas críticas / TC-147: los logs no exponen datos del cliente; al dueño no llegan datos de clientes (258 ms)
+
+  ● privacidad — autorizaciones y consulta de datos (REQ-021) › AC-001 / TC-121: los textos se leen completos con la declaración de mayoría de edad y la aceptación queda con su versión
+
+    NoImplementado: No implementado: PrivacidadServicio.consultarMisDatos
+
+    [0m [90m 111 |[39m   [90m/** RF-004, RF-006, AC-003, AC-005. */[39m
+     [90m 112 |[39m   [36masync[39m consultarMisDatos(titularTelegramId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mMisDatos[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 113 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.consultarMisDatos'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 114 |[39m   }
+     [90m 115 |[39m
+     [90m 116 |[39m   [90m/** RF-005, RF-006, AC-004, AC-005: el texto exacto que se aceptó, solo para su titular. */[39m[0m
+
+      at PrivacidadServicio.consultarMisDatos (modulos/privacidad/privacidad.contrato.ts:113:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:100:34)
+
+  ● privacidad — autorizaciones y consulta de datos (REQ-021) › AC-002 / TC-122: sin mayoría de edad o sin aceptar no se guarda ningún dato
+
+    NoImplementado: No implementado: PrivacidadServicio.consultarMisDatos
+
+    [0m [90m 111 |[39m   [90m/** RF-004, RF-006, AC-003, AC-005. */[39m
+     [90m 112 |[39m   [36masync[39m consultarMisDatos(titularTelegramId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mMisDatos[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 113 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.consultarMisDatos'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 114 |[39m   }
+     [90m 115 |[39m
+     [90m 116 |[39m   [90m/** RF-005, RF-006, AC-004, AC-005: el texto exacto que se aceptó, solo para su titular. */[39m[0m
+
+      at PrivacidadServicio.consultarMisDatos (modulos/privacidad/privacidad.contrato.ts:113:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:116:31)
+
+  ● privacidad — autorizaciones y consulta de datos (REQ-021) › AC-003 / TC-123: el titular ve todos sus datos, autorizaciones con fecha y versión, y sus pedidos
+
+    NoImplementado: No implementado: PrivacidadServicio.consultarMisDatos
+
+    [0m [90m 111 |[39m   [90m/** RF-004, RF-006, AC-003, AC-005. */[39m
+     [90m 112 |[39m   [36masync[39m consultarMisDatos(titularTelegramId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mMisDatos[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 113 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.consultarMisDatos'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 114 |[39m   }
+     [90m 115 |[39m
+     [90m 116 |[39m   [90m/** RF-005, RF-006, AC-004, AC-005: el texto exacto que se aceptó, solo para su titular. */[39m[0m
+
+      at PrivacidadServicio.consultarMisDatos (modulos/privacidad/privacidad.contrato.ts:113:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:124:34)
+
+  ● privacidad — autorizaciones y consulta de datos (REQ-021) › AC-004 / TC-124: la copia es el texto exacto aceptado aunque el texto vigente haya cambiado
+
+    NoImplementado: No implementado: PrivacidadServicio.consultarMisDatos
+
+    [0m [90m 111 |[39m   [90m/** RF-004, RF-006, AC-003, AC-005. */[39m
+     [90m 112 |[39m   [36masync[39m consultarMisDatos(titularTelegramId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mMisDatos[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 113 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.consultarMisDatos'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 114 |[39m   }
+     [90m 115 |[39m
+     [90m 116 |[39m   [90m/** RF-005, RF-006, AC-004, AC-005: el texto exacto que se aceptó, solo para su titular. */[39m[0m
+
+      at PrivacidadServicio.consultarMisDatos (modulos/privacidad/privacidad.contrato.ts:113:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:147:38)
+
+  ● privacidad — autorizaciones y consulta de datos (REQ-021) › AC-005 / TC-125: nadie ve los datos ni la copia de la autorización de otro titular
+
+    NoImplementado: No implementado: PrivacidadServicio.consultarMisDatos
+
+    [0m [90m 111 |[39m   [90m/** RF-004, RF-006, AC-003, AC-005. */[39m
+     [90m 112 |[39m   [36masync[39m consultarMisDatos(titularTelegramId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mMisDatos[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 113 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.consultarMisDatos'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 114 |[39m   }
+     [90m 115 |[39m
+     [90m 116 |[39m   [90m/** RF-005, RF-006, AC-004, AC-005: el texto exacto que se aceptó, solo para su titular. */[39m[0m
+
+      at PrivacidadServicio.consultarMisDatos (modulos/privacidad/privacidad.contrato.ts:113:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:160:38)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-006 / TC-126: la consulta recibe código, responsable y plazo de 10 días hábiles sin el festivo
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:174:34)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-007 / TC-127: los reclamos reciben códigos consecutivos, 15 días hábiles y van a su Responsable
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:187:34)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-008 / TC-128: con un pedido en camino la supresión se avisa, se aprueba diferida y se aplica sola al terminar
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:205:34)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-009 / TC-129: un reclamo pone la marca «reclamo en trámite»; una consulta no
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:222:24)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-010 / TC-130: «Requerir subsanación» con motivo avisa al titular con el plazo de 2 meses; sin motivo se rechaza
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:235:34)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-010 / TC-131: la subsanación se pide hasta el quinto día hábil; el sexto se rechaza
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at radicar (modulos/privacidad/pruebas/integracion.spec.ts:248:40)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:249:21)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-010 / TC-132: sin subsanar en 2 meses desiste; si el titular responde vuelve a «en trámite»
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at radicar (modulos/privacidad/pruebas/integracion.spec.ts:263:40)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:264:22)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-011 / TC-133: la supresión aprobada borra la cuenta de cliente en ese negocio y anonimiza sus pedidos; otro negocio no cambia
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:290:34)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-011 / TC-134: la revocación aprobada tiene el mismo efecto que la supresión en ese negocio
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:313:34)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-011 / TC-135: corrige el nombre escrito y el teléfono compartido con el botón nativo; a mano no
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:323:39)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-011 / TC-136: la supresión del personal termina su vínculo y borra sus datos; no si es el único administrador
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:351:34)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-012 / TC-137: el dueño ve solo los trámites del personal y los datos del titular, nunca pedidos ni clientes
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:374:42)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-013 / TC-138: empleados, domiciliarios y administradores de otro negocio no gestionan reclamos
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:392:34)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-015 / TC-140: una prórroga con motivo amplía 5 o 8 días hábiles y se avisa; la segunda y la sin motivo se rechazan
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:413:34)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-016 / TC-141: negar exige motivo; negado se cierra, se retira la marca y se avisa con la indicación de la SIC
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:431:34)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-017 / TC-142: un reclamo del viernes 2026-12-04 tiene la marca y su plazo de 2 días hábiles vence el miércoles 2026-12-09
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:445:34)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-019 / TC-144: el administrador registra el trámite recibido por correo con su fecha de recibo; sin avisos por bot
+
+    NoImplementado: No implementado: PrivacidadServicio.registrarPorCorreo
+
+    [0m [90m 133 |[39m     cmd[33m:[39m [33mRegistroPorCorreoCmd[39m[33m,[39m
+     [90m 134 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 135 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.registrarPorCorreo'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 136 |[39m   }
+     [90m 137 |[39m
+     [90m 138 |[39m   [90m/** RF-016, RF-017, RF-018, AC-012, AC-013. */[39m[0m
+
+      at PrivacidadServicio.registrarPorCorreo (modulos/privacidad/privacidad.contrato.ts:135:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:454:31)
+
+  ● privacidad — consultas y reclamos (REQ-022) › AC-011 / TC-145: revocar solo la ubicación deja al domiciliario vinculado, pero no puede salir «en camino»
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:466:34)
+
+  ● privacidad — conservación de 1 año (REQ-023) › AC-014 / TC-139: cumplido 1 año del fin de la relación se suprimen los datos y se anonimizan los pedidos
+
+    NoImplementado: No implementado: PrivacidadServicio.tareaDiaria
+
+    [0m [90m 187 |[39m   [90m/** BR-006, RF-015, AC-014, AC-018: la llama el cron diario (desistimientos y conservación de 1 año). */[39m
+     [90m 188 |[39m   [36masync[39m tareaDiaria()[33m:[39m [33mPromise[39m[33m<[39m{ desistidos[33m:[39m number[33m;[39m suprimidos[33m:[39m number }[33m>[39m {
+    [31m[1m>[22m[39m[90m 189 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.tareaDiaria'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 190 |[39m   }
+     [90m 191 |[39m }
+     [90m 192 |[39m[0m
+
+      at PrivacidadServicio.tareaDiaria (modulos/privacidad/privacidad.contrato.ts:189:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:486:34)
+
+  ● privacidad — conservación de 1 año (REQ-023) › AC-018 / TC-143: el último pedido fue el 2026-12-01: el 2027-11-30 sigue; el 2027-12-01 se suprime
+
+    NoImplementado: No implementado: PrivacidadServicio.tareaDiaria
+
+    [0m [90m 187 |[39m   [90m/** BR-006, RF-015, AC-014, AC-018: la llama el cron diario (desistimientos y conservación de 1 año). */[39m
+     [90m 188 |[39m   [36masync[39m tareaDiaria()[33m:[39m [33mPromise[39m[33m<[39m{ desistidos[33m:[39m number[33m;[39m suprimidos[33m:[39m number }[33m>[39m {
+    [31m[1m>[22m[39m[90m 189 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.tareaDiaria'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 190 |[39m   }
+     [90m 191 |[39m }
+     [90m 192 |[39m[0m
+
+      at PrivacidadServicio.tareaDiaria (modulos/privacidad/privacidad.contrato.ts:189:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:502:24)
+
+  ● privacidad — concurrencia y reglas críticas › CL-001 / TC-146: supresión y pedido simultáneos nunca dejan un pedido activo de un cliente suprimido
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:521:34)
+
+  ● privacidad — concurrencia y reglas críticas › Reglas críticas / TC-147: los logs no exponen datos del cliente; al dueño no llegan datos de clientes
+
+    NoImplementado: No implementado: PrivacidadServicio.radicar
+
+    [0m [90m 124 |[39m   [90m/** RF-007 a RF-011, AC-006 a AC-009, AC-017. */[39m
+     [90m 125 |[39m   [36masync[39m radicar(cmd[33m:[39m [33mRadicacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ tramiteId[33m:[39m string[33m;[39m codigo[33m:[39m string[33m;[39m fechaLimite[33m:[39m string[33m;[39m diferida[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PrivacidadServicio.radicar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-020, AC-019: trámite de un cliente sin Telegram recibido en el correo del negocio. */[39m[0m
+
+      at PrivacidadServicio.radicar (modulos/privacidad/privacidad.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/privacidad/pruebas/integracion.spec.ts:544:34)
+
+Test Suites: 1 failed, 1 total
+Tests:       27 failed, 27 total
+Snapshots:   0 total
+Time:        24.607 s
+Ran all test suites matching /src\\modulos\\privacidad\\pruebas/i.

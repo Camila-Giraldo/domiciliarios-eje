@@ -72,8 +72,8 @@
     "privacidad": {
       "spec": "aprobada",
       "revision": "APTA_CON_RESERVAS",
-      "oraculos": "pendiente",
-      "pruebas": "pendiente",
+      "oraculos": "aprobados",
+      "pruebas": "rojas",
       "implementacion": "pendiente",
       "humo": "pendiente",
       "spec_id": "SPEC-008",
