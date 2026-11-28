@@ -287,7 +287,7 @@ export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): v
     if (!negocioId) return responder(ctx, SIN_NEGOCIO);
     const r = await s.catalogo.catalogoParaPersonal(idDe(ctx), negocioId, 'CHAT');
     if (!r.ok) return responder(ctx, r.mensaje);
-    const miniApp = botonMiniApp(negocioId);
+    const miniApp = botonMiniApp(negocioId, 'personal');
     if (miniApp.length) await responder(ctx, { texto: 'También puedes gestionar el catálogo en la Mini App.', botones: [miniApp] });
     if (!r.valor.length) return responder(ctx, 'El catálogo está vacío. Agrega productos con /producto_nuevo');
     for (const p of r.valor) {

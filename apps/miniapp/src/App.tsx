@@ -1,7 +1,7 @@
 /** Entrada de la Mini App: inicia sesión con initData y muestra la pantalla según el papel en el negocio. */
 import { useEffect, useRef, useState } from 'react';
 import { ErrorApi, Perfil, Sesion, iniciarSesion } from './api';
-import { initData, negocioInicial } from './telegram';
+import { initData, modoInicial, negocioInicial } from './telegram';
 import { PedidoCliente } from './pantallas/PedidoCliente';
 import { GestionCatalogo } from './pantallas/GestionCatalogo';
 import { Aviso, Cargando } from './componentes';
@@ -22,7 +22,7 @@ export function App() {
       return;
     }
     try {
-      const { sesion, perfil } = await iniciarSesion(datos, negocioId);
+      const { sesion, perfil } = await iniciarSesion(datos, negocioId, modoInicial() === 'cliente' ? 'CLIENTE' : undefined);
       setEstado({ tipo: 'listo', sesion, perfil });
     } catch (e) {
       setEstado({ tipo: 'error', mensaje: e instanceof ErrorApi ? e.message : 'No se pudo conectar. Revisa tu conexión e intenta de nuevo.' });

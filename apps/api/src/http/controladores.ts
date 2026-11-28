@@ -79,21 +79,29 @@ export class AutenticacionControlador {
   /**
    * Intercambia el initData firmado por Telegram por un token de sesión de la Mini App (ADR-008):
    * { usuario_id, telegram_id, negocio_id, rol }. Con varios negocios, la Mini App elige uno enviando negocioId;
-   * sin elegir, el token sale sin negocio y solo sirve para leer el perfil.
+   * sin elegir, el token sale sin negocio y solo sirve para leer el perfil. Quien es personal y también cliente del
+   * mismo negocio entra como personal, salvo que pida rol «CLIENTE» (botón «Hacer un pedido»); el papel pedido se
+   * acepta solo si la persona lo tiene en ese negocio.
    */
   @Post('telegram-miniapp')
   @HttpCode(200)
-  async miniApp(@Body() cuerpo: { initData?: string; negocioId?: string }) {
+  async miniApp(@Body() cuerpo: { initData?: string; negocioId?: string; rol?: string }) {
     const ahora = this.d.servicios.reloj.ahora();
     const usuario = validarInitData(cuerpo?.initData ?? '', this.d.entorno.tokenBot, ahora);
     if (!usuario) noAutorizado();
     const perfil = await this.d.servicios.perfil(usuario.telegramId);
     const contextos = contextosDe(perfil);
-    const elegido = cuerpo?.negocioId
+    let elegido = cuerpo?.negocioId
       ? contextos.find((c) => c.negocioId === cuerpo.negocioId)
       : contextos.length === 1 ? contextos[0] : undefined;
     if (cuerpo?.negocioId && !elegido) {
       throw new HttpException({ error: 'SIN_PERMISO', mensaje: 'No perteneces a ese negocio.' }, 403);
+    }
+    if (elegido && cuerpo?.rol === 'CLIENTE' && elegido.rol !== 'CLIENTE') {
+      if (!perfil.clienteDe.some((c) => c.negocioId === elegido!.negocioId)) {
+        throw new HttpException({ error: 'NO_ES_CLIENTE', mensaje: 'Para pedir, entra primero con el enlace de clientes del negocio en el chat del bot.' }, 403);
+      }
+      elegido = { negocioId: elegido.negocioId, rol: 'CLIENTE' };
     }
     const sesion: SesionMiniApp = {
       sub: usuario.telegramId, usuario_id: perfil.usuarioId, telegram_id: usuario.telegramId,

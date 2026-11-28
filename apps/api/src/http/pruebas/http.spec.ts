@@ -185,6 +185,21 @@ describe('http — catálogo y pedido desde la Mini App', () => {
     expect(r.body.sesion).toMatchObject({ negocio_id: ctx.negocioId, rol: 'ADMIN' });
   });
 
+  it('quien es administrador y también cliente entra como personal, o como cliente si lo pide; sin ser cliente no puede pedirlo', async () => {
+    const ctx = await preparar();
+    const admin = await entorno.prisma.usuario.findUniqueOrThrow({ where: { telegramId: ctx.admin } });
+    const login = (telegramId: string, rol?: string) =>
+      request(app.getHttpServer()).post('/api/auth/telegram-miniapp').send({ initData: initData(telegramId, ahoraS()), negocioId: ctx.negocioId, rol });
+    expect((await login(ctx.admin, 'CLIENTE').expect(403)).body.error).toBe('NO_ES_CLIENTE');
+    await entorno.prisma.clienteNegocio.create({ data: { negocioId: ctx.negocioId, usuarioId: admin.id, telefonoVerificado: '+573000000002' } });
+    expect((await login(ctx.admin).expect(200)).body.sesion.rol).toBe('ADMIN');
+    const comoCliente = await login(ctx.admin, 'CLIENTE').expect(200);
+    expect(comoCliente.body.sesion).toMatchObject({ negocio_id: ctx.negocioId, rol: 'CLIENTE' });
+    await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/zonas`).set('Authorization', `Bearer ${comoCliente.body.token}`).expect(200);
+    // Pedir otro papel distinto de «CLIENTE» no cambia nada: el personal sale de la base, no de la petición.
+    expect((await login(CLIENTE, 'ADMIN').expect(200)).body.sesion.rol).toBe('CLIENTE');
+  });
+
   it('un token de un negocio no sirve en las rutas de otro (aislamiento por negocio)', async () => {
     const ctx = await preparar();
     const otro = await negocioActivo(entorno.prisma, 'Negocio B', 'Manizales', '900000003');

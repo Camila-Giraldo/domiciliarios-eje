@@ -29,7 +29,7 @@ export async function entrarConCodigo(ctx: Ctx, s: Servicios, codigo: string): P
       await s.sesiones.terminar(id);
       return responder(ctx, {
         texto: 'Bienvenido de nuevo. ¿Hacemos un pedido?',
-        botones: [[{ texto: 'Hacer un pedido', accion: 'cP' }, ...botonMiniApp(r.valor.negocioId)]],
+        botones: [[{ texto: 'Hacer un pedido', accion: 'cP' }, ...botonMiniApp(r.valor.negocioId, 'cliente')]],
       });
     }
     const texto = await s.pedidos.textoAutorizacionCliente(r.valor.negocioId);
@@ -156,7 +156,7 @@ export function registrarFlujosDeRegistro(bot: Bot, s: Servicios, pasos: Pasos):
     await s2.sesiones.terminar(idDe(ctx));
     if (!r.ok) return void (await ctx.reply(r.mensaje, SIN_TECLADO));
     await ctx.reply('Quedaste registrado como cliente del negocio.', SIN_TECLADO);
-    await responder(ctx, { texto: '¿Hacemos un pedido?', botones: [[{ texto: 'Hacer un pedido', accion: 'cP' }, ...botonMiniApp(r.valor.negocioId)]] });
+    await responder(ctx, { texto: '¿Hacemos un pedido?', botones: [[{ texto: 'Hacer un pedido', accion: 'cP' }, ...botonMiniApp(r.valor.negocioId, 'cliente')]] });
   });
 
   // Texto escrito cuando se espera el botón de contacto: el servicio rechaza el número escrito a mano (AC-003).

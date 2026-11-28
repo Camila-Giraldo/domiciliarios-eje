@@ -74,13 +74,15 @@ export async function negocioDelPersonal(s: Servicios, telegramId: string, roles
 
 /**
  * Botón que abre la Mini App en el negocio indicado (MINIAPP_URL, HTTPS). Sin la variable configurada no se ofrece,
- * así el bot sigue funcionando solo por chat.
+ * así el bot sigue funcionando solo por chat. «modo» dice con qué papel se abre: quien es personal y también cliente
+ * del mismo negocio pide como cliente desde «Hacer un pedido» y gestiona desde /catalogo. El backend valida el papel.
  */
-export function botonMiniApp(negocioId: string): Boton[] {
+export function botonMiniApp(negocioId: string, modo: 'cliente' | 'personal'): Boton[] {
   const base = process.env.MINIAPP_URL?.trim();
   if (!base || !base.startsWith('https://')) return [];
   const url = new URL(base);
   url.searchParams.set('negocio', negocioId);
+  url.searchParams.set('modo', modo);
   return [{ texto: T.abrirMiniApp, accion: 'miniapp', miniApp: url.toString() }];
 }
 

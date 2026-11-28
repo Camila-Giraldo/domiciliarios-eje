@@ -29,6 +29,12 @@ export function negocioInicial(): string | undefined {
   return new URLSearchParams(window.location.search).get('negocio') ?? webApp()?.initDataUnsafe?.start_param ?? undefined;
 }
 
+/** Papel con el que el bot abrió la Mini App: «cliente» desde «Hacer un pedido», «personal» desde /catalogo. */
+export function modoInicial(): 'cliente' | 'personal' | undefined {
+  const modo = new URLSearchParams(window.location.search).get('modo');
+  return modo === 'cliente' || modo === 'personal' ? modo : undefined;
+}
+
 export function listo(): void {
   webApp()?.ready();
   webApp()?.expand();

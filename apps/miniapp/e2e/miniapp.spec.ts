@@ -25,6 +25,21 @@ test('el inicio de sesión envía el initData firmado y el negocio del enlace', 
   expect(peticiones[0]).toEqual({ metodo: 'POST', ruta: '/api/auth/telegram-miniapp', cuerpo: { initData: 'firmado-por-telegram', negocioId: NEGOCIO } });
 });
 
+test('abierta desde «Hacer un pedido» pide entrar como cliente; desde /catalogo, sin papel (personal)', async ({ page }) => {
+  const peticiones = await simularApi(page, (p) => {
+    if (p.ruta === '/api/auth/telegram-miniapp') return { cuerpo: sesion(p.cuerpo.rol === 'CLIENTE' ? 'CLIENTE' : 'ADMIN') };
+    if (p.ruta === `${base}/catalogo`) return ok(CATALOGO);
+    if (p.ruta === `${base}/pedidos/inicio`) return ok(undefined);
+    if (p.ruta === `${base}/catalogo?vista=personal`) return ok([]);
+    if (p.ruta === `${base}/categorias`) return ok([]);
+  });
+  await abrirEnTelegram(page, { ruta: `/?negocio=${NEGOCIO}&modo=cliente` });
+  await expect(page.getByRole('heading', { name: 'Catálogo' })).toBeVisible();
+  await page.goto(`/?negocio=${NEGOCIO}&modo=personal`);
+  await expect(page.getByRole('heading', { name: 'Catálogo del negocio' })).toBeVisible();
+  expect(peticiones.filter((p) => p.ruta === '/api/auth/telegram-miniapp').map((p) => p.cuerpo.rol)).toEqual(['CLIENTE', undefined]);
+});
+
 test('el cliente arma el pedido y lo entrega al chat sin enviar ubicación; la Mini App se cierra', async ({ page }) => {
   const peticiones = await simularApi(page, (p) => {
     if (p.ruta === '/api/auth/telegram-miniapp') return { cuerpo: sesion('CLIENTE') };
