@@ -12,9 +12,11 @@ async function arrancar() {
   // El mismo trabajo que el cron externo de cada minuto y el diario (ADR-003).
   setInterval(() => {
     servicios.despacho.expirarAsignacionesVencidas().catch((e) => console.error('cron de cada minuto:', (e as Error).message));
+    servicios.privacidad.aplicarDiferidas().catch((e) => console.error('cron de cada minuto:', (e as Error).message));
   }, 60_000);
   setInterval(() => {
     servicios.identidad.expirarSolicitudesVencidas().catch((e) => console.error('cron diario:', (e as Error).message));
+    servicios.privacidad.tareaDiaria().catch((e) => console.error('cron diario:', (e as Error).message));
   }, 3_600_000);
 
   // Si el bot ya recibe mensajes por el webhook de Vercel, el modo local lo dejaría sin servicio: no arranca.
@@ -30,6 +32,7 @@ async function arrancar() {
     { command: 'pedir', description: 'Hacer un pedido' },
     { command: 'mis_pedidos', description: 'Mis pedidos en curso' },
     { command: 'servicios', description: 'Mis servicios (domiciliario)' },
+    { command: 'privacidad', description: 'Mis datos, consultas y reclamos' },
     { command: 'cancelar', description: 'Cancelar lo que estoy haciendo' },
   ]);
   console.log('Bot local escuchando. Escríbele desde Telegram. Ctrl+C para detenerlo.');

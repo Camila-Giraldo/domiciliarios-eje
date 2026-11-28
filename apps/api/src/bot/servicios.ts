@@ -9,6 +9,7 @@ import { CatalogoServicio } from '../modulos/catalogo/catalogo.contrato';
 import { PedidosServicio } from '../modulos/pedidos/pedidos.contrato';
 import { DespachoServicio } from '../modulos/despacho/despacho.contrato';
 import { SeguimientoServicio } from '../modulos/seguimiento/seguimiento.contrato';
+import { PrivacidadServicio } from '../modulos/privacidad/privacidad.contrato';
 import { SesionesBot } from './sesiones';
 
 export interface Servicios {
@@ -18,6 +19,7 @@ export interface Servicios {
   pedidos: PedidosServicio;
   despacho: DespachoServicio;
   seguimiento: SeguimientoServicio;
+  privacidad: PrivacidadServicio;
   sesiones: SesionesBot;
   perfil: (telegramId: string) => ReturnType<typeof perfilDe>;
   asegurarDueno: (telegramId: string, nombreCuenta: string) => Promise<void>;
@@ -35,6 +37,7 @@ export function armarServicios(prisma: PrismaClient, notificador: Notificador, r
     pedidos: new PedidosServicio(prisma, notificador, reloj, registro),
     despacho: new DespachoServicio(prisma, notificador, reloj, registro),
     seguimiento: new SeguimientoServicio(prisma, notificador, reloj, registro),
+    privacidad: new PrivacidadServicio(prisma, notificador, reloj, registro),
     sesiones: new SesionesBot(prisma, reloj),
     perfil: (telegramId) => perfilDe(prisma, telegramId),
     asegurarDueno: (telegramId, nombreCuenta) => asegurarDueno(prisma, telegramId, nombreCuenta),

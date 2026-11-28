@@ -286,7 +286,7 @@ export class PrivacidadServicio {
     });
     for (const destino of await this.responsablesDe(tramite)) {
       await this.notificador.enviar(destino, 'tramite_nuevo', {
-        codigo: codigoDe(tramite.numero), tipo: reclamo ? `reclamo de ${NOMBRE_OBJETO[cmd.objeto!]}` : 'consulta', descripcion: tramite.descripcion, fechaLimite: tramite.fechaLimite,
+        codigo: codigoDe(tramite.numero), tramiteId: tramite.id, tipo: reclamo ? `reclamo de ${NOMBRE_OBJETO[cmd.objeto!]}` : 'consulta', descripcion: tramite.descripcion, fechaLimite: tramite.fechaLimite,
       });
     }
     this.registro.info('trámite de privacidad radicado', { tramiteId: tramite.id, tipo: tramite.tipo });
@@ -627,5 +627,11 @@ export class PrivacidadServicio {
     }
     if (desistidos || suprimidos) this.registro.info('tarea diaria de privacidad', { desistidos, suprimidos });
     return { desistidos, suprimidos };
+  }
+
+  /** Consulta para el bot (B2): los trámites del propio titular con su estado. */
+  async misTramites(titularTelegramId: string): Promise<ResumenTramite[]> {
+    const lista = await this.prisma.tramitePrivacidad.findMany({ where: { titularTelegramId }, orderBy: { numero: 'asc' } });
+    return lista.map((t) => this.resumen(t));
   }
 }

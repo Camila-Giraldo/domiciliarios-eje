@@ -58,13 +58,15 @@ export class TelegramControlador {
 export class CronControlador {
   constructor(@Inject(DEPENDENCIAS) private readonly d: Dependencias) {}
 
-  /** Cron externo cada minuto (ADR-003): asignaciones sin respuesta en 3 minutos (SPEC-005 RF-005). */
+  /** Cron externo cada minuto (ADR-003): asignaciones sin respuesta en 3 minutos (SPEC-005 RF-005) y supresiones diferidas. */
   @Post('frequent')
   @HttpCode(200)
   async frecuente(@Req() req: { headers: Record<string, string | undefined> }) {
     if (req.headers['x-cron-secret'] !== this.d.entorno.secretoCron) noAutorizado();
     const asignacionesExpiradas = await this.d.servicios.despacho.expirarAsignacionesVencidas();
-    return { asignacionesExpiradas };
+    // SPEC-008 RF-010: supresiones diferidas cuyo pedido ya terminó.
+    const supresionesAplicadas = await this.d.servicios.privacidad.aplicarDiferidas();
+    return { asignacionesExpiradas, supresionesAplicadas };
   }
 
   /** Vercel Cron diario (envía «Authorization: Bearer <CRON_SECRET>»): solicitudes vencidas a los 7 días (SPEC-001 RF-018). */
@@ -72,7 +74,9 @@ export class CronControlador {
   async diario(@Req() req: { headers: Record<string, string | undefined> }) {
     if (req.headers.authorization !== `Bearer ${this.d.entorno.secretoCron}`) noAutorizado();
     const solicitudesExpiradas = await this.d.servicios.identidad.expirarSolicitudesVencidas();
-    return { solicitudesExpiradas };
+    // SPEC-008 BR-006 y RF-015: desistimientos a los 2 meses y conservación de 1 año.
+    const privacidad = await this.d.servicios.privacidad.tareaDiaria();
+    return { solicitudesExpiradas, tramitesDesistidos: privacidad.desistidos, titularesSuprimidos: privacidad.suprimidos };
   }
 }
 

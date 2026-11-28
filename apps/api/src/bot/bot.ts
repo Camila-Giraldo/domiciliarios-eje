@@ -11,6 +11,7 @@ import { entrarConCodigo, esCodigoDeAcceso, registrarFlujosDeRegistro } from './
 import { registrarAdministracion } from './flujos/administracion';
 import { registrarPedidos } from './flujos/pedidos';
 import { registrarDomiciliario } from './flujos/domiciliario';
+import { registrarPrivacidad } from './flujos/privacidad';
 
 export interface OpcionesBot {
   botInfo?: BotConfig<Context>['botInfo'];
@@ -81,6 +82,7 @@ export function crearBot(token: string, s: Servicios, opciones: OpcionesBot = {}
   registrarAdministracion(bot, s, pasos);
   registrarPedidos(bot, s, pasos);
   registrarDomiciliario(bot, s, pasos);
+  registrarPrivacidad(bot, s, pasos);
 
   // ---- Mensajes que dependen del paso de la conversación ----
   bot.on('message:contact', async (ctx) => {

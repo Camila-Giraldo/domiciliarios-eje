@@ -75,14 +75,14 @@ describe('http — tareas programadas', () => {
     });
     await request(app.getHttpServer()).post('/api/cron/frequent').expect(401);
     const r = await request(app.getHttpServer()).post('/api/cron/frequent').set('X-Cron-Secret', ENTORNO_PRUEBA.secretoCron).expect(200);
-    expect(r.body).toEqual({ asignacionesExpiradas: 1 });
+    expect(r.body).toEqual({ asignacionesExpiradas: 1, supresionesAplicadas: 0 });
     expect(sim.ultimo(n.admin).texto).toMatch(/no respondió en 3 minutos/);
   });
 
   it('el cron diario acepta solo «Authorization: Bearer <secreto>»', async () => {
     await request(app.getHttpServer()).get('/api/cron/daily').set('X-Cron-Secret', ENTORNO_PRUEBA.secretoCron).expect(401);
     const r = await request(app.getHttpServer()).get('/api/cron/daily').set('Authorization', `Bearer ${ENTORNO_PRUEBA.secretoCron}`).expect(200);
-    expect(r.body).toEqual({ solicitudesExpiradas: 0 });
+    expect(r.body).toEqual({ solicitudesExpiradas: 0, tramitesDesistidos: 0, titularesSuprimidos: 0 });
   });
 });
 

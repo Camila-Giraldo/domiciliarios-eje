@@ -81,6 +81,31 @@ const AVISOS: Record<string, (datos: Datos) => MensajeBot> = {
       ? `Un domiciliario quedó no disponible; volvieron a la consola los pedidos ${d(x, 'pedidos')} (/despacho).`
       : 'Un domiciliario de tu negocio quedó no disponible.',
   }),
+  // ---- Privacidad (SPEC-008) ----
+  tramite_recibido: (x) => ({
+    texto:
+      `Recibimos tu ${d(x, 'tipo')}. Código de trámite: ${d(x, 'codigo')}.\n` +
+      `Te responderemos a más tardar el ${d(x, 'fechaLimite')} (${d(x, 'dias')} días hábiles, prorrogables por ${d(x, 'prorroga')}).` +
+      (x.diferida === 'sí' ? '\nComo tienes un pedido o servicio en curso, la supresión o revocación se aplicará cuando termine.' : ''),
+  }),
+  tramite_nuevo: (x) => ({
+    texto: `Nuevo trámite de datos personales ${d(x, 'codigo')}: ${d(x, 'tipo')}.\n«${d(x, 'descripcion')}»\nFecha límite de respuesta: ${d(x, 'fechaLimite')}.`,
+    botones: x.tramiteId ? [[{ texto: 'Ver trámite', accion: `yV:${d(x, 'tramiteId')}` }]] : undefined,
+  }),
+  tramite_subsanacion: (x) => ({
+    texto:
+      `Tu reclamo ${d(x, 'codigo')} está incompleto: ${d(x, 'motivo')}.\n` +
+      `Complétalo con /privacidad → Mis trámites. Si no lo completas antes del ${d(x, 'desistimiento')} (2 meses), se entenderá que desististe.`,
+  }),
+  tramite_subsanado: (x) => ({ texto: `El titular completó el reclamo ${d(x, 'codigo')}; sigue en trámite.` }),
+  tramite_prorroga: (x) => ({ texto: `Tu trámite ${d(x, 'codigo')} se prorrogó: ${d(x, 'motivo')}. Nueva fecha límite de respuesta: ${d(x, 'fechaLimite')}.` }),
+  tramite_respondido: (x) => ({ texto: `Respuesta a tu consulta ${d(x, 'codigo')}:\n${d(x, 'respuesta')}` }),
+  tramite_resuelto: (x) => ({ texto: `Tu reclamo ${d(x, 'codigo')} fue aprobado y ya se aplicó la ${d(x, 'objeto')}.` }),
+  tramite_aprobado_diferido: (x) => ({
+    texto: `Tu reclamo ${d(x, 'codigo')} fue aprobado. Como tienes un pedido o servicio en curso, la ${d(x, 'objeto')} se aplicará cuando termine.`,
+  }),
+  tramite_negado: (x) => ({ texto: `Tu reclamo ${d(x, 'codigo')} fue negado. Motivo: ${d(x, 'motivo')}.\n${d(x, 'sic')}` }),
+  tramite_desistido: (x) => ({ texto: `Tu reclamo ${d(x, 'codigo')} se cerró por desistimiento: pasaron 2 meses sin que lo completaras.` }),
 };
 
 export function aviso(plantilla: string, datos: Datos = {}): MensajeBot | null {
@@ -166,16 +191,19 @@ export const AYUDA_ADMIN =
   '/zona_nueva Barrio, 5000 · /zonas\n' +
   '/horario lun a vie 08:00-20:00 (o «cerrado»; también «todos») · /festivos · /horario_festivo 2026-12-08 10:00-14:00\n' +
   '/pago efectivo Efectivo (efectivo, transferencia o datafono) · /minimo 10000\n' +
-  '/datos — dirección, teléfono y nombre del negocio';
+  '/datos — dirección, teléfono y nombre del negocio\n' +
+  '/privacidad — tus datos y los trámites de datos de tus clientes';
 
 export const AYUDA_EMPLEADO =
-  'Opciones del empleado:\n/pedidos — pedidos en curso\n/despacho — pedidos sin domiciliario\n/catalogo — productos · /categoria_nueva Nombre · /producto_nuevo';
+  'Opciones del empleado:\n/pedidos — pedidos en curso\n/despacho — pedidos sin domiciliario\n/catalogo — productos · /categoria_nueva Nombre · /producto_nuevo\n' +
+  '/privacidad — tus datos, consultas y reclamos';
 
 export const AYUDA_DOMICILIARIO =
   'Opciones del domiciliario:\n/servicios — tus pedidos a cargo\n/disponible · /no_disponible\n' +
-  'Para salir con un pedido comparte tu ubicación en tiempo real con el bot.';
+  'Para salir con un pedido comparte tu ubicación en tiempo real con el bot.\n/privacidad — tus datos, consultas y reclamos';
 
 export const AYUDA_DUENO =
-  'Opciones del dueño de la plataforma:\n/negocios_pendientes — solicitudes de negocio\n/suscripciones — estado de cada negocio\n/festivo 2026-12-08 Inmaculada Concepción';
+  'Opciones del dueño de la plataforma:\n/negocios_pendientes — solicitudes de negocio\n/suscripciones — estado de cada negocio\n/festivo 2026-12-08 Inmaculada Concepción\n' +
+  '/privacidad — trámites de datos del personal';
 
-export const AYUDA_CLIENTE = 'Opciones del cliente:\n/pedir — hacer un pedido\n/mis_pedidos — pedidos en curso';
+export const AYUDA_CLIENTE = 'Opciones del cliente:\n/pedir — hacer un pedido\n/mis_pedidos — pedidos en curso\n/privacidad — tus datos, consultas y reclamos';
