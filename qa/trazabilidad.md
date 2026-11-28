@@ -124,3 +124,30 @@ Formato del skill `matriz-de-trazabilidad`. S2 agrega AC y TC; S3 la ruta de la 
 | SPEC-006/REQ-010 | SPEC-006 | AC-066 | TC-118 | apps/api/src/modulos/seguimiento/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-006/REQ-010 | SPEC-006 | AC-067 | TC-119 | apps/api/src/modulos/seguimiento/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-006/REQ-010 | SPEC-006 | reglas críticas | TC-120 | apps/api/src/modulos/seguimiento/pruebas/integracion.spec.ts |  | verde (2026-11-28) | datos sensibles en mensajes y logs |
+| SPEC-008/REQ-021 | SPEC-008 | AC-001 | TC-121 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-021 | SPEC-008 | AC-002 | TC-122 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-021 | SPEC-008 | AC-003 | TC-123 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-021 | SPEC-008 | AC-004 | TC-124 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-021 | SPEC-008 | AC-005 | TC-125 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-006 | TC-126 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-007 | TC-127 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-008 | TC-128 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-009 | TC-129 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-010 | TC-130 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-010 | TC-131 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-010 | TC-132 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-011 | TC-133 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-011 | TC-134 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-011 | TC-135 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-011 | TC-136 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-012 | TC-137 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-013 | TC-138 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-023 | SPEC-008 | AC-014 | TC-139 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-015 | TC-140 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-016 | TC-141 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-017 | TC-142 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-023 | SPEC-008 | AC-018 | TC-143 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-019 | TC-144 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-011 | TC-145 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | AC-008 | TC-146 |  |  | pendiente (S3) |  |
+| SPEC-008/REQ-022 | SPEC-008 | reglas críticas | TC-147 |  |  | pendiente (S3) |  |
