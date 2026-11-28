@@ -230,4 +230,14 @@ export class CatalogoServicio {
     if (sinPermiso) return sinPermiso;
     return ok(await this.vista(negocioId, true));
   }
+
+  /** Consulta para el bot y la Mini App (B2): categorías del negocio con su número de productos. */
+  async listarCategorias(actorTelegramId: string, negocioId: string): Promise<Resultado<{ categoriaId: string; nombre: string; productos: number }[]>> {
+    const sinPermiso = await this.soloPersonal(actorTelegramId, negocioId);
+    if (sinPermiso) return sinPermiso;
+    const categorias = await this.prisma.categoriaProducto.findMany({
+      where: { negocioId }, include: { _count: { select: { productos: true } } }, orderBy: { nombre: 'asc' },
+    });
+    return ok(categorias.map((c) => ({ categoriaId: c.id, nombre: c.nombre, productos: c._count.productos })));
+  }
 }

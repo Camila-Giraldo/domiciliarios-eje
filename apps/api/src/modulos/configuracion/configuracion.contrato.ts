@@ -5,6 +5,7 @@
 import { EstadoPedido, PrismaClient, TipoFormaPago } from '@prisma/client';
 import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { esDueno, esPersonal, personalDe, rolEn } from '../../comunes/acceso';
+import { numeroPedido } from '../../comunes/pedido-estado';
 import { enColombia, fallo, minutosDe, normalizar, ok, okVacio, vacio } from '../../comunes/util';
 
 const TOPE_POR_DEFECTO = 3; // DEC-E40
@@ -330,8 +331,9 @@ export class ConfiguracionServicio {
       await this.notificador.enviar(admin, 'suscripcion_vencida', { cancelados: String(cancelados.length) });
     }
     for (const p of cancelados) {
-      if (p.clienteTelegramId) await this.notificador.enviar(p.clienteTelegramId, 'pedido_cancelado', { motivo: 'suscripción vencida' });
-      if (p.domiciliarioTelegramId) await this.notificador.enviar(p.domiciliarioTelegramId, 'servicio_cancelado', { motivo: 'suscripción vencida' });
+      const datos = { pedido: numeroPedido(p.id), motivo: 'suscripción vencida' };
+      if (p.clienteTelegramId) await this.notificador.enviar(p.clienteTelegramId, 'pedido_cancelado', datos);
+      if (p.domiciliarioTelegramId) await this.notificador.enviar(p.domiciliarioTelegramId, 'servicio_cancelado', datos);
     }
     this.registro.info('negocio vencido', { negocioId, cancelados: cancelados.length });
     return ok({ cancelados: cancelados.length });

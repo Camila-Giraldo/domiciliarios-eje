@@ -341,6 +341,7 @@ export class IdentidadServicio {
     for (const admin of await personalDe(this.prisma, negocioId, ['ADMIN'])) {
       await this.notificador.enviar(admin, 'nueva_solicitud_vinculacion', {
         nombreCuenta: cmd.nombreCuenta, rol: cmd.rol === 'DOMICILIARIO' ? 'domiciliario' : 'empleado',
+        solicitudId: resultado.valor.solicitudId,
       });
     }
     this.registro.info('solicitud de vinculación registrada', { solicitudId: resultado.valor.solicitudId });

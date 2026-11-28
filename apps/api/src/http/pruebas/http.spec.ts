@@ -1,0 +1,144 @@
+/**
+ * Pruebas de la API HTTP (B2): secretos del webhook y de los crons, sesión de la Mini App con initData firmado
+ * y endpoints de catálogo y pedido. PostgreSQL real (Testcontainers); ninguna llamada sale a Telegram.
+ */
+import 'reflect-metadata';
+import { createHmac } from 'crypto';
+import { INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import request from 'supertest';
+import { Entorno, levantarBase, limpiar, negocioActivo } from '../../modulos/identidad/pruebas/apoyo';
+import { ENTORNO_PRUEBA, Simulador } from '../../bot/pruebas/simulador';
+import { AplicacionModulo } from '../aplicacion';
+import { firmarToken } from '../seguridad';
+
+let entorno: Entorno;
+let app: INestApplication;
+let sim: Simulador;
+const CLIENTE = '900000031';
+
+/** initData como lo firma Telegram (algoritmo publicado para Mini Apps), con datos sintéticos. */
+function initData(telegramId: string, authDate: number, token = ENTORNO_PRUEBA.tokenBot): string {
+  const params = new URLSearchParams({ auth_date: String(authDate), query_id: 'AAA', user: JSON.stringify({ id: Number(telegramId), first_name: 'Cliente' }) });
+  const comprobacion = [...params.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}=${v}`).join('\n');
+  const secreto = createHmac('sha256', 'WebAppData').update(token).digest();
+  params.set('hash', createHmac('sha256', secreto).update(comprobacion).digest('hex'));
+  return params.toString();
+}
+
+const ahoraS = () => Math.floor(sim.reloj.ahora().getTime() / 1000);
+
+beforeAll(async () => {
+  entorno = await levantarBase();
+}, 180_000);
+
+afterAll(async () => {
+  await app?.close();
+  await entorno?.prisma.$disconnect();
+  await entorno?.contenedor.stop();
+});
+
+beforeEach(async () => {
+  await limpiar(entorno.prisma);
+  await app?.close();
+  sim = new Simulador(entorno.prisma);
+  const modulo = await Test.createTestingModule({ imports: [AplicacionModulo.con(sim.deps)] }).compile();
+  app = modulo.createNestApplication({ logger: false });
+  await app.init();
+});
+
+describe('http — webhook de Telegram', () => {
+  it('rechaza la petición sin el secreto del webhook y procesa la que lo trae', async () => {
+    const update = { update_id: 1, message: { message_id: 1, date: 0, chat: { id: 900000050, type: 'private' }, from: { id: 900000050, is_bot: false, first_name: 'X' }, text: 'hola' } };
+    await request(app.getHttpServer()).post('/api/telegram/webhook').send(update).expect(401);
+    await request(app.getHttpServer()).post('/api/telegram/webhook').set('X-Telegram-Bot-Api-Secret-Token', 'otro').send(update).expect(401);
+    expect(sim.llamadas).toHaveLength(0);
+    await request(app.getHttpServer()).post('/api/telegram/webhook').set('X-Telegram-Bot-Api-Secret-Token', ENTORNO_PRUEBA.secretoWebhook).send(update).expect(200);
+    expect(sim.ultimo('900000050').texto).toMatch(/No entendí/);
+  });
+});
+
+describe('http — tareas programadas', () => {
+  it('el cron de cada minuto exige su secreto y expira las asignaciones vencidas', async () => {
+    const n = await negocioActivo(entorno.prisma);
+    const pedido = await entorno.prisma.pedido.create({ data: { negocioId: n.negocio.id, estado: 'LISTO_PARA_RECOGER', domiciliarioTelegramId: '900000011' } });
+    await entorno.prisma.asignacion.create({
+      data: { negocioId: n.negocio.id, pedidoId: pedido.id, domiciliarioTelegramId: '900000011', asignadoPorTelegramId: n.admin, expiraEn: new Date('2026-12-01T09:50:00-05:00') },
+    });
+    await request(app.getHttpServer()).post('/api/cron/frequent').expect(401);
+    const r = await request(app.getHttpServer()).post('/api/cron/frequent').set('X-Cron-Secret', ENTORNO_PRUEBA.secretoCron).expect(200);
+    expect(r.body).toEqual({ asignacionesExpiradas: 1 });
+    expect(sim.ultimo(n.admin).texto).toMatch(/no respondió en 3 minutos/);
+  });
+
+  it('el cron diario acepta solo «Authorization: Bearer <secreto>»', async () => {
+    await request(app.getHttpServer()).get('/api/cron/daily').set('X-Cron-Secret', ENTORNO_PRUEBA.secretoCron).expect(401);
+    const r = await request(app.getHttpServer()).get('/api/cron/daily').set('Authorization', `Bearer ${ENTORNO_PRUEBA.secretoCron}`).expect(200);
+    expect(r.body).toEqual({ solicitudesExpiradas: 0 });
+  });
+});
+
+describe('http — sesión de la Mini App (ADR-008)', () => {
+  it('rechaza initData con firma falsa, de otro bot o vencido', async () => {
+    for (const dato of [initData(CLIENTE, ahoraS()).replace(/hash=[0-9a-f]+/, 'hash=00'), initData(CLIENTE, ahoraS(), '999:OTRO'), initData(CLIENTE, ahoraS() - 25 * 3600), '']) {
+      await request(app.getHttpServer()).post('/api/auth/telegram-miniapp').send({ initData: dato }).expect(401);
+    }
+  });
+
+  it('con initData válido entrega un token; sin token o con uno vencido o alterado la API responde 401', async () => {
+    const r = await request(app.getHttpServer()).post('/api/auth/telegram-miniapp').send({ initData: initData(CLIENTE, ahoraS()) }).expect(200);
+    expect(r.body.perfil).toEqual({ esDueno: false, vinculos: [], clienteDe: [] });
+    const token = r.body.token as string;
+    await request(app.getHttpServer()).get('/api/miniapp/perfil').set('Authorization', `Bearer ${token}`).expect(200);
+    await request(app.getHttpServer()).get('/api/miniapp/perfil').expect(401);
+    await request(app.getHttpServer()).get('/api/miniapp/perfil').set('Authorization', `Bearer ${token.slice(0, -2)}xx`).expect(401);
+    const vencido = firmarToken({ sub: CLIENTE }, ENTORNO_PRUEBA.secretoJwt, new Date(sim.reloj.ahora().getTime() - 2 * 3600_000));
+    await request(app.getHttpServer()).get('/api/miniapp/perfil').set('Authorization', `Bearer ${vencido}`).expect(401);
+  });
+});
+
+describe('http — catálogo y pedido desde la Mini App', () => {
+  async function preparar() {
+    const n = await negocioActivo(entorno.prisma);
+    const negocioId = n.negocio.id;
+    for (let dia = 0; dia < 7; dia++) await entorno.prisma.horarioAtencion.create({ data: { negocioId, diaSemana: dia, apertura: '06:00', cierre: '23:00' } });
+    const zona = await entorno.prisma.zonaCobertura.create({ data: { negocioId, nombreBarrio: 'Barrio Prueba', nombreNormalizado: 'barrio prueba', tarifaDomicilio: 5000 } });
+    const pago = await entorno.prisma.formaPagoNegocio.create({ data: { negocioId, tipo: 'TRANSFERENCIA', nombre: 'Nequi', cobroAlEntregar: false } });
+    const categoria = await entorno.prisma.categoriaProducto.create({ data: { negocioId, nombre: 'Comidas', nombreNormalizado: 'comidas' } });
+    const arepa = await entorno.prisma.producto.create({ data: { negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
+    const u = await entorno.prisma.usuario.create({ data: { telegramId: CLIENTE, nombreCuenta: 'Cliente Prueba' } });
+    await entorno.prisma.clienteNegocio.create({ data: { negocioId, usuarioId: u.id, telefonoVerificado: '+573000000031' } });
+    const token = firmarToken({ sub: CLIENTE }, ENTORNO_PRUEBA.secretoJwt, sim.reloj.ahora());
+    return { ...n, negocioId, zona, pago, arepa, token };
+  }
+
+  it('el catálogo de la Mini App es el mismo que el del chat (SPEC-003 AC-011)', async () => {
+    const ctx = await preparar();
+    const r = await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/catalogo`).set('Authorization', `Bearer ${ctx.token}`).expect(200);
+    const chat = await sim.deps.servicios.catalogo.catalogoParaCliente(CLIENTE, ctx.negocioId, 'CHAT');
+    expect(chat.ok && r.body.valor).toEqual(chat.ok && chat.valor);
+  });
+
+  it('cotiza, pide confirmación y crea el pedido con el pin', async () => {
+    const ctx = await preparar();
+    const borrador = { items: [{ productoId: ctx.arepa.id, cantidad: 2 }], zonaId: ctx.zona.id, direccion: 'Calle Prueba 12-34', pin: { lat: 5.07, lng: -75.51 }, formaPagoId: ctx.pago.id };
+    const auth = { Authorization: `Bearer ${ctx.token}` };
+    const cot = await request(app.getHttpServer()).post(`/api/miniapp/negocios/${ctx.negocioId}/cotizacion`).set(auth).send({ items: borrador.items, zonaId: ctx.zona.id }).expect(200);
+    expect(cot.body.valor).toEqual({ subtotal: 12000, tarifa: 5000, total: 17000 });
+    const paso1 = await request(app.getHttpServer()).post(`/api/miniapp/negocios/${ctx.negocioId}/pedidos`).set(auth).send({ borrador }).expect(200);
+    expect(paso1.body.valor.tipo).toBe('REQUIERE_CONFIRMACION');
+    const paso2 = await request(app.getHttpServer()).post(`/api/miniapp/negocios/${ctx.negocioId}/pedidos`).set(auth).send({ borrador, confirmado: true }).expect(200);
+    expect(paso2.body.valor.tipo).toBe('CREADO');
+    expect(await entorno.prisma.pedido.findFirstOrThrow()).toMatchObject({ estado: 'RECIBIDO', puntoEntregaLat: 5.07, total: 17000 });
+  });
+
+  it('otra persona no ve el catálogo, los barrios ni puede gestionar productos del negocio', async () => {
+    const ctx = await preparar();
+    const ajeno = { Authorization: `Bearer ${firmarToken({ sub: '900000077' }, ENTORNO_PRUEBA.secretoJwt, sim.reloj.ahora())}` };
+    await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/catalogo`).set(ajeno).expect(403);
+    await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/zonas`).set(ajeno).expect(403);
+    const r = await request(app.getHttpServer()).patch(`/api/miniapp/negocios/${ctx.negocioId}/productos/${ctx.arepa.id}/precio`).set(ajeno).send({ precio: 1, confirmado: true }).expect(403);
+    expect(r.body).toMatchObject({ error: 'SIN_PERMISO' });
+    expect((await entorno.prisma.producto.findUniqueOrThrow({ where: { id: ctx.arepa.id } })).precio).toBe(6000);
+  });
+});

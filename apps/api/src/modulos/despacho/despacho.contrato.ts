@@ -153,7 +153,7 @@ export class DespachoServicio {
       return fallo(resultado.error!, mensajes[resultado.error!]);
     }
     await this.notificador.enviar(domiciliarioTelegramId, 'asignacion_nueva', {
-      pedido: numeroPedido(pedidoId), minutos: '3', opciones: 'Aceptar o Rechazar',
+      pedido: numeroPedido(pedidoId), asignacionId: resultado.asignacionId, minutos: '3', opciones: 'Aceptar o Rechazar',
     });
     this.registro.info('pedido asignado', { pedidoId, negocioId });
     return ok({ asignacionId: resultado.asignacionId });
@@ -321,5 +321,20 @@ export class DespachoServicio {
       else carga.aceptados++;
     }
     return carga;
+  }
+
+  /** Consulta para el bot (B2): servicios a cargo del domiciliario (asignaciones pendientes o aceptadas de pedidos en curso). */
+  async serviciosDe(
+    domiciliarioTelegramId: string,
+  ): Promise<{ pedidoId: string; numero: string; estado: EstadoPedido; asignacionId: string; asignacion: EstadoAsignacion }[]> {
+    const asignaciones = await this.prisma.asignacion.findMany({
+      where: { domiciliarioTelegramId, estado: { in: ACTIVAS } }, orderBy: { asignadoEn: 'asc' },
+    });
+    const pedidos = new Map(
+      (await this.prisma.pedido.findMany({ where: { id: { in: asignaciones.map((a) => a.pedidoId) }, estado: { notIn: ESTADOS_FINALES } } })).map((p) => [p.id, p]),
+    );
+    return asignaciones
+      .filter((a) => pedidos.has(a.pedidoId))
+      .map((a) => ({ pedidoId: a.pedidoId, numero: numeroPedido(a.pedidoId), estado: pedidos.get(a.pedidoId)!.estado, asignacionId: a.id, asignacion: a.estado }));
   }
 }

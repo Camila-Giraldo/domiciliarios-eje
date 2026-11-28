@@ -1,0 +1,45 @@
+/** Los servicios de los módulos que usan el bot y la API, armados con los mismos puertos. */
+import { PrismaClient } from '@prisma/client';
+import { Notificador, Registro, Reloj } from '../comunes/contrato';
+import { asegurarDueno, perfilDe } from '../comunes/perfil';
+import { esClienteDe, esPersonal } from '../comunes/acceso';
+import { IdentidadServicio } from '../modulos/identidad/identidad.contrato';
+import { ConfiguracionServicio } from '../modulos/configuracion/configuracion.contrato';
+import { CatalogoServicio } from '../modulos/catalogo/catalogo.contrato';
+import { PedidosServicio } from '../modulos/pedidos/pedidos.contrato';
+import { DespachoServicio } from '../modulos/despacho/despacho.contrato';
+import { SeguimientoServicio } from '../modulos/seguimiento/seguimiento.contrato';
+import { SesionesBot } from './sesiones';
+
+export interface Servicios {
+  identidad: IdentidadServicio;
+  configuracion: ConfiguracionServicio;
+  catalogo: CatalogoServicio;
+  pedidos: PedidosServicio;
+  despacho: DespachoServicio;
+  seguimiento: SeguimientoServicio;
+  sesiones: SesionesBot;
+  perfil: (telegramId: string) => ReturnType<typeof perfilDe>;
+  asegurarDueno: (telegramId: string, nombreCuenta: string) => Promise<void>;
+  /** Cliente o personal del negocio (para datos de consulta como barrios y formas de pago). */
+  esDelNegocio: (telegramId: string, negocioId: string) => Promise<boolean>;
+  reloj: Reloj;
+  registro: Registro;
+}
+
+export function armarServicios(prisma: PrismaClient, notificador: Notificador, reloj: Reloj, registro: Registro): Servicios {
+  return {
+    identidad: new IdentidadServicio(prisma, notificador, reloj, registro),
+    configuracion: new ConfiguracionServicio(prisma, notificador, reloj, registro),
+    catalogo: new CatalogoServicio(prisma, notificador, registro),
+    pedidos: new PedidosServicio(prisma, notificador, reloj, registro),
+    despacho: new DespachoServicio(prisma, notificador, reloj, registro),
+    seguimiento: new SeguimientoServicio(prisma, notificador, reloj, registro),
+    sesiones: new SesionesBot(prisma, reloj),
+    perfil: (telegramId) => perfilDe(prisma, telegramId),
+    asegurarDueno: (telegramId, nombreCuenta) => asegurarDueno(prisma, telegramId, nombreCuenta),
+    esDelNegocio: async (telegramId, negocioId) => (await esClienteDe(prisma, telegramId, negocioId)) || (await esPersonal(prisma, telegramId, negocioId)),
+    reloj,
+    registro,
+  };
+}

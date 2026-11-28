@@ -5,7 +5,7 @@
 import { EstadoPedido, PrismaClient } from '@prisma/client';
 import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { esClienteDe, esPersonal, personalDe } from '../../comunes/acceso';
-import { cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
+import { ESTADOS_FINALES, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
 import { VERSION_TEXTOS, textoClienteNegocio } from '../../comunes/textos-legales';
 import { MINUTO_MS, fallo, formatoPesos, normalizar, ok, okVacio, vacio } from '../../comunes/util';
 import { ConfiguracionServicio } from '../configuracion/configuracion.contrato';
@@ -279,7 +279,7 @@ export class PedidosServicio {
     });
     // AC-024: al personal solo el número del pedido y el total; nunca teléfono, dirección ni nombre del cliente.
     for (const destino of await personalDe(this.prisma, negocioId, ['ADMIN', 'EMPLEADO'])) {
-      await this.notificador.enviar(destino, 'pedido_nuevo', { pedido: numeroPedido(pedido.id), total: formatoPesos(total) });
+      await this.notificador.enviar(destino, 'pedido_nuevo', { pedido: numeroPedido(pedido.id), pedidoId: pedido.id, total: formatoPesos(total) });
     }
     await this.notificador.enviar(clienteTelegramId, 'pedido_recibido', { pedido: numeroPedido(pedido.id), total: formatoPesos(total) });
     this.registro.info('pedido creado', { pedidoId: pedido.id, negocioId });
@@ -352,5 +352,30 @@ export class PedidosServicio {
     if (pedido.clienteTelegramId && !esSuCliente) await this.notificador.enviar(pedido.clienteTelegramId, 'pedido_cancelado', datos);
     this.registro.info('pedido cancelado', { pedidoId });
     return okVacio();
+  }
+
+  /** Consulta para el bot y la Mini App (B2): pedidos en curso del negocio, sin datos del cliente. */
+  async pedidosEnCurso(
+    actorTelegramId: string,
+    negocioId: string,
+  ): Promise<Resultado<{ pedidoId: string; numero: string; estado: EstadoPedido; total: number; origen: string }[]>> {
+    if (!(await esPersonal(this.prisma, actorTelegramId, negocioId, ['ADMIN', 'EMPLEADO']))) {
+      return fallo(ErrorPedidos.SIN_PERMISO, 'Solo el administrador o un empleado del negocio ve sus pedidos.');
+    }
+    const pedidos = await this.prisma.pedido.findMany({
+      where: { negocioId, estado: { notIn: ESTADOS_FINALES } }, orderBy: { creadoEn: 'asc' },
+    });
+    return ok(pedidos.map((p) => ({ pedidoId: p.id, numero: numeroPedido(p.id), estado: p.estado, total: p.total, origen: p.origen })));
+  }
+
+  /** Consulta para el bot (B2): pedidos en curso del propio cliente. */
+  async misPedidos(clienteTelegramId: string): Promise<{ pedidoId: string; numero: string; estado: EstadoPedido; total: number; negocio: string }[]> {
+    const pedidos = await this.prisma.pedido.findMany({
+      where: { clienteTelegramId, estado: { notIn: ESTADOS_FINALES } }, orderBy: { creadoEn: 'asc' },
+    });
+    const negocios = new Map(
+      (await this.prisma.negocio.findMany({ where: { id: { in: pedidos.map((p) => p.negocioId) } } })).map((n) => [n.id, n.nombreComercial]),
+    );
+    return pedidos.map((p) => ({ pedidoId: p.id, numero: numeroPedido(p.id), estado: p.estado, total: p.total, negocio: negocios.get(p.negocioId) ?? '' }));
   }
 }

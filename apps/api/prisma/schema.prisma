@@ -366,3 +366,15 @@ model RecorridoUbicacion {
   lng        Float
   fechaHora  DateTime
 }
+
+/// Estado técnico de la conversación del bot (paso del flujo y borradores). Se borra al terminar el flujo
+/// o tras 30 minutos sin actividad. Guarda borradores (p. ej. la dirección del pedido en armado) solo hasta enviarlos;
+/// nunca guarda el teléfono personal: el contacto nativo es el último paso de cada registro y pasa directo al servicio.
+model SesionBot {
+  telegramId     String   @id
+  flujo          String?
+  paso           String?
+  datos          Json     @default("{}")
+  negocioId      String?
+  actualizadaEn  DateTime // la pone el reloj del servicio
+}
