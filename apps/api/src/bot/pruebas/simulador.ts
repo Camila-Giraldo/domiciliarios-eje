@@ -44,7 +44,12 @@ export class Simulador {
         ? { message_id: this.siguienteId++, date: 0, chat, text: (datos as any).text }
         : metodo === 'getFile'
           ? { file_id: (datos as any).file_id, file_unique_id: 'u1', file_path: `photos/${(datos as any).file_id}.jpg` }
-          : true;
+          : metodo === 'sendPhoto'
+            ? {
+              message_id: this.siguienteId++, date: 0, chat, caption: (datos as any).caption,
+              photo: [{ file_id: 'foto-subida-chica', file_unique_id: 'c', width: 90, height: 90 }, { file_id: 'foto-subida', file_unique_id: 'g', width: 1280, height: 960 }],
+            }
+            : true;
       return { ok: true, result: resultado } as never;
     });
   }

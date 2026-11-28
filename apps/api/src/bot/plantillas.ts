@@ -132,6 +132,7 @@ export const T = {
   pedirPin: 'Toca «Enviar punto de entrega» para compartir la ubicación exacta con Telegram.',
   pedirPinMiniApp: 'Tu pedido está casi listo. Toca «Enviar punto de entrega» para compartir la ubicación exacta; después verás el resumen para confirmar.',
   abrirMiniApp: 'Abrir catálogo',
+  fotoGuardadaMiniApp: 'Foto de producto guardada desde la Mini App.',
   elegirPago: '¿Cómo vas a pagar?',
   enviarPedido: 'Enviar pedido',
   posibleDuplicado: 'Hace menos de 5 minutos enviaste un pedido igual. ¿Quieres enviar este también?',

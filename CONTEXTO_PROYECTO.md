@@ -275,6 +275,7 @@ Respuestas del profesor (reunión 2026-11-24, registradas 2026-11-27):
 - DEC-E108. La fecha de un pedido registrado por el negocio es la del momento del registro, automática y no editable.
 - DEC-E109. Un cliente sin Telegram ejerce sus derechos por el correo de atención del negocio (DEC-E39); el administrador registra el trámite en el sistema con los mismos plazos.
 - DEC-E110. Cuando el cliente arma el pedido en la Mini App (productos, barrio, dirección, referencias y forma de pago), la Mini App se cierra y el bot le pide el pin de ubicación nativo en el chat; allí ve el resumen y confirma (SPEC-004 RF-004, RF-018). La Mini App no toma la ubicación del celular.
+- DEC-E111. Las fotos de productos se guardan solo en Telegram, también las que se suben por la Mini App: el servidor las envía al chat de quien las sube y guarda su file_id. No se usa Supabase Storage. Modifica ADR-007 de ARQ-001 v2.1 y DEC-E78 en lo relativo a imágenes.
 - DEC-E81. El servicio es solo para mayores de 18 años, en todos los roles. Cada autorización incluye la declaración «soy mayor de 18 años»; quien no la acepta no puede continuar (Ley 1581 art. 7).
 
 Cambios a decisiones anteriores (2026-11-19, revisión de conflictos):

@@ -5,7 +5,11 @@
 import {
   Body, CanActivate, Controller, ExecutionContext, Get, HttpCode, HttpException, Inject, Injectable, Param, Patch, Post, Query, Req, Res, UseGuards,
 } from '@nestjs/common';
-import { Bot } from 'grammy';
+import { Bot, InputFile } from 'grammy';
+import { T } from '../bot/plantillas';
+
+/** La Mini App reduce la foto antes de enviarla (máx. 1280 px); este tope cubre ese tamaño con margen. */
+const MAXIMO_FOTO_BYTES = 1_500_000;
 import { Resultado } from '../comunes/contrato';
 import { Servicios } from '../bot/servicios';
 import { PedidoDesdeMiniApp, continuarPedidoEnChat } from '../bot/flujos/pedidos';
@@ -188,6 +192,43 @@ export class MiniAppControlador {
     // Privada: la ve solo quien tiene sesión en el negocio; el navegador la guarda una hora.
     res.setHeader('Cache-Control', 'private, max-age=3600');
     res.end(Buffer.from(await descarga.arrayBuffer()));
+  }
+
+  /**
+   * DEC-E111: foto subida desde la Mini App. Llega ya reducida (JPEG o PNG en base64); el bot la envía al chat de quien
+   * la sube y se guarda su file_id de Telegram, igual que las fotos del chat. Sin «confirmado» solo valida.
+   */
+  @Post('negocios/:negocioId/productos/:productoId/imagen')
+  @HttpCode(200)
+  async subirImagen(
+    @Req() req: PeticionAutenticada,
+    @Param('negocioId') negocioId: string,
+    @Param('productoId') productoId: string,
+    @Body() b: { imagenBase64?: string; confirmado?: boolean },
+  ) {
+    // Permiso (personal del negocio) y existencia del producto: los decide el servicio en su paso sin confirmar.
+    responder(await this.s.catalogo.modificarProducto(req.telegramId, negocioId, productoId, {}, false));
+    const datos = Buffer.from(String(b?.imagenBase64 ?? ''), 'base64');
+    const jpeg = datos[0] === 0xff && datos[1] === 0xd8 && datos[2] === 0xff;
+    const png = datos.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+    if (!datos.length || (!jpeg && !png)) {
+      throw new HttpException({ error: 'IMAGEN_INVALIDA', mensaje: 'Elige una foto en formato JPG o PNG.' }, 422);
+    }
+    if (datos.length > MAXIMO_FOTO_BYTES) {
+      throw new HttpException({ error: 'IMAGEN_INVALIDA', mensaje: 'La foto es muy pesada; elige otra.' }, 422);
+    }
+    if (!b?.confirmado) return { valor: { requiereConfirmacion: true } };
+    let fileId: string | undefined;
+    try {
+      const mensaje = await this.d.bot.api.sendPhoto(req.telegramId, new InputFile(datos, png ? 'producto.png' : 'producto.jpg'), { caption: T.fotoGuardadaMiniApp });
+      fileId = mensaje.photo?.[mensaje.photo.length - 1]?.file_id;
+    } catch {
+      fileId = undefined;
+    }
+    if (!fileId) {
+      throw new HttpException({ error: 'TELEGRAM_NO_DISPONIBLE', mensaje: 'No se pudo guardar la foto en Telegram. Revisa que no hayas bloqueado el bot e intenta de nuevo.' }, 502);
+    }
+    return responder(await this.s.catalogo.modificarProducto(req.telegramId, negocioId, productoId, { imagenFileId: fileId }, true));
   }
 
   @Get('negocios/:negocioId/categorias')

@@ -5,11 +5,12 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { Categoria, ErrorApi, EstadoProducto, ProductoPersonal, api, pesos } from '../api';
 import { Cargando, Confirmacion, FotoProducto, MensajeError, porCategoria } from '../componentes';
+import { reducirFoto } from '../fotos';
 
 const NOMBRE_ESTADO: Record<EstadoProducto, string> = { ACTIVO: 'activo', AGOTADO: 'agotado', DESACTIVADO: 'desactivado' };
-const mensajeDe = (e: unknown) => (e instanceof ErrorApi ? e.message : 'No se pudo conectar. Intenta de nuevo.');
+const mensajeDe = (e: unknown) => (e instanceof ErrorApi || e instanceof Error ? e.message : 'No se pudo conectar. Intenta de nuevo.');
 
-type Pendiente = { texto: string; aplicar: () => Promise<unknown> };
+type Pendiente = { texto: string; vistaPrevia?: string; aplicar: () => Promise<unknown>; exito?: string };
 
 export function GestionCatalogo({ negocioId }: { negocioId: string }) {
   const [productos, setProductos] = useState<ProductoPersonal[] | null>(null);
@@ -18,6 +19,8 @@ export function GestionCatalogo({ negocioId }: { negocioId: string }) {
   const [aviso, setAviso] = useState<string | null>(null);
   const [pendiente, setPendiente] = useState<Pendiente | null>(null);
   const [precios, setPrecios] = useState<Record<string, string>>({});
+  /** Sube al cambiar una foto, para volver a pedirla y no mostrar la anterior guardada en el navegador. */
+  const [versionFotos, setVersionFotos] = useState(0);
 
   const recargar = useCallback(async () => {
     try {
@@ -64,6 +67,28 @@ export function GestionCatalogo({ negocioId }: { negocioId: string }) {
     }
   }
 
+  /** DEC-E111: reduce la foto en el celular, la valida en el servidor y muestra la vista previa para confirmar. */
+  async function pedirFoto(p: ProductoPersonal, archivo: File | undefined) {
+    if (!archivo) return;
+    setError(null);
+    setAviso(null);
+    try {
+      const foto = await reducirFoto(archivo);
+      await api.subirFoto(negocioId, p.productoId, foto.base64, false);
+      setPendiente({
+        texto: `¿Confirmas esta foto para ${p.nombre}?`,
+        vistaPrevia: foto.vistaPrevia,
+        exito: 'Foto guardada. También te llegó al chat del bot.',
+        aplicar: async () => {
+          await api.subirFoto(negocioId, p.productoId, foto.base64, true);
+          setVersionFotos((v) => v + 1);
+        },
+      });
+    } catch (e) {
+      setError(mensajeDe(e));
+    }
+  }
+
   async function pedirEstado(p: ProductoPersonal, estado: EstadoProducto) {
     setError(null);
     try {
@@ -99,12 +124,21 @@ export function GestionCatalogo({ negocioId }: { negocioId: string }) {
           {lista.map((p) => (
             <article key={p.productoId} className="producto gestion" data-testid={`gestion-${p.nombre}`}>
               <div className="encabezado">
-                <FotoProducto negocioId={negocioId} productoId={p.productoId} nombre={p.nombre} conImagen={p.conImagen} />
+                <FotoProducto negocioId={negocioId} productoId={p.productoId} nombre={p.nombre} conImagen={p.conImagen} version={versionFotos} />
                 <div className="datos">
                   <strong>{p.nombre}</strong>
                   <span>{pesos(p.precio)} · {NOMBRE_ESTADO[p.estado]}</span>
-                  {!p.conImagen && <small>Sin foto: agrégala desde el chat con /catalogo → Foto.</small>}
+                  {!p.conImagen && <small>Sin foto.</small>}
                 </div>
+              </div>
+              <div className="fila">
+                <label className="boton secundario subir-foto">
+                  {p.conImagen ? 'Cambiar foto' : 'Subir foto'}
+                  <input
+                    type="file" accept="image/*" hidden data-testid={`subir-foto-${p.nombre}`}
+                    onChange={(e) => { void pedirFoto(p, e.target.files?.[0]); e.target.value = ''; }}
+                  />
+                </label>
               </div>
               <div className="fila">
                 <input
@@ -127,12 +161,17 @@ export function GestionCatalogo({ negocioId }: { negocioId: string }) {
 
       {pendiente && (
         <Confirmacion
-          texto={pendiente.texto}
+          texto={
+            <>
+              {pendiente.vistaPrevia && <img className="vista-previa" src={pendiente.vistaPrevia} alt="Vista previa de la foto" data-testid="vista-previa" />}
+              {pendiente.texto}
+            </>
+          }
           alCancelar={() => setPendiente(null)}
           alConfirmar={() => {
             const p = pendiente;
             setPendiente(null);
-            void hacer(p.aplicar, 'Cambio aplicado.');
+            void hacer(p.aplicar, p.exito ?? 'Cambio aplicado.');
           }}
         />
       )}

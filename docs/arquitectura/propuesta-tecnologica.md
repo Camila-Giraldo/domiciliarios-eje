@@ -22,7 +22,7 @@ Origen: ARQ-001 v2.1 aprobada el 2026-11-27 (ADR-001 a ADR-009). La redactó el 
 | Mapa y rutas | Mapbox GL JS y Mapbox Directions, token público restringido por URL | ADR-006, DEC-E74 |
 | Mapa en vivo | Consultas periódicas desde la Mini App (sin SSE) | ADR-004, DEC-E78 |
 | Seguimiento por chat | `sendLocation` y `editMessageLiveLocation`, un mensaje por chat | ADR-005, DEC-E73 |
-| Imágenes | `file_id` de Telegram (bot) y Supabase Storage (Mini App) | ADR-007 |
+| Imágenes | (modificada 2026-11-28, ver DEC-E111) `file_id` de Telegram para las del bot y las de la Mini App | ADR-007, DEC-E111 |
 
 ## Herramientas de prueba
 

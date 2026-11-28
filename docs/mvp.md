@@ -98,6 +98,7 @@ rondas_de_negociacion: 0
 3. **Verificación de actividad en Supabase Free**: Confirmar en la primera semana de pruebas que las llamadas de cron cada 1 minuto a la base de datos evitan efectivamente el pausado automático de Supabase Free por inactividad.
 
 ## Observaciones         (ambos, solo comentarios)
+- OBS-002 (2026-11-28, asistente con decisión de Camila): DEC-E111 cambia el almacenamiento de imágenes de SPEC-003/REQ-005 de Supabase Storage a file_id de Telegram; el alcance del requisito no cambia.
 
 - OBS-001 (ronda 0, Arquitectura): La distribución de los 23 REQs en los 5 incrementos aprobados (DEC-E96, DEC-E97) es técnicamente viable bajo el stack de ARQ-001 v2.1 (Monolito modular NestJS en Vercel Serverless con Supabase Free y React/Vite en Mini App).
 - OBS-002 (ronda 0, Arquitectura): La regla crítica de atomicidad (asignaciones, topes 1-7, regla de 1 pedido en camino y cancelaciones masivas) se delega exclusivamente a transacciones SQL nativas con UPDATE condicional en PostgreSQL (ADR-009), evitando dependencias de memoria o Redis no soportadas en serverless.

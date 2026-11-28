@@ -92,7 +92,7 @@ test('muestra la foto de los productos que la tienen, pedida con el token de ses
   });
   // Después de simularApi: en Playwright la ruta registrada al final tiene prioridad.
   const cabeceras: (string | undefined)[] = [];
-  await page.route('http://api.prueba/api/miniapp/negocios/*/productos/*/imagen', (r) => {
+  await page.route(/\/productos\/[^/]+\/imagen(\?.*)?$/, (r) => {
     cabeceras.push(r.request().headers().authorization);
     return r.fulfill({ status: 200, contentType: 'image/png', headers: { 'Access-Control-Allow-Origin': '*' }, body: png });
   });
@@ -105,6 +105,51 @@ test('muestra la foto de los productos que la tienen, pedida con el token de ses
   // En desarrollo React monta dos veces (modo estricto): puede haber dos peticiones, todas con el token.
   expect(cabeceras.length).toBeGreaterThan(0);
   expect(cabeceras.every((c) => c === 'Bearer token-prueba')).toBe(true);
+});
+
+test('DEC-E111: el personal sube una foto; se reduce a JPEG en el celular, se ve la vista previa y se confirma', async ({ page }) => {
+  let conImagen = false;
+  const peticiones = await simularApi(page, (p) => {
+    if (p.ruta === '/api/auth/telegram-miniapp') return { cuerpo: sesion('ADMIN') };
+    if (p.ruta === `${base}/catalogo?vista=personal`) return ok([{ ...CATALOGO[0], estado: 'ACTIVO', ...(conImagen ? { conImagen: true } : {}) }]);
+    if (p.ruta === `${base}/categorias`) return ok([{ categoriaId: 'c1', nombre: 'Comidas', productos: 1 }]);
+    if (p.ruta === `${base}/productos/p1/imagen` && p.metodo === 'POST') {
+      if (!p.cuerpo.confirmado) return ok({ requiereConfirmacion: true });
+      conImagen = true;
+      return ok({ requiereConfirmacion: false, aplicado: true });
+    }
+  });
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  await page.route(/\/productos\/p1\/imagen\?v=\d+$/, (r) =>
+    r.fulfill({ status: 200, contentType: 'image/png', headers: { 'Access-Control-Allow-Origin': '*' }, body: png }));
+  await abrirEnTelegram(page);
+  await expect(page.getByTestId('gestion-Arepa')).toContainText('Sin foto.');
+
+  await page.getByTestId('subir-foto-Arepa').setInputFiles({ name: 'arepa.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByTestId('confirmacion')).toContainText('¿Confirmas esta foto para Arepa?');
+  await expect(page.getByTestId('vista-previa')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
+  const subidas = () => peticiones.filter((p) => p.ruta === `${base}/productos/p1/imagen` && p.metodo === 'POST');
+  expect(subidas().map((p) => p.cuerpo.confirmado)).toEqual([false]);
+
+  await page.getByTestId('confirmar').click();
+  await expect(page.getByTestId('exito')).toHaveText('Foto guardada. También te llegó al chat del bot.');
+  expect(subidas().map((p) => p.cuerpo.confirmado)).toEqual([false, true]);
+  // Se envía la versión reducida en JPEG («/9j/» es el inicio de un JPEG en base64), nunca el archivo original.
+  expect(subidas()[1].cuerpo.imagenBase64.startsWith('/9j/')).toBe(true);
+  await expect(page.getByTestId('foto-Arepa')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Cambiar foto' }).or(page.getByText('Cambiar foto'))).toBeVisible();
+});
+
+test('una foto que no es imagen muestra el error y no se sube', async ({ page }) => {
+  const peticiones = await simularApi(page, (p) => {
+    if (p.ruta === '/api/auth/telegram-miniapp') return { cuerpo: sesion('ADMIN') };
+    if (p.ruta === `${base}/catalogo?vista=personal`) return ok([{ ...CATALOGO[0], estado: 'ACTIVO' }]);
+    if (p.ruta === `${base}/categorias`) return ok([]);
+  });
+  await abrirEnTelegram(page);
+  await page.getByTestId('subir-foto-Arepa').setInputFiles({ name: 'notas.txt', mimeType: 'text/plain', buffer: Buffer.from('hola') });
+  await expect(page.getByTestId('error')).toHaveText('Elige una foto (imagen JPG o PNG).');
+  expect(peticiones.filter((p) => p.ruta.includes('/imagen'))).toHaveLength(0);
 });
 
 test('con el negocio cerrado muestra el mensaje del backend y no deja continuar', async ({ page }) => {

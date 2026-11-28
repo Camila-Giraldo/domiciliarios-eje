@@ -5,7 +5,7 @@
   "idioma": "español de Colombia",
   "stack": {
     "documento": "docs/arquitectura/propuesta-tecnologica.md",
-    "resumen": "Aprobado (ARQ-001 v2.1, DEC-E97): TypeScript; backend NestJS como monolito modular desplegado como una función de Vercel Hobby; bot de Telegram con grammY por webhook; PostgreSQL en Supabase Free con Prisma y pooler de transacciones; atomicidad con UPDATE condicional (DEC-E64); tareas con cron externo cada minuto y Vercel Cron diario (DEC-E79); Telegram Mini App en React + Vite con Mapbox GL JS y Mapbox Directions; mapa en vivo por consultas periódicas (sin SSE); seguimiento por chat con sendLocation y editMessageLiveLocation; imágenes con file_id de Telegram y Supabase Storage; identidad en la Mini App por initData y token de sesión; pruebas con Jest, Testcontainers, updates simulados de grammY y Playwright."
+    "resumen": "Aprobado (ARQ-001 v2.1, DEC-E97): TypeScript; backend NestJS como monolito modular desplegado como una función de Vercel Hobby; bot de Telegram con grammY por webhook; PostgreSQL en Supabase Free con Prisma y pooler de transacciones; atomicidad con UPDATE condicional (DEC-E64); tareas con cron externo cada minuto y Vercel Cron diario (DEC-E79); Telegram Mini App en React + Vite con Mapbox GL JS y Mapbox Directions; mapa en vivo por consultas periódicas (sin SSE); seguimiento por chat con sendLocation y editMessageLiveLocation; imágenes con file_id de Telegram (DEC-E111); identidad en la Mini App por initData y token de sesión; pruebas con Jest, Testcontainers, updates simulados de grammY y Playwright."
   },
   "perfiles": [
     "nestjs-prisma",

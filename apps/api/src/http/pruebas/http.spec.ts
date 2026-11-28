@@ -9,7 +9,8 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { Entorno, levantarBase, limpiar, negocioActivo } from '../../modulos/identidad/pruebas/apoyo';
 import { ENTORNO_PRUEBA, Simulador } from '../../bot/pruebas/simulador';
-import { AplicacionModulo } from '../aplicacion';
+import { NestExpressApplication } from '@nestjs/platform-express';
+import { AplicacionModulo, configurarAplicacion } from '../aplicacion';
 import { firmarToken } from '../seguridad';
 
 let entorno: Entorno;
@@ -48,7 +49,9 @@ beforeEach(async () => {
   await app?.close();
   sim = new Simulador(entorno.prisma);
   const modulo = await Test.createTestingModule({ imports: [AplicacionModulo.con(sim.deps)] }).compile();
-  app = modulo.createNestApplication({ logger: false });
+  const nueva = modulo.createNestApplication<NestExpressApplication>({ logger: false, bodyParser: false });
+  configurarAplicacion(nueva);
+  app = nueva;
   await app.init();
 });
 
@@ -234,6 +237,29 @@ describe('http — catálogo y pedido desde la Mini App', () => {
     } finally {
       espia.mockRestore();
     }
+  });
+
+  it('DEC-E111: el personal sube la foto desde la Mini App; el bot la guarda en Telegram y queda su file_id', async () => {
+    const ctx = await preparar();
+    const url = `/api/miniapp/negocios/${ctx.negocioId}/productos/${ctx.arepa.id}/imagen`;
+    const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(300_000, 7)]).toString('base64');
+    const personal = { Authorization: `Bearer ${tokenDe(ctx.admin, ctx.negocioId, 'ADMIN')}` };
+
+    // Un cliente no gestiona fotos; un archivo que no es foto se rechaza; sin confirmar solo valida.
+    await request(app.getHttpServer()).post(url).set({ Authorization: `Bearer ${ctx.token}` }).send({ imagenBase64: jpeg, confirmado: true }).expect(403);
+    expect((await request(app.getHttpServer()).post(url).set(personal).send({ imagenBase64: Buffer.from('hola').toString('base64'), confirmado: true }).expect(422)).body.error).toBe('IMAGEN_INVALIDA');
+    expect((await request(app.getHttpServer()).post(url).set(personal).send({ imagenBase64: jpeg }).expect(200)).body.valor).toEqual({ requiereConfirmacion: true });
+    expect(sim.llamadas.filter((l) => l.metodo === 'sendPhoto')).toHaveLength(0);
+
+    const r = await request(app.getHttpServer()).post(url).set(personal).send({ imagenBase64: jpeg, confirmado: true }).expect(200);
+    expect(r.body.valor).toEqual({ requiereConfirmacion: false, aplicado: true });
+    const envio = sim.llamadas.find((l) => l.metodo === 'sendPhoto')!;
+    expect(String(envio.datos.chat_id)).toBe(ctx.admin);
+    expect(envio.datos.caption).toBe('Foto de producto guardada desde la Mini App.');
+    expect((await entorno.prisma.producto.findUniqueOrThrow({ where: { id: ctx.arepa.id } })).imagenFileId).toBe('foto-subida');
+
+    const pesada = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(1_600_000, 7)]).toString('base64');
+    expect((await request(app.getHttpServer()).post(url).set(personal).send({ imagenBase64: pesada, confirmado: true }).expect(422)).body.mensaje).toMatch(/muy pesada/);
   });
 
   it('un token de un negocio no sirve en las rutas de otro (aislamiento por negocio)', async () => {

@@ -32,6 +32,8 @@ h2 { font-size: 1rem; margin: 20px 0 8px; color: var(--tenue); text-transform: u
 }
 .producto .datos { display: grid; gap: 2px; flex: 1; min-width: 0; }
 .producto .encabezado { display: flex; gap: 12px; align-items: center; }
+.subir-foto { display: inline-block; cursor: pointer; color: var(--texto); }
+.vista-previa { display: block; width: 100%; max-height: 280px; object-fit: contain; border-radius: 10px; margin-bottom: 12px; }
 .foto { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex: none; background: var(--fondo); }
 .producto small { color: var(--tenue); }
 .producto.agotado { opacity: 0.55; }

@@ -3,13 +3,15 @@ import { ReactNode, useEffect, useState } from 'react';
 import { imagenProducto } from './api';
 
 /** Foto del producto, o nada si no tiene o no carga (el catálogo sigue usable sin fotos). */
-export function FotoProducto({ negocioId, productoId, nombre, conImagen }: { negocioId: string; productoId: string; nombre: string; conImagen?: boolean }) {
+export function FotoProducto({ negocioId, productoId, nombre, conImagen, version = 0 }: {
+  negocioId: string; productoId: string; nombre: string; conImagen?: boolean; version?: number;
+}) {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => {
     if (!conImagen) return;
     let vigente = true;
     let creada: string | null = null;
-    imagenProducto(negocioId, productoId)
+    imagenProducto(negocioId, productoId, version)
       .then((url) => {
         creada = url;
         if (vigente) setSrc(url);
@@ -20,7 +22,7 @@ export function FotoProducto({ negocioId, productoId, nombre, conImagen }: { neg
       vigente = false;
       if (creada) URL.revokeObjectURL(creada);
     };
-  }, [negocioId, productoId, conImagen]);
+  }, [negocioId, productoId, conImagen, version]);
   if (!conImagen) return null;
   return src ? <img className="foto" src={src} alt={nombre} data-testid={`foto-${nombre}`} /> : <div className="foto vacia" aria-hidden="true" />;
 }

@@ -34,8 +34,9 @@ export interface Producto {
 }
 
 /** Foto del producto como dirección local (blob:) del navegador; la pide con el token de sesión. */
-export async function imagenProducto(negocioId: string, productoId: string): Promise<string> {
-  const r = await fetch(`${BASE}/api/miniapp/negocios/${encodeURIComponent(negocioId)}/productos/${encodeURIComponent(productoId)}/imagen`, {
+export async function imagenProducto(negocioId: string, productoId: string, version = 0): Promise<string> {
+  // «v» cambia cuando se sube una foto nueva: evita mostrar la anterior guardada en el navegador.
+  const r = await fetch(`${BASE}/api/miniapp/negocios/${encodeURIComponent(negocioId)}/productos/${encodeURIComponent(productoId)}/imagen?v=${version}`, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
   if (!r.ok) throw new ErrorApi('SIN_IMAGEN', 'Foto no disponible', r.status);
@@ -111,6 +112,8 @@ export const api = {
     llamar<Paso<{ precioActual: number; precioNuevo: number }>>('PATCH', `${n(negocioId)}/productos/${productoId}/precio`, { precio, confirmado }),
   cambiarEstado: (negocioId: string, productoId: string, estado: EstadoProducto, confirmado: boolean) =>
     llamar<Paso<{ estadoActual: EstadoProducto; estadoNuevo: EstadoProducto }>>('PATCH', `${n(negocioId)}/productos/${productoId}/estado`, { estado, confirmado }),
+  subirFoto: (negocioId: string, productoId: string, imagenBase64: string, confirmado: boolean) =>
+    llamar<Paso<never> | { requiereConfirmacion: true }>('POST', `${n(negocioId)}/productos/${productoId}/imagen`, { imagenBase64, confirmado }),
   zonas: (negocioId: string) => llamar<Zona[]>('GET', `${n(negocioId)}/zonas`),
   formasPago: (negocioId: string) => llamar<FormaPago[]>('GET', `${n(negocioId)}/formas-pago`),
   iniciarPedido: (negocioId: string) => llamar<void>('POST', `${n(negocioId)}/pedidos/inicio`),

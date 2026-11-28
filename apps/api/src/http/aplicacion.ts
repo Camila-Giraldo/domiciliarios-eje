@@ -1,6 +1,7 @@
 /** Arma la aplicación NestJS con sus dependencias (inyectables para las pruebas). */
 import { DynamicModule, INestApplication, Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { PrismaClient } from '@prisma/client';
 import { Notificador, Registro, Reloj } from '../comunes/contrato';
 import { RegistroConsola, RelojSistema } from '../comunes/adaptadores';
@@ -47,9 +48,18 @@ export class AplicacionModulo {
   }
 }
 
-export async function crearAplicacion(o: OpcionesAplicacion = {}): Promise<INestApplication> {
-  const app = await NestFactory.create(AplicacionModulo.con(armarDependencias(o)), { logger: ['error', 'warn'] });
+/** Límite del cuerpo JSON: la foto de producto llega en base64 ya reducida por la Mini App (DEC-E111). */
+export const LIMITE_CUERPO = '3mb';
+
+/** Ajustes comunes de la aplicación HTTP (también los usan las pruebas). Crear la app con bodyParser: false. */
+export function configurarAplicacion(app: NestExpressApplication): void {
+  app.useBodyParser('json', { limit: LIMITE_CUERPO });
   app.enableCors({ origin: process.env.MINIAPP_ORIGEN ?? false });
+}
+
+export async function crearAplicacion(o: OpcionesAplicacion = {}): Promise<INestApplication> {
+  const app = await NestFactory.create<NestExpressApplication>(AplicacionModulo.con(armarDependencias(o)), { logger: ['error', 'warn'], bodyParser: false });
+  configurarAplicacion(app);
   await app.init();
   return app;
 }
