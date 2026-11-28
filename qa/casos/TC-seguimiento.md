@@ -486,13 +486,13 @@ Origen del oráculo: APROBADO (SPEC-006 BR-029) y CONFIRMADO (DEC-E93)
 @supuesto: no
 
 ### Precondiciones
-- P5 de N1 registrado por el negocio con el teléfono +57 300 000 0031, que es el de C1 en N1. C2 tiene ese mismo número registrado como cliente de N2, no de N1.
+- P5 de N1 registrado por el negocio con el teléfono +57 300 000 0031, que es el de C1 en N1. Otra cuenta, C3 (900000033), tiene ese mismo número registrado como cliente de N2, no de N1.
 
 ### Pasos
 1. D1 pasa P5 a «en camino».
 
 ### Resultado esperado
-- C1 recibe el aviso «en camino» y el mensaje de ubicación en vivo igual que en un pedido del bot; el cliente de N2 no recibe nada.
+- C1 recibe el aviso «en camino» y el mensaje de ubicación en vivo igual que en un pedido del bot; C3 no recibe nada.
 
 ---
 
