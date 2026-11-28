@@ -1,9 +1,11 @@
 # EPIC-002. Catálogo y pedidos del cliente — Historias de usuario
 
-Estado: Aprobada por Camila (2026-11-19)
+Estado: Aprobada por Camila (2026-11-27)
+Nota: HU-10 y HU-12 no reflejan todas las decisiones del catálogo y del pedido (DEC-E45 a DEC-E53); Camila las aprobó así porque SPEC-002, SPEC-003 y SPEC-004 ya las cubren.
 Fecha: 2026-11-19
 
 Origen y validación:
+- Cambios del 2026-11-27 aplicados por el asistente Claude Code según el análisis de impacto del revisor y las decisiones de Camila: HU-12 pide el pin de entrega (DEC-E74) y las formas de pago del negocio (DEC-E51); HU-17 y HU-18 cancelan hasta antes de «recogido» (DEC-E69).
 - Generadas por `generador-hu-invest` (agentes-ia/salidas/generador-hu-invest/HU-002_20261119-0910_user-stories_epic-002_hu-10.md).
 - Revisadas por `user-story-reviewer` (agentes-ia/salidas/user-story-reviewer/RHU-002_20261119-0914_story-review_epic-002.md): corrigió HU-10, HU-11, HU-12, HU-16 y HU-17; sin historias nuevas; sin términos técnicos en los criterios.
 - Correcciones elegidas por la estudiante y aplicadas por el asistente Claude Code sobre la revisión; aprobadas por Camila:
@@ -70,7 +72,7 @@ para conocer el total a pagar y enviar la orden al negocio.
 
 Está hecho cuando:
 - Dado que el cliente selecciona productos del catálogo y un barrio dentro de la zona de cobertura, cuando avanza en la solicitud, entonces el sistema calcula automáticamente el total sumando los productos y la tarifa de domicilio configurada para ese barrio.
-- Dado que el cliente ingresa la dirección de entrega, observaciones de referencia y selecciona una forma de pago `[por definir con el equipo]`, cuando presiona enviar pedido, entonces el sistema le solicita confirmación antes de formalizar el registro.
+- Dado que el cliente ingresa la dirección de entrega, observaciones de referencia, el pin de ubicación de Telegram del punto de entrega (DEC-E74) y selecciona una de las formas de pago que acepta el negocio (DEC-E51), cuando presiona enviar pedido, entonces el sistema le solicita confirmación antes de formalizar el registro.
 - Dado que el cliente confirma el registro del pedido, cuando el sistema lo procesa, entonces guarda el pedido en estado recibido, registra la fecha, hora y cliente responsable, y envía una notificación automática de pedido nuevo al administrador del negocio y al empleado o vendedor.
 - Dado que el cliente pertenece o interactúa con un negocio específico, cuando arma su pedido, entonces el sistema únicamente le permite ver y seleccionar productos y barrios pertenecientes a dicho negocio.
 
@@ -180,8 +182,8 @@ para desistir de la compra de forma oportuna si se presenta algún imprevisto.
 
 Está hecho cuando:
 - Dado que el pedido se encuentra en estado recibido, en preparación o listo para recoger, cuando el cliente solicita cancelar el pedido, entonces el sistema le exige una confirmación previa antes de proceder.
-- Dado que el cliente confirma la cancelación antes de que el pedido esté en camino, cuando el sistema procesa la solicitud, entonces cambia el estado a cancelado, registra la fecha, hora y el cliente como responsable, y envía una notificación inmediata al administrador del negocio y al empleado o vendedor.
-- Dado que el pedido se encuentra en estado en camino o posterior, cuando el cliente solicita la cancelación, entonces el sistema rechaza la acción e informa que debe coordinar cualquier novedad directamente con el establecimiento.
+- Dado que el cliente confirma la cancelación antes de que el pedido esté «recogido» (DEC-E69), cuando el sistema procesa la solicitud, entonces cambia el estado a cancelado, registra la fecha, hora y el cliente como responsable, y envía una notificación inmediata al administrador del negocio y al empleado o vendedor.
+- Dado que el pedido se encuentra en estado «recogido» o posterior (DEC-E69), cuando el cliente solicita la cancelación, entonces el sistema rechaza la acción e informa que debe coordinar cualquier novedad directamente con el establecimiento.
 
 Cómo se simula en el prototipo: Se simula el comando de cancelación desde la vista de cliente verificando el estado del pedido en memoria.
 
@@ -203,7 +205,7 @@ para dar de baja solicitudes que no se pueden cumplir o que el cliente canceló 
 Está hecho cuando:
 - Dado que un pedido está en estado recibido, en preparación o listo para recoger, cuando el administrador del negocio o el empleado o vendedor selecciona cancelar el pedido, entonces el sistema solicita confirmación de la acción.
 - Dado que se confirma la cancelación desde el negocio, cuando el sistema actualiza el estado a cancelado, entonces registra la fecha, hora y usuario responsable, y envía una notificación al cliente informando la cancelación del pedido.
-- Dado que el pedido ya se encuentra en estado en camino, cuando el administrador o empleado intenta cambiarlo a cancelado, entonces el sistema bloquea la operación e indica que cualquier situación debe registrarse como novedad de entrega.
+- Dado que el pedido ya se encuentra «recogido» o en camino (DEC-E69), cuando el administrador o empleado intenta cambiarlo a cancelado, entonces el sistema bloquea la operación e indica que cualquier situación debe registrarse como novedad de entrega.
 
 Cómo se simula en el prototipo: Se cambia el estado en memoria y se dispara un mensaje simulado de notificación hacia el cliente.
 
@@ -213,3 +215,79 @@ Evaluación INVEST:
 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Comentario INVEST: Cumple totalmente con INVEST, garantizando la consistencia en el manejo de cancelaciones desde el lado del establecimiento según DEC-E13, DEC-E17, DEC-E21 y DEC-E25.
+
+---
+
+## Historias agregadas el 2026-11-27 (respuestas del profesor, DEC-E66 a DEC-E85)
+
+Origen y validación:
+- Generadas por `generador-hu-invest` (agentes-ia/salidas/generador-hu-invest/HU-006_20261127-2001_user-stories_hu-01_hu-37_hu-38.md).
+- Revisadas por `user-story-reviewer` (agentes-ia/salidas/user-story-reviewer/RHU-006_20261127-2004_story-review_hu-38_hu-50_hu-01.md).
+- Correcciones elegidas por la estudiante y aplicadas por el asistente Claude Code: HU-38 bloquea con pedido «recogido» (DEC-E83); HU-40 toma la tarifa de la zona y el punto de entrega marcado en el mapa (DEC-E82); HU-45 criterio de destinatarios verificable; HU-49 aplica la supresión al terminar el pedido (DEC-E85); HU-50 el dueño solo ve los datos del titular que reclama (DEC-E84).
+
+### HU-40 — Registro de pedidos recibidos por canales externos
+
+Yo, como Empleado o vendedor (o Administrador del negocio),  
+quiero registrar en el sistema un pedido recibido por otro canal (en el local o a domicilio) indicando el tipo, datos de contacto y la confirmación de autorización del cliente,  
+para centralizar la atención y el despacho de todos los pedidos del negocio.
+
+Está hecho cuando:
+- Dado un pedido a domicilio recibido por canal externo, cuando el empleado o el administrador ingresa el tipo «a domicilio», la fecha, los productos del catálogo (o valor libre con descripción), la zona de la lista, la dirección, el punto de entrega en el mapa y el teléfono, y confirma obligatoriamente que el cliente autorizó el tratamiento indicando fecha y versión leída, entonces el sistema registra el pedido (DEC-E66, DEC-E67).
+- Dado un pedido a domicilio registrado por el negocio, cuando el empleado o el administrador elige la zona de la lista y marca el punto de entrega en el mapa de la Mini App, entonces el sistema toma la tarifa de esa zona y usa ese punto como destino de la ruta del domiciliario (DEC-E82, DEC-E07).
+- Dado un pedido en el local recibido por canal externo, cuando el empleado o el administrador ingresa el tipo «en el local», los productos (o valor libre con descripción) y la fecha, entonces el sistema registra el pedido sin exigir dirección ni tarifa de domicilio; si se registran datos personales del cliente, exige la confirmación obligatoria de autorización (DEC-E66, DEC-E67).
+- Dado que el empleado o el administrador intenta registrar un pedido a domicilio o con datos personales sin marcar la confirmación obligatoria de la autorización de tratamiento de datos del cliente, cuando presiona guardar, entonces el sistema rechaza el registro (DEC-E67).
+- Dado un pedido a domicilio registrado por el negocio, cuando se completa su registro, entonces el sistema permite asignarlo, despacharlo y seguirlo con las mismas reglas de los pedidos recibidos por el bot (DEC-E66).
+- Dado un domiciliario o cliente, cuando intenta registrar pedidos externos a nombre del negocio, entonces el sistema bloquea la acción por permisos insuficientes.
+
+Cómo se simula en el prototipo: Se utiliza un formulario interactivo en el bot para ingresar datos ficticios de un pedido telefónico o presencial y registrar la marca de autorización.
+
+Evaluación INVEST:
+| I | N | V | E | S | T |
+|---|---|---|---|---|---|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+Comentario INVEST: Separa con precisión la operación presencial de la entrega a domicilio, respaldando el cumplimiento de protección de datos (DEC-E67) de manera testeable.
+
+---
+
+### HU-41 — Consulta a demanda del estado del pedido por el cliente
+
+Yo, como Cliente,  
+quiero consultar el estado actual de mi pedido mediante el comando «ver estado»,  
+para conocer el avance de mi orden cuando el negocio tenga habilitada esta opción.
+
+Está hecho cuando:
+- Dado un cliente con un pedido activo en un negocio que tiene habilitada la consulta de estado, cuando envía el comando «ver estado», entonces el sistema le presenta el estado actual del pedido, los productos comprados y el total a pagar (DEC-E68).
+- Dado un cliente con un pedido activo en un negocio que tiene inhabilitada la consulta de estado, cuando envía el comando «ver estado», entonces el sistema le informa que el negocio no tiene activa la consulta manual de pedidos (DEC-E68).
+- Dado un cliente autenticado, cuando intenta consultar el estado de un pedido perteneciente a otro cliente o negocio, entonces el sistema rechaza la consulta resguardando la privacidad de la información (contexto 3.3).
+
+Cómo se simula en el prototipo: Se responde al comando `/estado` en el chat de Telegram consultando la orden activa del cliente.
+
+Evaluación INVEST:
+| I | N | V | E | S | T |
+|---|---|---|---|---|---|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+Comentario INVEST: Es valiosa para el cliente, pequeña y testeable mediante comandos en el chat bajo distintas configuraciones del negocio.
+
+---
+
+### HU-42 — Envío de ubicación de entrega mediante pin de Telegram
+
+Yo, como Cliente,  
+quiero adjuntar un pin de ubicación de Telegram como punto de entrega junto con mi dirección escrita,  
+para que el domiciliario cuente con la ubicación geográfica exacta para el trazado de la ruta.
+
+Está hecho cuando:
+- Dado que el cliente se encuentra registrando un pedido por el bot, cuando envía el pin de ubicación nativo de Telegram adicional a la dirección escrita y confirma, entonces el sistema vincula las coordenadas al punto de entrega del pedido (DEC-E74).
+- Dado un pedido con pin de ubicación adjunto, cuando se habilita la visualización de ruta de entrega, entonces el sistema utiliza las coordenadas del pin como destino en el mapa sin emplear geocodificación externa (DEC-E74).
+- Dado que el cliente intenta confirmar un pedido en el bot sin haber enviado el pin de ubicación de Telegram, cuando presiona continuar, entonces el sistema le solicita enviar el pin de ubicación para completar la dirección de entrega (DEC-E74).
+
+Cómo se simula en el prototipo: Se captura el mensaje de ubicación nativa de Telegram asociando coordenadas fijas de prueba al pedido.
+
+Evaluación INVEST:
+| I | N | V | E | S | T |
+|---|---|---|---|---|---|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+Comentario INVEST: Se ajusta a DEC-E74 exigiendo el pin de ubicación nativo de Telegram para el mapa, de forma totalmente testeable y sin tecnicismos.

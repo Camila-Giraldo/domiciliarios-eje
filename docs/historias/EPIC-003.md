@@ -1,9 +1,10 @@
 # EPIC-003. Asignación y despacho — Historias de usuario
 
-Estado: Aprobada por Camila (2026-11-19)
+Estado: Aprobada por Camila (2026-11-27)
 Fecha: 2026-11-19
 
 Origen y validación:
+- Cambios del 2026-11-27 aplicados por el asistente Claude Code según el análisis de impacto del revisor y las decisiones de Camila: HU-21 incluye los pedidos registrados por el negocio (DEC-E66).
 - Generadas por `generador-hu-invest` (agentes-ia/salidas/generador-hu-invest/HU-003_20261119-0930_user-stories_epic-003_hu-19.md).
 - Revisadas por `user-story-reviewer` (agentes-ia/salidas/user-story-reviewer/RHU-003_20261119-0938_story-review_epic-003.md).
 - Correcciones elegidas por la estudiante y aplicadas por el asistente Claude Code (revisión de conflictos, 2026-11-19); aprobadas por Camila:
@@ -65,7 +66,7 @@ quiero asignar un domiciliario a un pedido que está en preparación o listo par
 para coordinar el despacho del servicio respetando el límite de pedidos simultáneos del negocio.
 
 Está hecho cuando:
-- Dado un pedido sin repartidor y un domiciliario que no ha superado el tope de carga del negocio, cuando el empleado selecciona al repartidor y confirma la asignación, entonces el sistema vincula al domiciliario de forma atómica y le envía una notificación de asignación.
+- Dado un pedido sin repartidor (hecho por el cliente o registrado por el negocio a domicilio, DEC-E66) y un domiciliario que no ha superado el tope de carga del negocio, cuando el empleado selecciona al repartidor y confirma la asignación, entonces el sistema vincula al domiciliario de forma atómica y le envía una notificación de asignación.
 - Dado un domiciliario que ya alcanzó el número máximo de pedidos simultáneos configurado por el negocio, cuando el empleado intenta asignarle otro pedido, entonces el sistema impide la asignación y muestra un mensaje de advertencia.
 - Dado un domiciliario con asignaciones pendientes de respuesta, cuando el sistema calcula su carga, entonces las cuenta dentro del tope junto con las aceptadas y las que van en camino (DEC-E30).
 - Dado dos empleados o administradores intentando asignar el mismo pedido al mismo tiempo, cuando las solicitudes se procesan en paralelo, entonces el sistema asigna el pedido únicamente a la primera solicitud procesada y notifica a la otra persona que el pedido ya fue asignado.
@@ -111,7 +112,7 @@ quiero que el sistema libere automáticamente un pedido cuya asignación no sea 
 para reasignarlo sin demorar el servicio al cliente.
 
 Está hecho cuando:
-- Dado un pedido asignado a un domiciliario que no responde la solicitud transcurridos `[por definir con el equipo]` minutos, cuando el plazo expira, entonces el sistema elimina la asignación del pedido de forma automática.
+- Dado un pedido asignado a un domiciliario que no responde la solicitud transcurridos 3 minutos (DEC-E54), cuando el plazo expira, entonces el sistema elimina la asignación del pedido de forma automática.
 - Dado el vencimiento del tiempo de respuesta, cuando el sistema remueve la asignación, entonces envía una notificación al empleado o administrador que realizó la asignación indicando que el pedido requiere un nuevo repartidor.
 - Dado un domiciliario que intenta aceptar un pedido cuyo plazo de respuesta ya venció, cuando envía la respuesta tardía, entonces el sistema le informa que la asignación caducó y no modifica el pedido.
 
@@ -186,3 +187,32 @@ Está hecho cuando:
 Cómo se simula en el prototipo: domiciliarios ficticios con un indicador de disponibilidad y pedidos asignados de prueba.
 
 Evaluación INVEST: pendiente (historia agregada en la revisión de conflictos; no la generó ni la revisó un agente).
+
+---
+
+## Historias agregadas el 2026-11-27 (respuestas del profesor, DEC-E66 a DEC-E85)
+
+Origen y validación:
+- Generadas por `generador-hu-invest` (agentes-ia/salidas/generador-hu-invest/HU-006_20261127-2001_user-stories_hu-01_hu-37_hu-38.md).
+- Revisadas por `user-story-reviewer` (agentes-ia/salidas/user-story-reviewer/RHU-006_20261127-2004_story-review_hu-38_hu-50_hu-01.md).
+- Correcciones elegidas por la estudiante y aplicadas por el asistente Claude Code: HU-38 bloquea con pedido «recogido» (DEC-E83); HU-40 toma la tarifa de la zona y el punto de entrega marcado en el mapa (DEC-E82); HU-45 criterio de destinatarios verificable; HU-49 aplica la supresión al terminar el pedido (DEC-E85); HU-50 el dueño solo ve los datos del titular que reclama (DEC-E84).
+
+### HU-43 — Marcación del pedido como «recogido» por el domiciliario
+
+Yo, como Domiciliario,  
+quiero cambiar el estado de un pedido a «recogido» al recibirlo en el establecimiento sin necesidad de activar mi ubicación,  
+para certificar la recepción de los productos antes de iniciar el trayecto de entrega.
+
+Está hecho cuando:
+- Dado un pedido en estado «listo para recoger» asignado al domiciliario, cuando este selecciona la opción de marcar «recogido» y confirma, entonces el sistema cambia el estado del pedido a «recogido», registra fecha, hora y responsable, sin exigir el envío de ubicación en tiempo real (DEC-E69).
+- Dado un pedido que ha pasado al estado «recogido», cuando el cliente o el negocio intenta realizar una cancelación, entonces el sistema rechaza la acción e informa que el pedido ya fue recogido y no se puede cancelar (DEC-E69, DEC-E13).
+- Dado un domiciliario distinto al asignado o un cliente, cuando intenta cambiar el estado a «recogido», entonces el sistema rechaza la operación por falta de permisos.
+
+Cómo se simula en el prototipo: Se presiona el botón «Marcar como recogido» en el chat del domiciliario sobre un pedido en estado «listo para recoger».
+
+Evaluación INVEST:
+| I | N | V | E | S | T |
+|---|---|---|---|---|---|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+Comentario INVEST: Implementa con exactitud el estado «recogido» (DEC-E69) y marca la frontera a partir de la cual no proceden cancelaciones.

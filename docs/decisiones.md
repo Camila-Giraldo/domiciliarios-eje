@@ -95,3 +95,16 @@ Nunca reutilices un id.
 | DEC-E79 | 2026-11-27 | Cron externo cada minuto y cron diario de Vercel | Límites de cron del plan gratuito de Vercel | ARQ-001, DEC-E24, DEC-E54 | Camila (estudiante), tras la reunión con el profesor del 2026-11-24 |
 | DEC-E80 | 2026-11-27 | Todo construido; sin fecha exacta | Respuesta del profesor (q13) | Plazo, DEC-E19 | Camila (estudiante), tras la reunión con el profesor del 2026-11-24 |
 | DEC-E81 | 2026-11-27 | Solo mayores de 18 años, con declaración en cada autorización | Ley 1581 art. 7 y Decreto 1377 art. 12 | Autorizaciones, avisos | Camila (estudiante) |
+| DEC-E82 | 2026-11-27 | Pedido del negocio: tarifa por zona y punto de entrega en el mapa | Vacío 2 del contexto, revisión de HU-40 | Pedidos, ruta | Camila (estudiante) |
+| DEC-E83 | 2026-11-27 | No se suspende ni elimina con pedido «recogido» o «en camino» | Vacío 3 del contexto, revisión de HU-38 | Personal, DEC-E70 | Camila (estudiante) |
+| DEC-E84 | 2026-11-27 | El dueño de la plataforma atiende reclamos del personal; solo ve al titular | Revisión de HU-50 | Privacidad, DEC-E37, DEC-E71 | Camila (estudiante) |
+| DEC-E85 | 2026-11-27 | Supresión o revocación con pedido en curso se aplica al terminarlo | Revisión de HU-49 (Decreto 1377 art. 9) | Privacidad | Camila (estudiante) |
+| DEC-E86 | 2026-11-27 | Pedidos registrados por el negocio en una SPEC-009 propia | Propuesta de división del agente en SPEC-004 | SPEC-004, SPEC-009 | Camila (estudiante) |
+| DEC-E87 | 2026-11-27 | Conservación: 1 año después de terminar la relación; luego supresión y pedidos anónimos | OPEN-Q-001 de SPEC-008 (vacío 1); conflicto con DEC-E67 resuelto | Privacidad, DEC-E67, avisos | Camila (estudiante) |
+| DEC-E88 | 2026-11-27 | Reclamos de clientes por /privacidad en el bot, atendidos por el administrador | OPEN-Q-002 de SPEC-008 | SPEC-008 | Camila (estudiante) |
+| DEC-E89 | 2026-11-27 | Prórroga y subsanación con aviso del bot al titular | OPEN-Q-003 de SPEC-008 | SPEC-008 | Camila (estudiante) |
+| DEC-E90 | 2026-11-27 | Pedido del negocio entra en «en preparación» | OPEN-Q-001 de SPEC-009 | SPEC-009 | Camila (estudiante) |
+| DEC-E91 | 2026-11-27 | Forma de pago del pedido del negocio, de la lista del negocio | OPEN-Q-002 de SPEC-009 | SPEC-009 | Camila (estudiante) |
+| DEC-E92 | 2026-11-27 | Pedido del negocio: sin horario ni valor mínimo; zona obligatoria a domicilio | OPEN-Q-003 de SPEC-009 | SPEC-009 | Camila (estudiante) |
+| DEC-E93 | 2026-11-27 | Cliente registrado con el mismo teléfono recibe avisos y seguimiento | OPEN-Q-004 de SPEC-009 (amplía DEC-E67) | SPEC-009 | Camila (estudiante) |
+| DEC-E94 | 2026-11-27 | «Recogido» sigue al vencer el negocio; pedido en el local lo cierra el empleado | Revisión cruzada de SPEC-002 y SPEC-009 | SPEC-002, SPEC-009 | Camila (estudiante) |

@@ -33,3 +33,22 @@
 - 2026-11-21 15:55 | SPEC-005 | versión 1.1 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-005_v1.1.md | El equipo aprueba la SPEC-005
 - 2026-11-21 15:55 | SPEC-006 | versión 1.1 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-006_v1.1.md | El equipo aprueba la SPEC-006
 - 2026-11-21 15:55 | SPEC-007 | versión 1.1 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-007_v1.1.md | El equipo aprueba la SPEC-007
+- 2026-11-27 20:17 | SPEC-001 | versión 1.2 | Candidata | gemini-3.5-flash | borradores\SPEC-001\SPEC-001_v1.2.md | Cambio solicitado por el equipo sobre la SPEC-001 aprobada (reunión con el profesor 2026-11-24): 1) suspender o eliminar
+- 2026-11-27 20:19 | SPEC-002 | versión 1.4 | Candidata | gemini-3.5-flash | borradores\SPEC-002\SPEC-002_v1.4.md | Cambio solicitado por el equipo sobre la SPEC-002 aprobada: 1) el administrador activa o desactiva para su negocio la co
+- 2026-11-27 20:20 | - | versión - | Sin encabezado de SPEC | gemini-3.5-flash | sin-clasificar\20261127-2020_sin-clasificar.md | Cambio solicitado por el equipo sobre la SPEC-004 aprobada: 1) el administrador o el empleado registra pedidos que llega
+- 2026-11-27 20:21 | SPEC-005 | versión 2.0 | Candidata | gemini-3.5-flash | borradores\SPEC-005\SPEC-005_v2.0.md | Cambio solicitado por el equipo sobre la SPEC-005 aprobada: 1) nuevo estado «recogido» entre «listo para recoger» y «en 
+- 2026-11-27 20:22 | SPEC-006 | versión 1.2 | Candidata | gemini-3.5-flash | borradores\SPEC-006\SPEC-006_v1.2.md | Cambio solicitado por el equipo sobre la SPEC-006 aprobada: 1) el paso a «en camino» parte de «recogido» y exige compart
+- 2026-11-27 20:23 | SPEC-007 | versión 1.2 | Candidata | gemini-3.5-flash | borradores\SPEC-007\SPEC-007_v1.2.md | Cambio solicitado por el equipo sobre la SPEC-007 aprobada: 1) la trazabilidad muestra el estado «recogido» (HU-33, DEC-
+- 2026-11-27 20:25 | SPEC-008 | versión 0.1 | Borrador | gemini-3.5-flash | borradores\SPEC-008\SPEC-008_v0.1.md | SPEC-008. EPIC-006. Especifica la privacidad y los derechos del titular para todos los actores (cualquier rol): lectura 
+- 2026-11-27 20:29 | SPEC-004 | versión 1.2 | Candidata | gemini-3.5-flash | borradores\SPEC-004\SPEC-004_v1.2.md | Cambio solicitado por el equipo sobre la SPEC-004 aprobada. El equipo aprobó tu propuesta de división (DEC-E86): esta SP
+- 2026-11-27 20:32 | SPEC-009 | versión 0.1 | Borrador | gemini-3.6-flash | borradores\SPEC-009\SPEC-009_v0.1.md | SPEC-009. EPIC-002. Especifica el registro de pedidos por el negocio (HU-40; DEC-E66, DEC-E67, DEC-E82, DEC-E86, DEC-E87
+- 2026-11-27 20:33 | SPEC-008 | versión 1.0 | Candidata | gemini-3.5-flash | borradores\SPEC-008\SPEC-008_v1.0.md | Respuestas del equipo a la SPEC-008: - OPEN-Q-001: los datos personales se conservan mientras dure la relación y 1 año d
+- 2026-11-27 20:38 | SPEC-009 | versión 1.0 | Candidata | gemini-3.5-flash | borradores\SPEC-009\SPEC-009_v1.0.md | Respuestas del equipo a la SPEC-009: - OPEN-Q-001: entra directamente en «en preparación», con el empleado o administrad
+- 2026-11-27 20:42 | SPEC-001 | versión 1.2 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-001_v1.2.md | El equipo aprueba la SPEC-001
+- 2026-11-27 20:42 | SPEC-002 | versión 1.5 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-002_v1.5.md | El equipo aprueba la SPEC-002
+- 2026-11-27 20:42 | SPEC-004 | versión 1.2 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-004_v1.2.md | El equipo aprueba la SPEC-004
+- 2026-11-27 20:42 | SPEC-005 | versión 2.1 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-005_v2.1.md | El equipo aprueba la SPEC-005
+- 2026-11-27 20:42 | SPEC-006 | versión 1.3 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-006_v1.3.md | El equipo aprueba la SPEC-006
+- 2026-11-27 20:42 | SPEC-007 | versión 1.2 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-007_v1.2.md | El equipo aprueba la SPEC-007
+- 2026-11-27 20:42 | SPEC-008 | versión 1.1 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-008_v1.1.md | El equipo aprueba la SPEC-008
+- 2026-11-27 20:42 | SPEC-009 | versión 1.1 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-009_v1.1.md | El equipo aprueba la SPEC-009

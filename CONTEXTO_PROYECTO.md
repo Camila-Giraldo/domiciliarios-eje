@@ -246,6 +246,19 @@ Respuestas del profesor (reunión 2026-11-24, registradas 2026-11-27):
 - DEC-E78. La solución se despliega públicamente, toda en el plan gratuito de Vercel: la API, el webhook del bot y la Mini App. Sin pg-boss ni procesos de fondo; el mapa de la Mini App se actualiza con consultas periódicas en lugar de SSE; las imágenes subidas por la Mini App no van a disco local. La base de datos y el almacenamiento de imágenes los propone ARQ-001 entre servicios gratuitos.
 - DEC-E79. Las revisiones frecuentes (asignación vencida a los 3 minutos y ubicación interrumpida) las dispara cada minuto un servicio externo gratuito de cron que llama un endpoint protegido; las diarias (7 y 30 días) usan el cron de Vercel. El retraso máximo de un aviso es de un minuto aproximadamente.
 - DEC-E80. Todo lo especificado debe quedar construido. No hay fecha de entrega exacta.
+- DEC-E82. En un pedido a domicilio registrado por el negocio, la tarifa sale de la zona elegida de la lista (DEC-E07) y el empleado marca el punto de entrega en el mapa de la Mini App; ese punto es el destino de la ruta.
+- DEC-E83. No se puede suspender ni eliminar a un domiciliario que tiene un pedido «recogido» o «en camino» (amplía DEC-E70).
+- DEC-E84. El dueño de la plataforma atiende en el sistema los reclamos de datos de administradores, empleados y domiciliarios (la plataforma es su Responsable, DEC-E37); solo ve los datos del titular que reclama, nunca pedidos ni clientes de los negocios. Cada negocio atiende los de sus clientes.
+- DEC-E85. Si el titular pide suprimir sus datos o revocar la autorización con un pedido en curso, la solicitud se aplica al terminar el pedido (Decreto 1377 art. 9).
+- DEC-E86. El pedido registrado por el negocio (HU-40) se especifica en una SPEC propia, la SPEC-009; la SPEC-004 queda para el pedido del cliente por el bot.
+- DEC-E87. Los datos personales se conservan mientras dure la relación y 1 año después de terminarla; luego se suprimen y los pedidos quedan anónimos para historial y reportes. Aplica también a la dirección y el teléfono de los pedidos registrados por el negocio: DEC-E67 solo los excluye del borrado del recorrido a los 30 días. Cierra el vacío 1.
+- DEC-E88. El cliente presenta sus consultas y reclamos de datos en el bot (/privacidad); el sistema genera el código de trámite y lo envía al administrador del negocio, que lo atiende en el sistema.
+- DEC-E89. Si el Responsable usa la prórroga o pide completar un reclamo incompleto, lo hace en el bot con un motivo, y el bot avisa al titular con el código de trámite, el motivo y la nueva fecha límite.
+- DEC-E90. Un pedido registrado por el negocio entra directamente en «en preparación»: el personal ya lo tomó; queda registrado quién lo ingresó.
+- DEC-E91. En un pedido registrado por el negocio la forma de pago se elige entre las formas activas del negocio (DEC-E51, DEC-E57).
+- DEC-E92. A los pedidos registrados por el negocio no se les aplica el horario de atención (DEC-E09, DEC-E41) ni el valor mínimo (DEC-E53); la zona es obligatoria en los pedidos a domicilio porque de ella sale la tarifa.
+- DEC-E93. Si el teléfono de un pedido registrado por el negocio coincide con el de un cliente registrado en Telegram en ese negocio, ese cliente recibe los avisos y el seguimiento como en un pedido del bot; si no coincide, no recibe nada (amplía DEC-E67).
+- DEC-E94. Un pedido «recogido» sigue su flujo al vencer la suscripción del negocio, igual que uno «en camino» (DEC-E26, DEC-E69). Un pedido «en el local» registrado por el negocio lo cierra el empleado o el administrador pasándolo de «en preparación» a «entregado», o cancelándolo; no usa domiciliario.
 - DEC-E81. El servicio es solo para mayores de 18 años, en todos los roles. Cada autorización incluye la declaración «soy mayor de 18 años»; quien no la acepta no puede continuar (Ley 1581 art. 7).
 
 Cambios a decisiones anteriores (2026-11-19, revisión de conflictos):
@@ -296,7 +309,7 @@ Cambios a decisiones anteriores (2026-11-27, respuestas del profesor):
   - Revocación y supresión en todo momento mediante reclamo, con mecanismos gratuitos y de fácil acceso; no proceden si hay un deber legal o contractual de permanecer en la base de datos (Decreto art. 9).
   - Plazos: consulta 10 días hábiles, prorrogables 5 (Ley art. 14). Reclamo 15 días hábiles, prorrogables 8; si está incompleto se pide corregir en 5 días y se entiende desistido a los 2 meses; en 2 días hábiles se marca el dato con la leyenda «reclamo en trámite» hasta decidirlo (Ley art. 15).
   - Responsable y Encargado designan una persona o área de protección de datos (Decreto art. 23). Transmisión a un Encargado con contrato que fije alcance, actividades y obligaciones (tratar según los principios, seguridad y confidencialidad); con ese contrato, la transmisión internacional no requiere informar ni pedir consentimiento (Decreto art. 24 y 25). La transferencia internacional a países sin nivel adecuado está prohibida salvo autorización expresa e inequívoca u otras excepciones (Ley art. 26).
-  - Conservación: solo el tiempo razonable y necesario para la finalidad, teniendo en cuenta aspectos administrativos, contables, fiscales, jurídicos e históricos; después se suprime, salvo obligación legal o contractual, y el procedimiento se documenta (Decreto art. 11). La norma no fija un número de días.
+  - Conservación (decidido en DEC-E87: 1 año después de terminar la relación): solo el tiempo razonable y necesario para la finalidad, teniendo en cuenta aspectos administrativos, contables, fiscales, jurídicos e históricos; después se suprime, salvo obligación legal o contractual, y el procedimiento se documenta (Decreto art. 11). La norma no fija un número de días.
   - Datos sensibles (Ley art. 5; Decreto art. 3): origen racial o étnico, orientación política, convicciones, pertenencia a sindicatos u organizaciones, salud, vida sexual y biometría. La ubicación no está en la lista; es dato personal y necesita autorización y seguridad.
   - Menores: tratamiento proscrito salvo datos públicos (Ley art. 7); excepción con autorización del representante legal (Decreto art. 12).
   - Recolección limitada a datos pertinentes y adecuados (Decreto art. 4). Los datos personales no se ponen en internet salvo acceso técnicamente controlado para los autorizados (Ley art. 4 f). Incidentes de seguridad se informan a la SIC (Ley art. 17 n y 18 k).
@@ -309,11 +322,8 @@ Cambios a decisiones anteriores (2026-11-27, respuestas del profesor):
 
 El enunciado no los define. Cualquier agente que los necesite crea una pregunta (`OPEN-Q` en la SPEC o `docs/preguntas/PREG-xxx.md`) y no los resuelve solo.
 
-Resueltos el 2026-11-21 y el 2026-11-27 (ver 3.11, DEC-E01 a DEC-E80): acceso e identidad, vinculación, uso del bot por el cliente, multi-negocio, ciclo de vida y responsables de cada estado, asignación y rechazo, tope de carga, ubicación, quién ve el mapa, notificaciones, cobertura y horario, pago, duplicados, suscripción, reportes y plazo.
+Resueltos el 2026-11-21 y el 2026-11-27 (ver 3.11, DEC-E01 a DEC-E94): acceso e identidad, vinculación, uso del bot por el cliente, multi-negocio, ciclo de vida y responsables de cada estado, asignación y rechazo, tope de carga, ubicación, quién ve el mapa, notificaciones, cobertura y horario, pago, duplicados, suscripción, reportes y plazo.
 
 Siguen abiertos (los resuelve el agente de especificación con preguntas en cada SPEC):
 
-1. Cuánto tiempo se conservan los datos personales de clientes y personal después de terminar la relación con el negocio (la norma aplicable y los consentimientos ya están decididos: DEC-E36 a DEC-E39).
-2. En un pedido a domicilio registrado por el negocio (DEC-E66), cómo se fijan la tarifa (¿zona de la lista?) y el punto de entrega para la ruta, si el cliente no comparte un pin de Telegram.
-3. Si se puede suspender o eliminar a un domiciliario que tiene un pedido «recogido» que aún no va en camino (DEC-E70).
-4. Si la licencia de Mapbox exige un permiso aparte para una aplicación de domicilios («vehicle usage» en sus términos); los términos de producto no se pudieron leer (DEC-E74).
+1. Si la licencia de Mapbox exige un permiso aparte para una aplicación de domicilios («vehicle usage» en sus términos); los términos de producto no se pudieron leer (DEC-E74).

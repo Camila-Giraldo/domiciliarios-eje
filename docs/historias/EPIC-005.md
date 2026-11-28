@@ -1,9 +1,10 @@
 # EPIC-005. Historial y reportes — Historias de usuario
 
-Estado: Aprobada por Camila (2026-11-19)
+Estado: Aprobada por Camila (2026-11-27)
 Fecha: 2026-11-19
 
 Origen y validación:
+- Cambios del 2026-11-27 aplicados por el asistente Claude Code según el análisis de impacto del revisor y las decisiones de Camila: HU-33 muestra «recogido»; HU-34 filtra por origen; HU-35 y HU-36 cuentan los pedidos registrados por el negocio (DEC-E66). Se descartaron las propuestas del revisor de nombrar Mapbox en HU-30 y HU-31 (término técnico).
 - Generadas por `generador-hu-invest` (agentes-ia/salidas/generador-hu-invest/HU-004_20261119-0942_user-stories_epic-005_hu-33.md).
 - Revisadas por `user-story-reviewer` (agentes-ia/salidas/user-story-reviewer/RHU-004_20261119-0944_story-review_epic-005.md).
 - Correcciones elegidas por la estudiante y aplicadas por el asistente Claude Code (revisión de conflictos, 2026-11-19); aprobadas por Camila:
@@ -20,7 +21,7 @@ quiero consultar la cronología completa de cambios de estado de un pedido espec
 para verificar qué ocurrió en el servicio y atender cualquier reclamo o duda con información fehaciente.
 
 Está hecho cuando:
-- Dado un pedido registrado en el negocio al que pertenece el empleado o vendedor, cuando este solicita ver su trazabilidad, entonces el sistema presenta en orden cronológico cada cambio de estado, registrando la fecha, la hora exacta, el estado alcanzado y el responsable de la acción (contexto 3.8).
+- Dado un pedido registrado en el negocio al que pertenece el empleado o vendedor, cuando este solicita ver su trazabilidad, entonces el sistema presenta en orden cronológico cada cambio de estado (incluido «recogido», DEC-E69), registrando la fecha, la hora exacta, el estado alcanzado y el responsable de la acción (contexto 3.8).
 - Dado un pedido que contiene registros de entrega o novedades, cuando el empleado o vendedor visualiza su historial, entonces el sistema muestra el detalle de la novedad registrada o la confirmación de entrega sin exponer datos personales no autorizados.
 - Dado un pedido que pertenece a otro negocio, cuando el empleado o vendedor intenta consultar su trazabilidad mediante su identificador, entonces el sistema le deniega el acceso indicando que el pedido no fue encontrado (contexto 3.3).
 - Dado el dueño de la plataforma, cuando intenta consultar la trazabilidad o los eventos del pedido de un negocio, entonces el sistema bloquea la operación y no entrega información (contexto 2.3).
@@ -44,7 +45,7 @@ quiero filtrar el historial de pedidos de mi negocio por fecha, estado, domicili
 para ubicar rápidamente entregas anteriores y revisar la operación diaria.
 
 Está hecho cuando:
-- Dado que el empleado o vendedor ingresa a la consulta de historial de su negocio, cuando aplica filtros por rango de fechas, estado del pedido, domiciliario asignado o zona de cobertura, entonces el sistema muestra exclusivamente los pedidos que cumplen con dichos criterios (contexto 3.9).
+- Dado que el empleado o vendedor ingresa a la consulta de historial de su negocio, cuando aplica filtros por rango de fechas, estado del pedido, domiciliario asignado, zona de cobertura u origen del pedido (del cliente por el bot o registrado por el negocio, a domicilio o en el local; DEC-E66), entonces el sistema muestra exclusivamente los pedidos que cumplen con dichos criterios (contexto 3.9).
 - Dado el listado de resultados obtenido, cuando el empleado o vendedor examina los pedidos, entonces el sistema presenta un resumen de cada servicio sin exhibir datos personales no autorizados del cliente.
 - Dado que en la plataforma existen pedidos registrados por otros negocios, cuando el empleado o vendedor ejecuta la búsqueda, entonces el sistema aísla la información y muestra únicamente los pedidos pertenecientes a su negocio (contexto 3.3).
 - Dado una persona que no se ha identificado en Telegram o que no tiene una vinculación activa como empleado o vendedor en el negocio, cuando intenta consultar el historial de pedidos, entonces el sistema rechaza la consulta y exige autenticación previa (contexto 3.2).
@@ -68,8 +69,8 @@ quiero generar un reporte consolidado de pedidos por estado y por zona de cobert
 para evaluar el volumen de entregas y el recaudo por tarifas de domicilio en cada sector.
 
 Está hecho cuando:
-- Dado que el administrador del negocio selecciona un rango de fechas para el reporte operativo, cuando confirma la consulta, entonces el sistema muestra el consolidado con el total de pedidos agrupados por cada estado dentro de ese rango (DEC-E18).
-- Dado el mismo período consultado, cuando el administrador del negocio solicita el desglose por zonas, entonces el sistema detalla para cada zona de cobertura la cantidad de pedidos gestionados y el valor monetario total acumulado por concepto de tarifa de domicilio (DEC-E18).
+- Dado que el administrador del negocio selecciona un rango de fechas para el reporte operativo, cuando confirma la consulta, entonces el sistema muestra el consolidado con el total de pedidos, incluidos los registrados por el negocio (DEC-E66), agrupados por cada estado dentro de ese rango (DEC-E18).
+- Dado el mismo período consultado, cuando el administrador del negocio solicita el desglose por zonas, entonces el sistema detalla para cada zona de cobertura la cantidad de pedidos a domicilio gestionados (del bot y registrados por el negocio, DEC-E66) y el valor monetario total acumulado por concepto de tarifa de domicilio (DEC-E18).
 - Dado pedidos cancelados, rechazados o con novedad en el período, cuando el sistema calcula el valor de domicilios por zona, entonces solo suma los pedidos entregados y muestra la cantidad de los demás estados por separado (DEC-E34).
 - Dado que existen datos de despachos de otros negocios en la plataforma, cuando el administrador del negocio genera el reporte, entonces el sistema garantiza que los cálculos incluyan únicamente los despachos de su negocio (contexto 3.3).
 - Dado el dueño de la plataforma, cuando intenta generar o consultar el reporte operativo de un negocio, entonces el sistema rechaza la solicitud (contexto 2.3).
@@ -93,7 +94,7 @@ quiero consultar el reporte de ventas del catálogo identificando los productos 
 para analizar las preferencias de los clientes y el rendimiento de mis productos sin perder el histórico de los que ya no vendo.
 
 Está hecho cuando:
-- Dado un rango de fechas especificado por el administrador del negocio, cuando solicita el reporte de ventas, entonces el sistema lista los productos ordenados de mayor a menor según la cantidad de unidades entregadas (DEC-E34), indicando las unidades vendidas y el valor total generado por producto (DEC-E18).
+- Dado un rango de fechas especificado por el administrador del negocio, cuando solicita el reporte de ventas, entonces el sistema lista los productos ordenados de mayor a menor según la cantidad de unidades entregadas (DEC-E34), indicando las unidades vendidas y el valor total generado por producto (DEC-E18). Cuenta también los productos del catálogo de los pedidos registrados por el negocio; los pedidos con valor libre no entran en este reporte (DEC-E66).
 - Dado un producto que generó ventas en el período consultado pero que actualmente se encuentra desactivado en el catálogo, cuando el administrador del negocio genera el reporte, entonces el sistema incluye el producto y sus ventas históricas, indicando de forma clara que el producto está desactivado (DEC-E28).
 - Dado que un producto fue registrado y vendido en otro negocio bajo el mismo nombre, cuando el administrador del negocio emite el reporte, entonces el sistema cuantifica únicamente las ventas generadas dentro de su propio negocio (contexto 3.3).
 - Dado un cliente o un domiciliario, cuando intenta acceder a este reporte de ventas del catálogo, entonces el sistema deniega el acceso por falta de permisos.

@@ -1,9 +1,10 @@
 # EPIC-004. Seguimiento, ubicación y Mini App — Historias de usuario
 
-Estado: Aprobada por Camila (2026-11-19)
+Estado: Aprobada por Camila (2026-11-27)
 Fecha: 2026-11-19
 
 Origen y validación:
+- Cambios del 2026-11-27 aplicados por el asistente Claude Code según el análisis de impacto del revisor y las decisiones de Camila: HU-26 parte de «recogido» y exige no tener otro pedido «en camino» (DEC-E69, DEC-E75).
 - Generadas por `generador-hu-invest` (agentes-ia/salidas/generador-hu-invest/HU-005_20261119-0943_user-stories_epic-004_hu-26.md).
 - Revisadas por `user-story-reviewer` (agentes-ia/salidas/user-story-reviewer/RHU-005_20261119-0945_story-review_epic-004.md).
 - Correcciones elegidas por la estudiante y aplicadas por el asistente Claude Code (revisión de conflictos, 2026-11-19); aprobadas por Camila:
@@ -20,7 +21,7 @@ quiero cambiar el estado de un pedido asignado a «en camino» compartiendo mi u
 para indicar que salí hacia la entrega y permitir el seguimiento del pedido por parte del negocio y del cliente.
 
 Está hecho cuando:
-- Dado un pedido en estado «listo para recoger» asignado a mi usuario, cuando comparto mi ubicación en tiempo real mediante el canal de interacción e inicio el trayecto, entonces el sistema me solicita confirmación antes de ejecutar la operación (contexto 3.7).
+- Dado un pedido en estado «recogido» asignado a mi usuario (DEC-E69) y ningún otro pedido mío «en camino» (DEC-E75), cuando comparto mi ubicación en tiempo real mediante el canal de interacción e inicio el trayecto, entonces el sistema me solicita confirmación antes de ejecutar la operación (contexto 3.7).
 - Dado que confirmo la operación, cuando el sistema procesa el cambio, entonces actualiza el estado del pedido a «en camino», registra la fecha, la hora y el responsable (contexto 3.8), y envía un aviso al cliente informándole que su pedido va en camino con el acceso al mapa (DEC-E14, DEC-E17, DEC-E22).
 - Dado un pedido asignado a mi usuario, cuando intento cambiar el estado a «en camino» sin haber compartido la ubicación en tiempo real, entonces el sistema rechaza la operación, mantiene el estado actual e informa que compartir la ubicación es obligatorio para iniciar el recorrido (DEC-E14).
 - Dado un usuario con rol de cliente o un domiciliario distinto al asignado, cuando intenta cambiar el estado del pedido a «en camino», entonces el sistema rechaza la solicitud y no modifica la información del pedido (contexto 3.2, 3.8).
@@ -65,7 +66,7 @@ quiero registrar una novedad sobre un pedido que llevo en camino,
 para reportar oportunamente los impedimentos de la entrega y alertar al negocio para que tome decisiones.
 
 Está hecho cuando:
-- Dado un pedido en estado «en camino» asignado a mi usuario, cuando selecciono registrar novedad y elijo una opción del catálogo de novedades `[por definir con el equipo]`, entonces el sistema me solicita confirmación antes de guardar el registro (contexto 3.7).
+- Dado un pedido en estado «en camino» asignado a mi usuario, cuando selecciono registrar novedad y elijo una opción de las novedades: cliente ausente, dirección no encontrada, cliente rechaza el pedido u otro motivo con texto breve (DEC-E55), entonces el sistema me solicita confirmación antes de guardar el registro (contexto 3.7).
 - Dado que confirmo la novedad, cuando el sistema la registra, entonces guarda el motivo, la fecha, la hora y el responsable (contexto 3.8), cesa el seguimiento en mapa para el cliente (DEC-E14) y envía un aviso inmediato con los detalles del suceso al administrador del negocio y al empleado o vendedor (DEC-E22, DEC-E25).
 - Dado que se registró la novedad, cuando el sistema la procesa, entonces el pedido pasa al estado final «con novedad», libera mi cupo de carga y deja de aceptar otros cambios de estado (DEC-E21).
 - Dado un pedido que ya está en estado «entregado», «cancelado» o «con novedad», cuando intento registrar una novedad, entonces el sistema rechaza la acción informando que el servicio ya finalizó (DEC-E13, DEC-E22).
@@ -155,8 +156,8 @@ quiero consultar el recorrido realizado por un domiciliario en un pedido finaliz
 para revisar inquietudes o aclaraciones sobre el trayecto de la entrega antes de su borrado.
 
 Está hecho cuando:
-- Dado un pedido finalizado de mi negocio cuya entrega ocurrió dentro del plazo de conservación `[por definir con el equipo]`, cuando consulto el detalle de su recorrido, entonces el sistema despliega el trazado histórico desde la salida hasta el punto de entrega (DEC-E15).
-- Dado un pedido finalizado cuya antigüedad supera el plazo de conservación `[por definir con el equipo]`, cuando se consulta su detalle, entonces el sistema informa que el historial de recorrido ha sido eliminado por política de privacidad de datos sensibles, manteniendo únicamente la fecha, la hora, el estado final y el responsable (contexto 3.3, 3.8, DEC-E15).
+- Dado un pedido finalizado de mi negocio cuya entrega ocurrió dentro del plazo de conservación de 30 días, cuando consulto el detalle de su recorrido, entonces el sistema despliega el trazado histórico desde la salida hasta el punto de entrega (DEC-E15).
+- Dado un pedido finalizado cuya antigüedad supera el plazo de conservación de 30 días, cuando se consulta su detalle, entonces el sistema informa que el historial de recorrido ha sido eliminado por política de conservación de datos personales, manteniendo únicamente la fecha, la hora, el estado final y el responsable (contexto 3.3, 3.8, DEC-E15).
 - Dado un usuario perteneciente a otro negocio, cuando intenta consultar el recorrido de este pedido, entonces el sistema bloquea el acceso por separación de datos (contexto 3.3).
 
 Cómo se simula en el prototipo: Se consultan puntos de ruta almacenados de un pedido de muestra marcado como entregado hace pocas horas frente a otro cuya fecha excede el límite de prueba.
@@ -167,3 +168,78 @@ Evaluación INVEST:
 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Comentario INVEST: Aborda el almacenamiento temporal de datos de ubicación geográfica manteniendo como parámetro pendiente el tiempo de retención sin afectar la estimación.
+
+---
+
+## Historias agregadas el 2026-11-27 (respuestas del profesor, DEC-E66 a DEC-E85)
+
+Origen y validación:
+- Generadas por `generador-hu-invest` (agentes-ia/salidas/generador-hu-invest/HU-006_20261127-2001_user-stories_hu-01_hu-37_hu-38.md).
+- Revisadas por `user-story-reviewer` (agentes-ia/salidas/user-story-reviewer/RHU-006_20261127-2004_story-review_hu-38_hu-50_hu-01.md).
+- Correcciones elegidas por la estudiante y aplicadas por el asistente Claude Code: HU-38 bloquea con pedido «recogido» (DEC-E83); HU-40 toma la tarifa de la zona y el punto de entrega marcado en el mapa (DEC-E82); HU-45 criterio de destinatarios verificable; HU-49 aplica la supresión al terminar el pedido (DEC-E85); HU-50 el dueño solo ve los datos del titular que reclama (DEC-E84).
+
+### HU-44 — Visualización de la ruta de entrega en la Mini App para el domiciliario
+
+Yo, como Domiciliario,  
+quiero ver en el mapa de la Mini App la ruta trazada desde mi posición actual hasta la dirección de entrega del cliente,  
+para orientarme de manera clara durante el transporte del pedido.
+
+Está hecho cuando:
+- Dado un pedido en estado «en camino» asignado al domiciliario, cuando este abre la vista de mapa en la Mini App, entonces el sistema le muestra la ruta trazada desde la ubicación en tiempo real enviada por Telegram hasta el punto de entrega del cliente (DEC-E73).
+- Dado que el pedido cambia a estado «entregado» o «con novedad», cuando el domiciliario intenta ver la ruta en la Mini App, entonces el sistema retira el mapa interactivo de seguimiento e informa que el servicio finalizó (DEC-E14, DEC-E73).
+- Dado un domiciliario de otro negocio, cuando intenta abrir la ruta de entrega de este pedido, entonces el sistema bloquea el acceso por separación estricta de datos (contexto 3.3).
+
+Cómo se simula en el prototipo: Se abre la Mini App desde el chat del domiciliario cargando una ruta de prueba sobre el mapa.
+
+Evaluación INVEST:
+| I | N | V | E | S | T |
+|---|---|---|---|---|---|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+Comentario INVEST: Describe con exactitud el uso del mapa por el repartidor según DEC-E73, siendo estimable y fácilmente verificable mediante pruebas de interfaz.
+
+---
+
+### HU-45 — Seguimiento en el chat de Telegram mediante mensaje de ubicación en tiempo real
+
+Yo, como Cliente,  
+quiero recibir y ver en mi chat de Telegram un mensaje que actualice la ubicación del domiciliario mientras mi pedido va «en camino»,  
+para hacer seguimiento al avance de la entrega directamente en mi conversación de Telegram.
+
+Está hecho cuando:
+- Dado un pedido realizado por el bot que pasa al estado «en camino», cuando el sistema procesa el cambio, entonces envía un mensaje con la ubicación en tiempo real al chat de Telegram del cliente, del administrador y de los empleados del negocio (DEC-E16, DEC-E73).
+- Dado que el domiciliario se desplaza, cuando el sistema recibe actualizaciones de su posición, entonces actualiza el mensaje de ubicación en el chat de Telegram de los actores autorizados (DEC-E73).
+- Dado que el pedido pasa a estado «entregado» o «con novedad», cuando se registra el estado final, entonces el sistema detiene la actualización de la ubicación en el chat e informa el cierre del seguimiento (DEC-E14, DEC-E73).
+- Dado un pedido registrado por el negocio para un cliente que no utiliza Telegram, cuando el pedido pasa a «en camino», entonces el sistema no genera mensajes de chat hacia el cliente y mantiene el seguimiento exclusivo para el personal del negocio (DEC-E67).
+- Dado un pedido «en camino», cuando el sistema envía o actualiza el mensaje de ubicación, entonces solo lo reciben el cliente del pedido y el administrador y los empleados del negocio del pedido; ningún otro usuario lo recibe (contexto 3.3).
+
+Cómo se simula en el prototipo: Se simula la emisión periódica de eventos de actualización sobre el mensaje de ubicación nativo en Telegram.
+
+Evaluación INVEST:
+| I | N | V | E | S | T |
+|---|---|---|---|---|---|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+Comentario INVEST: Es valiosa y testeable al precisar la experiencia de seguimiento en el chat de Telegram diferenciando a los clientes que usan el bot de los clientes externos (DEC-E67).
+
+---
+
+### HU-46 — Control del límite de un solo pedido «en camino» por domiciliario
+
+Yo, como Domiciliario,  
+quiero que el sistema me permita tener únicamente un pedido en estado «en camino» a la vez,  
+para garantizar la privacidad de los clientes evitando que un cliente vea el recorrido hacia la vivienda de otra persona.
+
+Está hecho cuando:
+- Dado un domiciliario que ya posee un pedido en estado «en camino», cuando intenta cambiar un segundo pedido asignado o recogido al estado «en camino», entonces el sistema rechaza la operación e indica que debe finalizar la entrega actual antes de iniciar la siguiente (DEC-E75).
+- Dado un domiciliario sin pedidos activos en estado «en camino», cuando comparte su ubicación en tiempo real y confirma el inicio de ruta desde el estado recogido, entonces el sistema permite el paso al estado «en camino» (DEC-E75, DEC-E14, DEC-E69).
+- Dado un empleado o administrador que intenta cambiar directamente el estado de un pedido a «en camino», cuando envía la orden, entonces el sistema rechaza la operación informando que solo el domiciliario asignado puede pasar el pedido a «en camino» compartiendo su ubicación (DEC-E22).
+
+Cómo se simula en el prototipo: Se evalúan dos pedidos asignados al mismo repartidor simulando el intento secuencial de inicio de ruta.
+
+Evaluación INVEST:
+| I | N | V | E | S | T |
+|---|---|---|---|---|---|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+Comentario INVEST: Protege la privacidad del cliente (DEC-E75) y respeta las responsabilidades de estado (DEC-E22) mediante criterios objetivos y verificables.

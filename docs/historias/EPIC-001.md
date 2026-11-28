@@ -1,9 +1,10 @@
 # EPIC-001. Negocio, usuarios y acceso — Historias de usuario
 
-Estado: Aprobada por Camila (2026-11-19)
+Estado: Aprobada por Camila (2026-11-27)
 Fecha: 2026-11-19
 
 Origen y validación:
+- Cambios del 2026-11-27 aplicados por el asistente Claude Code según el análisis de impacto del revisor y las decisiones de Camila: HU-06 pide dirección y teléfono de contacto del negocio (Ley 1581 art. 12).
 - Generadas por `generador-hu-invest` (agentes-ia/salidas/generador-hu-invest/HU-001_…md).
 - Revisadas por `user-story-reviewer` (agentes-ia/salidas/user-story-reviewer/RHU-001_…md), que agregó HU-09.
 - Correcciones elegidas por la estudiante y aplicadas por el asistente Claude Code sobre la revisión; aprobadas por Camila:
@@ -130,7 +131,7 @@ quiero configurar los datos generales, los horarios de atención y consultar el 
 para definir las condiciones de servicio y permitir la llegada directa de mis clientes sin intermediarios ni directorios públicos.
 
 Está hecho cuando:
-- Dado que el administrador accede a la configuración de su establecimiento, cuando actualiza los datos comerciales (nombre, dirección y horarios de atención por día) y confirma los cambios, entonces el sistema valida y almacena la información para su negocio.
+- Dado que el administrador accede a la configuración de su establecimiento, cuando actualiza los datos comerciales (nombre, dirección, teléfono de contacto y horarios de atención por día; dirección y teléfono son obligatorios porque los avisos de privacidad deben identificar al Responsable, Ley 1581 art. 12) y confirma los cambios, entonces el sistema valida y almacena la información para su negocio.
 - Dado que el negocio está activo, cuando el administrador consulta los medios de difusión para clientes, entonces el sistema entrega el enlace directo y el código QR exclusivo del establecimiento para interactuar con el bot.
 - Dado que un administrador intenta consultar o modificar la configuración de un establecimiento ajeno, cuando envía la solicitud, entonces el sistema bloquea la acción garantizando la separación estricta de datos entre negocios.
 
@@ -150,7 +151,7 @@ quiero definir el número máximo de pedidos simultáneos asignables a un domici
 para regular la carga de trabajo de los repartidores y la puntualidad del servicio.
 
 Está hecho cuando:
-- Dado que el administrador accede a los parámetros operativos de su negocio, cuando ingresa un número entero positivo (o conserva el valor por defecto de `[por definir con el equipo]`) y confirma la acción, entonces el sistema registra el tope de pedidos simultáneos para su establecimiento.
+- Dado que el administrador accede a los parámetros operativos de su negocio, cuando ingresa un número entero positivo (entre 1 y 7, o conserva el valor por defecto de 3, DEC-E40) y confirma la acción, entonces el sistema registra el tope de pedidos simultáneos para su establecimiento.
 - Dado que el administrador ingresa un valor menor o igual a cero o un formato no numérico, cuando intenta guardar, entonces el sistema rechaza el valor e informa que debe ser un número entero positivo.
 - Dado que un empleado o vendedor intenta modificar este parámetro, cuando intenta realizar el cambio, entonces el sistema rechaza la solicitud indicando que solo el administrador del negocio puede configurarlo.
 
@@ -199,3 +200,56 @@ Está hecho cuando:
 Cómo se simula en el prototipo: no definido (historia nueva del revisor).
 
 Evaluación INVEST: pendiente (historia nueva del revisor; no autoevaluada).
+
+---
+
+## Historias agregadas el 2026-11-27 (respuestas del profesor, DEC-E66 a DEC-E85)
+
+Origen y validación:
+- Generadas por `generador-hu-invest` (agentes-ia/salidas/generador-hu-invest/HU-006_20261127-2001_user-stories_hu-01_hu-37_hu-38.md).
+- Revisadas por `user-story-reviewer` (agentes-ia/salidas/user-story-reviewer/RHU-006_20261127-2004_story-review_hu-38_hu-50_hu-01.md).
+- Correcciones elegidas por la estudiante y aplicadas por el asistente Claude Code: HU-38 bloquea con pedido «recogido» (DEC-E83); HU-40 toma la tarifa de la zona y el punto de entrega marcado en el mapa (DEC-E82); HU-45 criterio de destinatarios verificable; HU-49 aplica la supresión al terminar el pedido (DEC-E85); HU-50 el dueño solo ve los datos del titular que reclama (DEC-E84).
+
+### HU-38 — Suspensión y eliminación de personal del negocio
+
+Yo, como Administrador del negocio,  
+quiero suspender o eliminar a empleados o domiciliarios vinculados a mi negocio indicando obligatoriamente un motivo,  
+para gestionar los accesos del personal sin perder la trazabilidad de la operación ni interrumpir entregas en curso.
+
+Está hecho cuando:
+- Dado un empleado o domiciliario activo, cuando el administrador selecciona suspenderlo e ingresa un motivo explicativo, entonces el sistema registra el motivo, la fecha y el responsable, inhabilita temporalmente su acceso y permite revertir la suspensión en el futuro (DEC-E70).
+- Dado un empleado o domiciliario, cuando el administrador selecciona eliminarlo e ingresa un motivo explicativo, entonces el sistema desvincula definitivamente al usuario y conserva su nombre registrado en el historial y en los pedidos anteriores (DEC-E70).
+- Dado un domiciliario con pedidos asignados que aún no han sido recogidos ni van en camino, cuando el administrador lo suspende o elimina, entonces el sistema libera esos pedidos, los deja disponibles para despacho y notifica a quien los asignó (DEC-E70, DEC-E31).
+- Dado un domiciliario que tiene un pedido «recogido» o «en camino», cuando el administrador intenta suspenderlo o eliminarlo, entonces el sistema rechaza la operación e informa que no es posible mientras tenga ese pedido en sus manos (DEC-E70, DEC-E83).
+- Dado un usuario con rol de empleado o domiciliario, cuando intenta acceder a la opción de suspender o eliminar personal, entonces el sistema rechaza la solicitud por permisos insuficientes.
+
+Cómo se simula en el prototipo: Se modifica el estado de habilitación de un usuario en una estructura simulada en memoria vinculada al negocio de prueba.
+
+Evaluación INVEST:
+| I | N | V | E | S | T |
+|---|---|---|---|---|---|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+Comentario INVEST: La historia cumple con INVEST al delimitar con claridad las restricciones de negocio sobre domiciliarios en ruta, incluido el bloqueo con pedidos «recogido» (DEC-E83).
+
+---
+
+### HU-39 — Configuración de la visibilidad de consulta de estado para clientes
+
+Yo, como Administrador del negocio,  
+quiero activar o desactivar la funcionalidad de consulta manual de estado para los clientes de mi establecimiento,  
+para controlar los canales de atención a demanda según la capacidad operativa de mi negocio.
+
+Está hecho cuando:
+- Dado que el administrador ingresa a los parámetros de operación de su establecimiento, cuando conmuta la opción de consulta de estado de pedidos para clientes y confirma la acción, entonces el sistema actualiza la preferencia para el negocio (DEC-E68).
+- Dado un negocio con la consulta de estado desactivada, cuando un cliente de ese negocio intenta usar la opción de consultar estado, entonces el sistema le informa que la opción no está habilitada en este establecimiento, sin suspender los avisos automáticos de cambio de estado (DEC-E68, DEC-E17).
+- Dado un empleado o vendedor, domiciliario o cliente, cuando intenta cambiar la configuración de visibilidad de consulta de estado del negocio, entonces el sistema rechaza la operación por falta de permisos.
+
+Cómo se simula en el prototipo: Se conmuta un indicador de configuración almacenado para el establecimiento evaluado.
+
+Evaluación INVEST:
+| I | N | V | E | S | T |
+|---|---|---|---|---|---|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+Comentario INVEST: Cumple con INVEST al abordar una decisión puntual del negocio (DEC-E68) de forma independiente y aislada del resto de configuraciones.
