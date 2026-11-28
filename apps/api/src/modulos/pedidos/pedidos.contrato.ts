@@ -5,6 +5,7 @@
 import { EstadoPedido, PrismaClient } from '@prisma/client';
 import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { esClienteDe, esPersonal, personalDe } from '../../comunes/acceso';
+import { cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
 import { VERSION_TEXTOS, textoClienteNegocio } from '../../comunes/textos-legales';
 import { MINUTO_MS, fallo, formatoPesos, normalizar, ok, okVacio, vacio } from '../../comunes/util';
 import { ConfiguracionServicio } from '../configuracion/configuracion.contrato';
@@ -285,26 +286,6 @@ export class PedidosServicio {
     return ok({ tipo: 'CREADO' as const, pedidoId: pedido.id });
   }
 
-  /** Cambia el estado solo si sigue en uno de los permitidos (DEC-E64) y deja la trazabilidad. */
-  private async transicion(
-    pedidoId: string,
-    desde: EstadoPedido[],
-    hacia: EstadoPedido,
-    actorTelegramId: string,
-    extra: { motivoCancelacion?: string; canceladoPor?: string } = {},
-  ): Promise<boolean> {
-    const ahora = this.reloj.ahora();
-    return this.prisma.$transaction(async (tx) => {
-      const actual = await tx.pedido.findUniqueOrThrow({ where: { id: pedidoId } });
-      const r = await tx.pedido.updateMany({ where: { id: pedidoId, estado: { in: desde } }, data: { estado: hacia, ...extra } });
-      if (!r.count) return false;
-      await tx.trazabilidadEstadoPedido.create({
-        data: { pedidoId, estadoAnterior: actual.estado, estadoNuevo: hacia, actorTelegramId, motivo: extra.motivoCancelacion ?? null, fechaHora: ahora },
-      });
-      return true;
-    });
-  }
-
   private async pedidoYPermisoPersonal(actorTelegramId: string, pedidoId: string) {
     const pedido = await this.prisma.pedido.findUnique({ where: { id: pedidoId } });
     if (!pedido) return { error: fallo(ErrorPedidos.NO_ENCONTRADO, 'El pedido no existe.') };
@@ -319,7 +300,7 @@ export class PedidosServicio {
     const { pedido, error } = await this.pedidoYPermisoPersonal(actorTelegramId, pedidoId);
     if (error) return error;
     if (!confirmado) return fallo(ErrorPedidos.CONFIRMACION_REQUERIDA, '¿Confirmas que el negocio acepta este pedido?');
-    if (!(await this.transicion(pedidoId, ['RECIBIDO'], 'EN_PREPARACION', actorTelegramId))) {
+    if (!(await cambiarEstadoPedido(this.prisma, pedidoId, ['RECIBIDO'], 'EN_PREPARACION', actorTelegramId, this.reloj.ahora()))) {
       return fallo(ErrorPedidos.ESTADO_NO_PERMITE, 'El pedido ya no está «recibido».');
     }
     if (pedido!.clienteTelegramId) {
@@ -334,7 +315,7 @@ export class PedidosServicio {
     const { pedido, error } = await this.pedidoYPermisoPersonal(actorTelegramId, pedidoId);
     if (error) return error;
     if (!confirmado) return fallo(ErrorPedidos.CONFIRMACION_REQUERIDA, '¿Confirmas rechazar este pedido?');
-    if (!(await this.transicion(pedidoId, ['RECIBIDO'], 'RECHAZADO', actorTelegramId))) {
+    if (!(await cambiarEstadoPedido(this.prisma, pedidoId, ['RECIBIDO'], 'RECHAZADO', actorTelegramId, this.reloj.ahora()))) {
       return fallo(ErrorPedidos.ESTADO_NO_PERMITE, 'El pedido ya no está «recibido».');
     }
     if (pedido!.clienteTelegramId) await this.notificador.enviar(pedido!.clienteTelegramId, 'pedido_rechazado', { pedido: numeroPedido(pedidoId) });
@@ -354,7 +335,7 @@ export class PedidosServicio {
     }
     if (!confirmado) return fallo(ErrorPedidos.CONFIRMACION_REQUERIDA, '¿Confirmas cancelar este pedido?');
     const motivo = esSuCliente ? 'cancelado por el cliente' : 'cancelado por el negocio';
-    if (!(await this.transicion(pedidoId, CANCELABLES, 'CANCELADO', actorTelegramId, { motivoCancelacion: motivo, canceladoPor: actorTelegramId }))) {
+    if (!(await cambiarEstadoPedido(this.prisma, pedidoId, CANCELABLES, 'CANCELADO', actorTelegramId, this.reloj.ahora(), { motivoCancelacion: motivo, canceladoPor: actorTelegramId, motivo }))) {
       return fallo(ErrorPedidos.ESTADO_NO_PERMITE, 'El pedido ya fue recogido por el domiciliario; no se puede cancelar.');
     }
     // Despacho AC-012: se liberan las asignaciones y se avisa al domiciliario.
@@ -372,9 +353,4 @@ export class PedidosServicio {
     this.registro.info('pedido cancelado', { pedidoId });
     return okVacio();
   }
-}
-
-/** Número corto del pedido para los avisos (los 6 primeros caracteres del identificador). */
-function numeroPedido(pedidoId: string): string {
-  return pedidoId.slice(0, 6).toUpperCase();
 }

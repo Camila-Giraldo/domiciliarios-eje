@@ -97,23 +97,23 @@ Formato del skill `matriz-de-trazabilidad`. S2 agrega AC y TC; S3 la ruta de la 
 | SPEC-004/REQ-006 | SPEC-004 | AC-027 | TC-091 | apps/api/src/modulos/pedidos/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-004/REQ-006 | SPEC-004 | AC-028 | TC-092 | apps/api/src/modulos/pedidos/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-004/REQ-006 | SPEC-004 | reglas críticas | TC-093 | apps/api/src/modulos/pedidos/pruebas/integracion.spec.ts |  | verde (2026-11-28) | datos sensibles en mensajes y logs |
-| SPEC-005/REQ-008 | SPEC-005 | AC-001 | TC-094 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-008 | SPEC-005 | AC-002 | TC-095 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-008 | SPEC-005 | AC-003 | TC-096 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-008 | SPEC-005 | AC-004 | TC-097 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-008 | SPEC-005 | AC-005 | TC-098 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-008 | SPEC-005 | AC-006 | TC-099 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-008 | SPEC-005 | AC-007 | TC-100 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-008 | SPEC-005 | AC-008 | TC-101 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-008 | SPEC-005 | AC-009 | TC-102 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-009 | SPEC-005 | AC-010 | TC-103 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-009 | SPEC-005 | AC-011 | TC-104 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-009 | SPEC-005 | AC-012 | TC-105 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-009 | SPEC-005 | AC-013 | TC-106 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-009 | SPEC-005 | AC-014 | TC-107 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-009 | SPEC-005 | AC-017 | TC-108 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-008 | SPEC-005 | AC-018 | TC-109 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-005/REQ-008 | SPEC-005 | reglas críticas | TC-110 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | roja (No implementado) | datos sensibles en mensajes y logs |
+| SPEC-005/REQ-008 | SPEC-005 | AC-001 | TC-094 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-008 | SPEC-005 | AC-002 | TC-095 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-008 | SPEC-005 | AC-003 | TC-096 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-008 | SPEC-005 | AC-004 | TC-097 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-008 | SPEC-005 | AC-005 | TC-098 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-008 | SPEC-005 | AC-006 | TC-099 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-008 | SPEC-005 | AC-007 | TC-100 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-008 | SPEC-005 | AC-008 | TC-101 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-008 | SPEC-005 | AC-009 | TC-102 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-009 | SPEC-005 | AC-010 | TC-103 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-009 | SPEC-005 | AC-011 | TC-104 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-009 | SPEC-005 | AC-012 | TC-105 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-009 | SPEC-005 | AC-013 | TC-106 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-009 | SPEC-005 | AC-014 | TC-107 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-009 | SPEC-005 | AC-017 | TC-108 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-008 | SPEC-005 | AC-018 | TC-109 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-005/REQ-008 | SPEC-005 | reglas críticas | TC-110 | apps/api/src/modulos/despacho/pruebas/integracion.spec.ts |  | verde (2026-11-28) | datos sensibles en mensajes y logs |
 | SPEC-006/REQ-010 | SPEC-006 | AC-050 | TC-111 | apps/api/src/modulos/seguimiento/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
 | SPEC-006/REQ-010 | SPEC-006 | AC-051 | TC-112 | apps/api/src/modulos/seguimiento/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
 | SPEC-006/REQ-010 | SPEC-006 | AC-052 | TC-113 | apps/api/src/modulos/seguimiento/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
