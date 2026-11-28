@@ -5,7 +5,7 @@
  */
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { Cotizacion, ErrorApi, FormaPago, Producto, Zona, api, pesos } from '../api';
-import { Aviso, Cargando, MensajeError, porCategoria } from '../componentes';
+import { Aviso, Cargando, FotoProducto, MensajeError, porCategoria } from '../componentes';
 import { cerrar } from '../telegram';
 
 type Paso = 'catalogo' | 'entrega' | 'enviado';
@@ -56,7 +56,8 @@ export function PedidoCliente({ negocioId }: { negocioId: string }) {
           <h2>{categoria}</h2>
           {lista.map((p) => (
             <article key={p.productoId} className={`producto${p.disponible ? '' : ' agotado'}`} data-testid={`producto-${p.nombre}`}>
-              <div>
+              <FotoProducto negocioId={negocioId} productoId={p.productoId} nombre={p.nombre} conImagen={p.conImagen} />
+              <div className="datos">
                 <strong>{p.nombre}</strong>
                 {p.descripcion && <small>{p.descripcion}</small>}
                 <span>{p.disponible ? pesos(p.precio) : 'Agotado'}</span>

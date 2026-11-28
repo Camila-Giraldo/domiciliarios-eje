@@ -82,6 +82,31 @@ test('el cliente arma el pedido y lo entrega al chat sin enviar ubicación; la M
   expect(await page.evaluate(() => (window as any).__cerrada)).toBe(true);
 });
 
+test('muestra la foto de los productos que la tienen, pedida con el token de sesión', async ({ page }) => {
+  // PNG de 1×1 píxel (dato sintético).
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  await simularApi(page, (p) => {
+    if (p.ruta === '/api/auth/telegram-miniapp') return { cuerpo: sesion('CLIENTE') };
+    if (p.ruta === `${base}/catalogo`) return ok([{ ...CATALOGO[0], conImagen: true }, CATALOGO[2]]);
+    if (p.ruta === `${base}/pedidos/inicio`) return ok(undefined);
+  });
+  // Después de simularApi: en Playwright la ruta registrada al final tiene prioridad.
+  const cabeceras: (string | undefined)[] = [];
+  await page.route('http://api.prueba/api/miniapp/negocios/*/productos/*/imagen', (r) => {
+    cabeceras.push(r.request().headers().authorization);
+    return r.fulfill({ status: 200, contentType: 'image/png', headers: { 'Access-Control-Allow-Origin': '*' }, body: png });
+  });
+  await abrirEnTelegram(page);
+  const foto = page.getByTestId('foto-Arepa');
+  await expect(foto).toBeVisible();
+  await expect(foto).toHaveAttribute('src', /^blob:/);
+  expect(await foto.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1);
+  await expect(page.getByTestId('foto-Jugo')).toHaveCount(0);
+  // En desarrollo React monta dos veces (modo estricto): puede haber dos peticiones, todas con el token.
+  expect(cabeceras.length).toBeGreaterThan(0);
+  expect(cabeceras.every((c) => c === 'Bearer token-prueba')).toBe(true);
+});
+
 test('con el negocio cerrado muestra el mensaje del backend y no deja continuar', async ({ page }) => {
   await simularApi(page, (p) => {
     if (p.ruta === '/api/auth/telegram-miniapp') return { cuerpo: sesion('CLIENTE') };

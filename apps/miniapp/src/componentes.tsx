@@ -1,5 +1,29 @@
-/** Piezas de interfaz compartidas: estados de carga, aviso, error y confirmación. */
-import { ReactNode } from 'react';
+/** Piezas de interfaz compartidas: estados de carga, aviso, error, confirmación y foto de producto. */
+import { ReactNode, useEffect, useState } from 'react';
+import { imagenProducto } from './api';
+
+/** Foto del producto, o nada si no tiene o no carga (el catálogo sigue usable sin fotos). */
+export function FotoProducto({ negocioId, productoId, nombre, conImagen }: { negocioId: string; productoId: string; nombre: string; conImagen?: boolean }) {
+  const [src, setSrc] = useState<string | null>(null);
+  useEffect(() => {
+    if (!conImagen) return;
+    let vigente = true;
+    let creada: string | null = null;
+    imagenProducto(negocioId, productoId)
+      .then((url) => {
+        creada = url;
+        if (vigente) setSrc(url);
+        else URL.revokeObjectURL(url);
+      })
+      .catch(() => undefined);
+    return () => {
+      vigente = false;
+      if (creada) URL.revokeObjectURL(creada);
+    };
+  }, [negocioId, productoId, conImagen]);
+  if (!conImagen) return null;
+  return src ? <img className="foto" src={src} alt={nombre} data-testid={`foto-${nombre}`} /> : <div className="foto vacia" aria-hidden="true" />;
+}
 
 export function Cargando() {
   return <main className="pantalla centro" aria-busy="true" data-testid="cargando">Cargando…</main>;

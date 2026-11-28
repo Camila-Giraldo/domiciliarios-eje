@@ -48,7 +48,12 @@ export interface ProductoParaCliente {
   descripcion?: string;
   /** false si está agotado: se ve, pero no se puede pedir. */
   disponible: boolean;
+  /** Presente (true) si el producto tiene foto; la foto se pide aparte (imagenDeProducto). */
+  conImagen?: boolean;
 }
+
+/** Origen de la foto de un producto (ADR-007): file_id de Telegram si se subió por el bot, o URL pública si por la Mini App. */
+export type ImagenProducto = { fileId: string } | { url: string };
 
 export class CatalogoServicio {
   constructor(
@@ -212,8 +217,25 @@ export class CatalogoServicio {
       precio: p.precio,
       ...(p.descripcion ? { descripcion: p.descripcion } : {}),
       disponible: p.estado === 'ACTIVO',
+      ...(p.imagenFileId || p.imagenUrl ? { conImagen: true } : {}),
       estado: p.estado as EstadoProducto,
     }));
+  }
+
+  /**
+   * Consulta para la Mini App (B2/B3): de dónde sale la foto del producto. La ven el personal del negocio y sus clientes;
+   * a un cliente no se le entrega la de un producto desactivado (no lo ve en el catálogo, AC-004).
+   */
+  async imagenDeProducto(actorTelegramId: string, negocioId: string, productoId: string): Promise<Resultado<ImagenProducto>> {
+    const esDelPersonal = await esPersonal(this.prisma, actorTelegramId, negocioId);
+    if (!esDelPersonal && !(await esClienteDe(this.prisma, actorTelegramId, negocioId))) {
+      return fallo(ErrorCatalogo.SIN_PERMISO, 'Ingresa con el enlace o el código del negocio para ver su catálogo.');
+    }
+    const p = await this.producto(negocioId, productoId);
+    if (!p || (!esDelPersonal && p.estado === 'DESACTIVADO') || (!p.imagenFileId && !p.imagenUrl)) {
+      return fallo(ErrorCatalogo.NO_ENCONTRADO, 'El producto no tiene foto.');
+    }
+    return ok(p.imagenUrl ? { url: p.imagenUrl } : { fileId: p.imagenFileId! });
   }
 
   /** RF-004, RF-009, AC-007, AC-011: lo que ve un cliente del negocio (sin desactivados). El canal no cambia el contenido. */

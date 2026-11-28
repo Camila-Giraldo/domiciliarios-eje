@@ -30,6 +30,16 @@ export interface Producto {
   precio: number;
   descripcion?: string;
   disponible: boolean;
+  conImagen?: boolean;
+}
+
+/** Foto del producto como dirección local (blob:) del navegador; la pide con el token de sesión. */
+export async function imagenProducto(negocioId: string, productoId: string): Promise<string> {
+  const r = await fetch(`${BASE}/api/miniapp/negocios/${encodeURIComponent(negocioId)}/productos/${encodeURIComponent(productoId)}/imagen`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  if (!r.ok) throw new ErrorApi('SIN_IMAGEN', 'Foto no disponible', r.status);
+  return URL.createObjectURL(await r.blob());
 }
 
 export type ProductoPersonal = Producto & { estado: EstadoProducto };

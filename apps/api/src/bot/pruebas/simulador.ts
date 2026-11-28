@@ -42,7 +42,9 @@ export class Simulador {
       const chat = { id: Number((datos as any).chat_id ?? 0), type: 'private' };
       const resultado = metodo === 'sendMessage'
         ? { message_id: this.siguienteId++, date: 0, chat, text: (datos as any).text }
-        : true;
+        : metodo === 'getFile'
+          ? { file_id: (datos as any).file_id, file_unique_id: 'u1', file_path: `photos/${(datos as any).file_id}.jpg` }
+          : true;
       return { ok: true, result: resultado } as never;
     });
   }
@@ -79,6 +81,12 @@ export class Simulador {
 
   async contacto(id: string, telefono: string, deQuien = id, nombre?: string): Promise<void> {
     await this.update({ message: this.mensaje(id, { contact: { phone_number: telefono, first_name: 'Contacto', user_id: Number(deQuien) } }, nombre) });
+  }
+
+  async foto(id: string, fileId: string): Promise<void> {
+    await this.update({
+      message: this.mensaje(id, { photo: [{ file_id: `${fileId}-chica`, file_unique_id: 'a', width: 90, height: 90 }, { file_id: fileId, file_unique_id: 'b', width: 800, height: 800 }] }),
+    });
   }
 
   async ubicacion(id: string, lat: number, lng: number, enVivo = false): Promise<void> {

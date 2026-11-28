@@ -219,6 +219,17 @@ describe('bot — catálogo por chat (SPEC-003 REQ-005)', () => {
 
     await sim.botonConfirmado(EMPLEADO, `kG:${jugo.id}`);
     expect((await entorno.prisma.producto.findUniqueOrThrow({ where: { id: jugo.id } })).estado).toBe('AGOTADO');
+
+    // Foto de un producto existente: se guarda la de mayor tamaño, después de confirmar.
+    await sim.boton(EMPLEADO, `kI:${jugo.id}`);
+    await sim.texto(EMPLEADO, 'no es una foto');
+    expect(sim.ultimo(EMPLEADO).texto).toMatch(/Envía una foto/);
+    await sim.foto(EMPLEADO, 'foto-jugo');
+    expect((await entorno.prisma.producto.findUniqueOrThrow({ where: { id: jugo.id } })).imagenFileId).toBeNull();
+    await sim.boton(EMPLEADO, '!kJ');
+    expect((await entorno.prisma.producto.findUniqueOrThrow({ where: { id: jugo.id } })).imagenFileId).toBe('foto-jugo');
+    await sim.texto(EMPLEADO, '/catalogo');
+    expect(sim.enviados(EMPLEADO).flatMap((m) => m.acciones)).toContain(`kI:${jugo.id}`);
   });
 
   it('el domiciliario no gestiona el catálogo', async () => {

@@ -4,7 +4,7 @@
  */
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { Categoria, ErrorApi, EstadoProducto, ProductoPersonal, api, pesos } from '../api';
-import { Cargando, Confirmacion, MensajeError, porCategoria } from '../componentes';
+import { Cargando, Confirmacion, FotoProducto, MensajeError, porCategoria } from '../componentes';
 
 const NOMBRE_ESTADO: Record<EstadoProducto, string> = { ACTIVO: 'activo', AGOTADO: 'agotado', DESACTIVADO: 'desactivado' };
 const mensajeDe = (e: unknown) => (e instanceof ErrorApi ? e.message : 'No se pudo conectar. Intenta de nuevo.');
@@ -98,9 +98,13 @@ export function GestionCatalogo({ negocioId }: { negocioId: string }) {
           <h2>{categoria}</h2>
           {lista.map((p) => (
             <article key={p.productoId} className="producto gestion" data-testid={`gestion-${p.nombre}`}>
-              <div>
-                <strong>{p.nombre}</strong>
-                <span>{pesos(p.precio)} · {NOMBRE_ESTADO[p.estado]}</span>
+              <div className="encabezado">
+                <FotoProducto negocioId={negocioId} productoId={p.productoId} nombre={p.nombre} conImagen={p.conImagen} />
+                <div className="datos">
+                  <strong>{p.nombre}</strong>
+                  <span>{pesos(p.precio)} · {NOMBRE_ESTADO[p.estado]}</span>
+                  {!p.conImagen && <small>Sin foto: agrégala desde el chat con /catalogo → Foto.</small>}
+                </div>
               </div>
               <div className="fila">
                 <input

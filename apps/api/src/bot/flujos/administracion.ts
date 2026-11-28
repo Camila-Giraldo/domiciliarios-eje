@@ -295,7 +295,10 @@ export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): v
       await responder(ctx, {
         texto: `${p.categoria} · ${p.nombre}: ${formatoPesos(p.precio)} (${estado})${p.descripcion ? `\n${p.descripcion}` : ''}`,
         botones: [
-          [{ texto: 'Precio', accion: `kP:${p.productoId}` }, { texto: 'Nombre', accion: `kE:${p.productoId}` }],
+          [
+            { texto: 'Precio', accion: `kP:${p.productoId}` }, { texto: 'Nombre', accion: `kE:${p.productoId}` },
+            { texto: p.conImagen ? 'Cambiar foto' : 'Foto', accion: `kI:${p.productoId}` },
+          ],
           [
             ...(p.estado !== 'ACTIVO' ? [{ texto: 'Activar', accion: `kA:${p.productoId}` }] : []),
             ...(p.estado !== 'AGOTADO' ? [{ texto: 'Agotado', accion: `kG:${p.productoId}` }] : []),
@@ -430,6 +433,32 @@ export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): v
   pasos.foto.set('producto_nuevo', async (ctx, _s2, sesion, fileId) => {
     if (sesion.paso !== 'foto') return responder(ctx, T.generico);
     await guardarProducto(ctx, { ...sesion.datos, imagenFileId: fileId });
+  });
+
+  // Foto de un producto existente (SPEC-003 RF-011, AC-013): se envía la foto y se confirma el cambio.
+  bot.callbackQuery(/^kI:(.+)$/, async (ctx) => {
+    await s.sesiones.guardar(idDe(ctx), { flujo: 'foto_producto', paso: 'foto', datos: { productoId: ctx.match[1] } });
+    await responder(ctx, 'Envía la foto del producto.');
+  });
+
+  pasos.foto.set('foto_producto', async (ctx, s2, sesion, fileId) => {
+    const negocioId = await negocioPersonal(idDe(ctx));
+    if (!negocioId) return responder(ctx, SIN_NEGOCIO);
+    const r = await s2.catalogo.modificarProducto(idDe(ctx), negocioId, sesion.datos.productoId, { imagenFileId: fileId }, false);
+    if (!r.ok) return responder(ctx, r.mensaje);
+    await s2.sesiones.guardar(idDe(ctx), { paso: 'confirmar', datos: { ...sesion.datos, imagenFileId: fileId } });
+    await pedirConfirmacion(ctx, '¿Confirmas esta foto para el producto?', 'kJ');
+  });
+
+  pasos.texto.set('foto_producto', (ctx) => responder(ctx, 'Envía una foto (no un archivo ni texto), o /cancelar.'));
+
+  bot.callbackQuery('!kJ', async (ctx) => {
+    const sesion = await s.sesiones.leer(idDe(ctx));
+    const negocioId = await negocioPersonal(idDe(ctx));
+    if (sesion.flujo !== 'foto_producto' || !sesion.datos.imagenFileId || !negocioId) return responder(ctx, T.generico);
+    const r = await s.catalogo.modificarProducto(idDe(ctx), negocioId, sesion.datos.productoId, { imagenFileId: sesion.datos.imagenFileId }, true);
+    await s.sesiones.terminar(idDe(ctx));
+    await informar(ctx, r, 'Foto actualizada.');
   });
 
 }

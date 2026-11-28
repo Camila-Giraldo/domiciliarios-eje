@@ -200,6 +200,42 @@ describe('http — catálogo y pedido desde la Mini App', () => {
     expect((await login(CLIENTE, 'ADMIN').expect(200)).body.sesion.rol).toBe('CLIENTE');
   });
 
+  it('entrega la foto subida por el bot sin exponer el token; el catálogo marca qué productos tienen foto', async () => {
+    const ctx = await preparar();
+    await entorno.prisma.producto.update({ where: { id: ctx.arepa.id }, data: { imagenFileId: 'foto-arepa' } });
+    const imagen = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+    const descargas: string[] = [];
+    const fetchReal = global.fetch;
+    const espia = jest.spyOn(global, 'fetch').mockImplementation(async (url, init) => {
+      if (String(url).startsWith('https://api.telegram.org/file/')) {
+        descargas.push(String(url));
+        return new Response(imagen, { status: 200, headers: { 'Content-Type': 'image/jpeg' } });
+      }
+      return fetchReal(url, init);
+    });
+    try {
+      const auth = { Authorization: `Bearer ${ctx.token}` };
+      const catalogo = await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/catalogo`).set(auth).expect(200);
+      expect(catalogo.body.valor[0]).toMatchObject({ productoId: ctx.arepa.id, conImagen: true });
+      const r = await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/productos/${ctx.arepa.id}/imagen`).set(auth).expect(200);
+      expect(r.headers['content-type']).toBe('image/jpeg');
+      expect(r.headers['cache-control']).toBe('private, max-age=3600');
+      expect(Buffer.compare(r.body as Buffer, imagen)).toBe(0);
+      expect(descargas).toEqual([`https://api.telegram.org/file/bot${ENTORNO_PRUEBA.tokenBot}/photos/foto-arepa.jpg`]);
+      expect(JSON.stringify(r.headers)).not.toContain(ENTORNO_PRUEBA.tokenBot);
+
+      // Sin sesión, de otra persona, o un producto desactivado para el cliente: no hay foto.
+      await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/productos/${ctx.arepa.id}/imagen`).expect(401);
+      const ajeno = { Authorization: `Bearer ${tokenDe('900000077', ctx.negocioId, 'CLIENTE')}` };
+      await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/productos/${ctx.arepa.id}/imagen`).set(ajeno).expect(403);
+      await entorno.prisma.producto.update({ where: { id: ctx.arepa.id }, data: { estado: 'DESACTIVADO' } });
+      await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/productos/${ctx.arepa.id}/imagen`).set(auth).expect(404);
+      expect(descargas).toHaveLength(1);
+    } finally {
+      espia.mockRestore();
+    }
+  });
+
   it('un token de un negocio no sirve en las rutas de otro (aislamiento por negocio)', async () => {
     const ctx = await preparar();
     const otro = await negocioActivo(entorno.prisma, 'Negocio B', 'Manizales', '900000003');

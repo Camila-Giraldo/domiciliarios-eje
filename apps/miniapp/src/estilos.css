@@ -30,7 +30,9 @@ h2 { font-size: 1rem; margin: 20px 0 8px; color: var(--tenue); text-transform: u
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
   padding: 12px; margin-bottom: 8px; border-radius: 12px; background: var(--fondo-2);
 }
-.producto > div:first-child { display: grid; gap: 2px; }
+.producto .datos { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.producto .encabezado { display: flex; gap: 12px; align-items: center; }
+.foto { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex: none; background: var(--fondo); }
 .producto small { color: var(--tenue); }
 .producto.agotado { opacity: 0.55; }
 .producto.gestion { display: grid; }

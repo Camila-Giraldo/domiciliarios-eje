@@ -3,7 +3,7 @@
  * y la API que consume la Mini App para catálogo y pedidos del incremento 1. Toda decisión de permisos la toma el servicio.
  */
 import {
-  Body, CanActivate, Controller, ExecutionContext, Get, HttpCode, HttpException, Inject, Injectable, Param, Patch, Post, Query, Req, UseGuards,
+  Body, CanActivate, Controller, ExecutionContext, Get, HttpCode, HttpException, Inject, Injectable, Param, Patch, Post, Query, Req, Res, UseGuards,
 } from '@nestjs/common';
 import { Bot } from 'grammy';
 import { Resultado } from '../comunes/contrato';
@@ -165,6 +165,29 @@ export class MiniAppControlador {
     return responder(vista === 'personal'
       ? await this.s.catalogo.catalogoParaPersonal(req.telegramId, negocioId, 'MINIAPP')
       : await this.s.catalogo.catalogoParaCliente(req.telegramId, negocioId, 'MINIAPP'));
+  }
+
+  /**
+   * Foto del producto (ADR-007). Si se subió por el bot, el servidor la descarga de Telegram y la reenvía: la dirección
+   * de descarga de Telegram lleva el token del bot y nunca llega al navegador. Si tiene URL pública, redirige a ella.
+   */
+  @Get('negocios/:negocioId/productos/:productoId/imagen')
+  async imagen(
+    @Req() req: PeticionAutenticada,
+    @Param('negocioId') negocioId: string,
+    @Param('productoId') productoId: string,
+    @Res() res: { status(c: number): unknown; setHeader(k: string, v: string): void; end(b?: Buffer): void; redirect(u: string): void },
+  ) {
+    const r = responder(await this.s.catalogo.imagenDeProducto(req.telegramId, negocioId, productoId)).valor;
+    if ('url' in r) return res.redirect(r.url);
+    const archivo = await this.d.bot.api.getFile(r.fileId);
+    if (!archivo.file_path) throw new HttpException({ error: 'NO_ENCONTRADO', mensaje: 'La foto ya no está disponible.' }, 404);
+    const descarga = await fetch(`https://api.telegram.org/file/bot${this.d.entorno.tokenBot}/${archivo.file_path}`);
+    if (!descarga.ok) throw new HttpException({ error: 'NO_ENCONTRADO', mensaje: 'La foto ya no está disponible.' }, 404);
+    res.setHeader('Content-Type', descarga.headers.get('content-type')?.startsWith('image/') ? descarga.headers.get('content-type')! : 'image/jpeg');
+    // Privada: la ve solo quien tiene sesión en el negocio; el navegador la guarda una hora.
+    res.setHeader('Cache-Control', 'private, max-age=3600');
+    res.end(Buffer.from(await descarga.arrayBuffer()));
   }
 
   @Get('negocios/:negocioId/categorias')
