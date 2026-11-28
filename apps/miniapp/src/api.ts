@@ -69,6 +69,28 @@ export interface Cotizacion {
   total: number;
 }
 
+export interface Punto {
+  lat: number;
+  lng: number;
+}
+
+export interface VistaSeguimiento {
+  pedidoId: string;
+  numero: string;
+  estado: string;
+  finalizado: boolean;
+  domiciliario?: Punto & { recibidaEn: string; senalInterrumpida: boolean };
+  entrega?: Punto;
+}
+
+export interface DomiciliarioEnRuta {
+  nombreCuenta: string;
+  pedidoId: string;
+  numero: string;
+  posicion: (Punto & { recibidaEn: string }) | null;
+  senalInterrumpida: boolean;
+}
+
 export type Paso<T> = { requiereConfirmacion: true; resumen: T } | { requiereConfirmacion: false; aplicado: true };
 
 /** Rechazo de la API con el mensaje redactado por el backend para la persona. */
@@ -115,6 +137,9 @@ export const api = {
   subirFoto: (negocioId: string, productoId: string, imagenBase64: string, confirmado: boolean) =>
     llamar<Paso<never> | { requiereConfirmacion: true }>('POST', `${n(negocioId)}/productos/${productoId}/imagen`, { imagenBase64, confirmado }),
   zonas: (negocioId: string) => llamar<Zona[]>('GET', `${n(negocioId)}/zonas`),
+  seguimiento: (pedidoId: string) => llamar<VistaSeguimiento>('GET', `/api/miniapp/pedidos/${encodeURIComponent(pedidoId)}/seguimiento`),
+  ruta: (pedidoId: string) => llamar<{ origen: Punto & { recibidaEn: string }; destino: Punto }>('GET', `/api/miniapp/pedidos/${encodeURIComponent(pedidoId)}/ruta`),
+  monitoreo: (negocioId: string) => llamar<DomiciliarioEnRuta[]>('GET', `${n(negocioId)}/monitoreo`),
   formasPago: (negocioId: string) => llamar<FormaPago[]>('GET', `${n(negocioId)}/formas-pago`),
   iniciarPedido: (negocioId: string) => llamar<void>('POST', `${n(negocioId)}/pedidos/inicio`),
   cotizar: (negocioId: string, items: { productoId: string; cantidad: number }[], zonaId: string) =>

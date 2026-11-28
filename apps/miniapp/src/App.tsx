@@ -1,7 +1,8 @@
 /** Entrada de la Mini App: inicia sesión con initData y muestra la pantalla según el papel en el negocio. */
 import { useEffect, useRef, useState } from 'react';
 import { ErrorApi, Perfil, Sesion, iniciarSesion } from './api';
-import { initData, modoInicial, negocioInicial } from './telegram';
+import { initData, modoInicial, negocioInicial, parametro } from './telegram';
+import { Monitoreo, RutaDomiciliario, SeguimientoCliente } from './pantallas/Seguimiento';
 import { PedidoCliente } from './pantallas/PedidoCliente';
 import { GestionCatalogo } from './pantallas/GestionCatalogo';
 import { Aviso, Cargando } from './componentes';
@@ -56,7 +57,14 @@ export function App() {
       </main>
     );
   }
-  if (sesion.rol === 'CLIENTE') return <PedidoCliente negocioId={sesion.negocio_id} />;
-  if (sesion.rol === 'ADMIN' || sesion.rol === 'EMPLEADO') return <GestionCatalogo negocioId={sesion.negocio_id} />;
+  // Incremento 3: pantallas de mapa según el enlace del bot (pedido, vista de monitoreo o ruta).
+  const pedido = parametro('pedido');
+  if (sesion.rol === 'CLIENTE') return pedido ? <SeguimientoCliente pedidoId={pedido} /> : <PedidoCliente negocioId={sesion.negocio_id} />;
+  if (sesion.rol === 'ADMIN' || sesion.rol === 'EMPLEADO') {
+    if (parametro('vista') === 'monitoreo') return <Monitoreo negocioId={sesion.negocio_id} />;
+    if (pedido) return <SeguimientoCliente pedidoId={pedido} />;
+    return <GestionCatalogo negocioId={sesion.negocio_id} />;
+  }
+  if (pedido) return <RutaDomiciliario pedidoId={pedido} />;
   return <Aviso texto="Tus servicios de domiciliario se manejan en el chat del bot con /servicios." />;
 }

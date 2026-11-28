@@ -30,9 +30,14 @@ export function negocioInicial(): string | undefined {
 }
 
 /** Papel con el que el bot abrió la Mini App: «cliente» desde «Hacer un pedido», «personal» desde /catalogo. */
-export function modoInicial(): 'cliente' | 'personal' | undefined {
+export function modoInicial(): 'cliente' | 'personal' | 'domiciliario' | undefined {
   const modo = new URLSearchParams(window.location.search).get('modo');
-  return modo === 'cliente' || modo === 'personal' ? modo : undefined;
+  return modo === 'cliente' || modo === 'personal' || modo === 'domiciliario' ? modo : undefined;
+}
+
+/** Otro parámetro del enlace con el que el bot abrió la Mini App (p. ej. «pedido» o «vista»). */
+export function parametro(nombre: string): string | undefined {
+  return new URLSearchParams(window.location.search).get(nombre) ?? undefined;
 }
 
 export function listo(): void {
