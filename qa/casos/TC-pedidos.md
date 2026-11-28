@@ -547,3 +547,111 @@ Origen del oráculo: CONFIRMADO (proyecto.json, datos sensibles; contexto 3.3)
 
 ### Resultado esperado
 - Ningún mensaje dirigido a un usuario no autorizado ni ninguna línea de log contiene el teléfono, la dirección exacta, el Telegram ID del cliente ni coordenadas del domiciliario (se buscan los valores sintéticos +57 300 000 00xx, 900000xxx y las coordenadas de prueba).
+
+---
+
+# Incremento 3 («ver estado» y su parámetro)
+
+Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; pendientes de la aprobación de Camila.
+Alcance: SPEC-004/REQ-013 (AC-022, AC-023, AC-025) y SPEC-002/REQ-014 (AC-023, AC-024). Decisiones: DEC-E68, DEC-E100.
+
+## TC-162. SPEC-004/AC-022 («ver estado» habilitado)
+
+Origen: SPEC-004/AC-022
+REQ del MVP: SPEC-004/REQ-013
+Técnica: GWT
+Oráculo: definitivo
+Origen del oráculo: APROBADO (SPEC-004 RF-019) y CONFIRMADO (DEC-E68)
+@supuesto: no
+
+### Precondiciones
+- N1 con la consulta de estado activa; C1 con un pedido P1 «en preparación» de 2 arepas por $17.000.
+
+### Pasos
+1. C1 pide «ver estado».
+
+### Resultado esperado
+- Recibe el número de P1, su estado «en preparación», los productos con cantidades y el total.
+
+---
+
+## TC-163. SPEC-004/AC-023 («ver estado» inhabilitado)
+
+Origen: SPEC-004/AC-023
+REQ del MVP: SPEC-004/REQ-013
+Técnica: GWT
+Oráculo: definitivo
+Origen del oráculo: APROBADO (SPEC-004 RF-019)
+@supuesto: no
+
+### Precondiciones
+- N1 con la consulta de estado inactiva; C1 con un pedido activo.
+
+### Pasos
+1. C1 pide «ver estado».
+
+### Resultado esperado
+- Recibe el aviso de que la consulta manual de pedidos no está activa en N1; no recibe datos del pedido.
+
+---
+
+## TC-164. SPEC-004/AC-025 (varios pedidos activos)
+
+Origen: SPEC-004/AC-025
+REQ del MVP: SPEC-004/REQ-013
+Técnica: GWT
+Oráculo: definitivo para un negocio; supuesto si es cliente de varios
+Origen del oráculo: CONFIRMADO (DEC-E100); interpretación de S2: si es cliente de varios negocios, la respuesta se agrupa por negocio y cada negocio aplica su propia opción
+@supuesto: sí
+
+### Precondiciones
+- C1 con P1 «recibido» y P2 «en camino» en N1 (consulta activa), un pedido entregado en N1, y un pedido activo en N2 con la consulta inactiva.
+
+### Pasos
+1. C1 pide «ver estado».
+
+### Resultado esperado
+- Para N1 ve P1 y P2 con su estado; el pedido entregado no aparece.
+- Para N2 ve el aviso de consulta no activa.
+
+---
+
+## TC-165. SPEC-002/AC-023 (activar o desactivar la consulta)
+
+Origen: SPEC-002/AC-023
+REQ del MVP: SPEC-002/REQ-014
+Técnica: tabla de decisión
+Oráculo: definitivo
+Origen del oráculo: APROBADO (SPEC-002 RF-022)
+@supuesto: no
+
+### Pasos
+1. A1 desactiva la consulta sin confirmar.
+2. A1 la desactiva confirmando.
+3. E1 intenta activarla.
+
+### Resultado esperado
+- Paso 1: se pide confirmación y el parámetro no cambia.
+- Paso 2: el parámetro queda inactivo y «ver estado» responde según esa preferencia.
+- Paso 3: se rechaza con SIN_PERMISO.
+
+---
+
+## TC-166. SPEC-002/AC-024 (avisos y mapa con la consulta desactivada)
+
+Origen: SPEC-002/AC-024
+REQ del MVP: SPEC-002/REQ-014
+Técnica: GWT
+Oráculo: definitivo
+Origen del oráculo: APROBADO (SPEC-002 RF-023) y CONFIRMADO (DEC-E68)
+@supuesto: no
+
+### Precondiciones
+- N1 con la consulta de estado inactiva; P1 de C1.
+
+### Pasos
+1. El personal confirma P1, D1 lo recoge y lo pasa a «en camino».
+2. C1 consulta el seguimiento de P1.
+
+### Resultado esperado
+- C1 recibe todos los avisos de cambio de estado, incluido el de «en camino» con el enlace al mapa, y el seguimiento le muestra la posición del domiciliario.

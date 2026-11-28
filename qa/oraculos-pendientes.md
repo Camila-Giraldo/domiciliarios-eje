@@ -22,3 +22,15 @@ S2 (hecho por el asistente) diseñó 27 TC (TC-121 a TC-147) en qa/casos/TC-priv
 | TC-145 | SPEC-008/AC-011 | Revocar solo la ubicación del domiciliario | El texto de ubicación dice «sin él no podrás llevar pedidos» | Se retira esa autorización; sigue vinculado pero no puede pasar pedidos a «en camino» | Aprobada por Camila (2026-11-28) | aprobado |
 
 Camila aprobó el 2026-11-28 los 27 casos de privacidad y las cinco propuestas de S2.
+
+## Incremento 3: seguimiento visual, chats y «ver estado» (2026-11-28)
+
+S2 (hecho por el asistente) diseñó 19 TC (TC-148 a TC-166) en qa/casos/TC-seguimiento.md y TC-pedidos.md. Cuatro oráculos dependen de una interpretación de S2:
+
+| TC | AC | Resultado esperado | Origen del dato | Propuesta de S2 | Decisión humana | Estado |
+|---|---|---|---|---|---|---|
+| TC-155 | SPEC-006/AC-057 | Alertas de señal perdida | RF-056 no dice si la alerta se repite cada minuto | Una alerta por interrupción al personal y un aviso al domiciliario para que reactive su ubicación |  | pendiente |
+| TC-156 | SPEC-006/AC-058 | Señal recuperada | AC-058 solo dice que se reanuda | Además se avisa al personal que la señal volvió |  | pendiente |
+| TC-158 | SPEC-006/AC-070 | Versión del consentimiento de ubicación | AC-070 habla de «la versión que incluye la cláusula» | Se exige v1 o posterior (v1 ya incluye la difusión en chats y el envío al servicio de mapas) |  | pendiente |
+| TC-164 | SPEC-004/AC-025 | «Ver estado» con varios negocios | AC-025 trata un solo negocio | La respuesta se agrupa por negocio y cada negocio aplica su opción |  | pendiente |
+
