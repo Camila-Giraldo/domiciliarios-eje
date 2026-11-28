@@ -1,0 +1,173 @@
+$ npx jest src/modulos/seguimiento/pruebas
+código 1
+
+FAIL src/modulos/seguimiento/pruebas/integracion.spec.ts (11.578 s)
+  seguimiento — salida a «en camino» (REQ-010)
+    × AC-050 / TC-111: con ubicación en vivo, consentimiento y sin otro pedido en camino, pide confirmación (280 ms)
+    × AC-051 / TC-112: confirmado, pasa a «en camino», registra responsable y avisa al cliente (234 ms)
+    × AC-052 / TC-113: sin ubicación en vivo rechaza la salida y el pedido sigue «recogido» (233 ms)
+    × AC-053 / TC-114: el cliente u otro domiciliario no pueden pasarlo a «en camino» (223 ms)
+    × AC-067 / TC-119: con otro pedido «en camino» no inicia un segundo recorrido (219 ms)
+  seguimiento — entrega y novedad (REQ-010)
+    × AC-054 / TC-115: con transferencia, «entregado» finaliza, registra responsable, libera un cupo y avisa al cliente (217 ms)
+    × AC-055 / TC-116: la novedad deja el pedido «con novedad», libera la carga y avisa al administrador y al empleado (223 ms)
+    × AC-056 / TC-117: en un estado final no se cambia el estado ni se registra novedad (219 ms)
+    × AC-066 / TC-118: con efectivo exige confirmar «cobrado» y al confirmarlo entrega con la marca de cobro (224 ms)
+  seguimiento — reglas críticas
+    × Reglas críticas / TC-120: los avisos a terceros y los logs no exponen coordenadas ni datos del cliente (204 ms)
+
+  ● seguimiento — salida a «en camino» (REQ-010) › AC-050 / TC-111: con ubicación en vivo, consentimiento y sin otro pedido en camino, pide confirmación
+
+    NoImplementado: No implementado: SeguimientoServicio.recibirUbicacion
+
+    [0m [90m 33 |[39m   [90m/** Entrada del webhook: una ubicación del domiciliario. enVivo = mensaje con live_period de Telegram. */[39m
+     [90m 34 |[39m   [36masync[39m recibirUbicacion(domiciliarioTelegramId[33m:[39m string[33m,[39m ubicacion[33m:[39m { lat[33m:[39m number[33m;[39m lng[33m:[39m number[33m;[39m enVivo[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 35 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.recibirUbicacion'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 36 |[39m   }
+     [90m 37 |[39m
+     [90m 38 |[39m   [90m/** RF-050 a RF-052, AC-050 a AC-053, AC-067: de «recogido» a «en camino». */[39m[0m
+
+      at SeguimientoServicio.recibirUbicacion (modulos/seguimiento/seguimiento.contrato.ts:35:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/integracion.spec.ts:69:20)
+
+  ● seguimiento — salida a «en camino» (REQ-010) › AC-051 / TC-112: confirmado, pasa a «en camino», registra responsable y avisa al cliente
+
+    NoImplementado: No implementado: SeguimientoServicio.recibirUbicacion
+
+    [0m [90m 33 |[39m   [90m/** Entrada del webhook: una ubicación del domiciliario. enVivo = mensaje con live_period de Telegram. */[39m
+     [90m 34 |[39m   [36masync[39m recibirUbicacion(domiciliarioTelegramId[33m:[39m string[33m,[39m ubicacion[33m:[39m { lat[33m:[39m number[33m;[39m lng[33m:[39m number[33m;[39m enVivo[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 35 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.recibirUbicacion'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 36 |[39m   }
+     [90m 37 |[39m
+     [90m 38 |[39m   [90m/** RF-050 a RF-052, AC-050 a AC-053, AC-067: de «recogido» a «en camino». */[39m[0m
+
+      at SeguimientoServicio.recibirUbicacion (modulos/seguimiento/seguimiento.contrato.ts:35:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/integracion.spec.ts:78:20)
+
+  ● seguimiento — salida a «en camino» (REQ-010) › AC-052 / TC-113: sin ubicación en vivo rechaza la salida y el pedido sigue «recogido»
+
+    NoImplementado: No implementado: SeguimientoServicio.recibirUbicacion
+
+    [0m [90m 33 |[39m   [90m/** Entrada del webhook: una ubicación del domiciliario. enVivo = mensaje con live_period de Telegram. */[39m
+     [90m 34 |[39m   [36masync[39m recibirUbicacion(domiciliarioTelegramId[33m:[39m string[33m,[39m ubicacion[33m:[39m { lat[33m:[39m number[33m;[39m lng[33m:[39m number[33m;[39m enVivo[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 35 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.recibirUbicacion'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 36 |[39m   }
+     [90m 37 |[39m
+     [90m 38 |[39m   [90m/** RF-050 a RF-052, AC-050 a AC-053, AC-067: de «recogido» a «en camino». */[39m[0m
+
+      at SeguimientoServicio.recibirUbicacion (modulos/seguimiento/seguimiento.contrato.ts:35:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/integracion.spec.ts:89:20)
+
+  ● seguimiento — salida a «en camino» (REQ-010) › AC-053 / TC-114: el cliente u otro domiciliario no pueden pasarlo a «en camino»
+
+    NoImplementado: No implementado: SeguimientoServicio.recibirUbicacion
+
+    [0m [90m 33 |[39m   [90m/** Entrada del webhook: una ubicación del domiciliario. enVivo = mensaje con live_period de Telegram. */[39m
+     [90m 34 |[39m   [36masync[39m recibirUbicacion(domiciliarioTelegramId[33m:[39m string[33m,[39m ubicacion[33m:[39m { lat[33m:[39m number[33m;[39m lng[33m:[39m number[33m;[39m enVivo[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 35 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.recibirUbicacion'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 36 |[39m   }
+     [90m 37 |[39m
+     [90m 38 |[39m   [90m/** RF-050 a RF-052, AC-050 a AC-053, AC-067: de «recogido» a «en camino». */[39m[0m
+
+      at SeguimientoServicio.recibirUbicacion (modulos/seguimiento/seguimiento.contrato.ts:35:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/integracion.spec.ts:98:20)
+
+  ● seguimiento — salida a «en camino» (REQ-010) › AC-067 / TC-119: con otro pedido «en camino» no inicia un segundo recorrido
+
+    NoImplementado: No implementado: SeguimientoServicio.recibirUbicacion
+
+    [0m [90m 33 |[39m   [90m/** Entrada del webhook: una ubicación del domiciliario. enVivo = mensaje con live_period de Telegram. */[39m
+     [90m 34 |[39m   [36masync[39m recibirUbicacion(domiciliarioTelegramId[33m:[39m string[33m,[39m ubicacion[33m:[39m { lat[33m:[39m number[33m;[39m lng[33m:[39m number[33m;[39m enVivo[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 35 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.recibirUbicacion'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 36 |[39m   }
+     [90m 37 |[39m
+     [90m 38 |[39m   [90m/** RF-050 a RF-052, AC-050 a AC-053, AC-067: de «recogido» a «en camino». */[39m[0m
+
+      at SeguimientoServicio.recibirUbicacion (modulos/seguimiento/seguimiento.contrato.ts:35:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/integracion.spec.ts:110:20)
+
+  ● seguimiento — entrega y novedad (REQ-010) › AC-054 / TC-115: con transferencia, «entregado» finaliza, registra responsable, libera un cupo y avisa al cliente
+
+    NoImplementado: No implementado: SeguimientoServicio.marcarEntregado
+
+    [0m [90m 43 |[39m   [90m/** RF-054, AC-054, AC-066: cobrado solo se exige si la forma de pago se cobra al entregar. */[39m
+     [90m 44 |[39m   [36masync[39m marcarEntregado(domiciliarioTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m opciones[33m:[39m { confirmado[33m:[39m boolean[33m;[39m cobrado[33m?[39m[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPaso[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 45 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.marcarEntregado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 46 |[39m   }
+     [90m 47 |[39m
+     [90m 48 |[39m   [90m/** RF-055, AC-055. */[39m[0m
+
+      at SeguimientoServicio.marcarEntregado (modulos/seguimiento/seguimiento.contrato.ts:45:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/integracion.spec.ts:121:27)
+
+  ● seguimiento — entrega y novedad (REQ-010) › AC-055 / TC-116: la novedad deja el pedido «con novedad», libera la carga y avisa al administrador y al empleado
+
+    NoImplementado: No implementado: SeguimientoServicio.registrarNovedad
+
+    [0m [90m 53 |[39m     confirmado[33m:[39m boolean[33m,[39m
+     [90m 54 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPaso[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 55 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.registrarNovedad'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 56 |[39m   }
+     [90m 57 |[39m }
+     [90m 58 |[39m[0m
+
+      at SeguimientoServicio.registrarNovedad (modulos/seguimiento/seguimiento.contrato.ts:55:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/integracion.spec.ts:132:28)
+
+  ● seguimiento — entrega y novedad (REQ-010) › AC-056 / TC-117: en un estado final no se cambia el estado ni se registra novedad
+
+    NoImplementado: No implementado: SeguimientoServicio.marcarEntregado
+
+    [0m [90m 43 |[39m   [90m/** RF-054, AC-054, AC-066: cobrado solo se exige si la forma de pago se cobra al entregar. */[39m
+     [90m 44 |[39m   [36masync[39m marcarEntregado(domiciliarioTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m opciones[33m:[39m { confirmado[33m:[39m boolean[33m;[39m cobrado[33m?[39m[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPaso[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 45 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.marcarEntregado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 46 |[39m   }
+     [90m 47 |[39m
+     [90m 48 |[39m   [90m/** RF-055, AC-055. */[39m[0m
+
+      at SeguimientoServicio.marcarEntregado (modulos/seguimiento/seguimiento.contrato.ts:45:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/integracion.spec.ts:146:29)
+
+  ● seguimiento — entrega y novedad (REQ-010) › AC-066 / TC-118: con efectivo exige confirmar «cobrado» y al confirmarlo entrega con la marca de cobro
+
+    NoImplementado: No implementado: SeguimientoServicio.marcarEntregado
+
+    [0m [90m 43 |[39m   [90m/** RF-054, AC-054, AC-066: cobrado solo se exige si la forma de pago se cobra al entregar. */[39m
+     [90m 44 |[39m   [36masync[39m marcarEntregado(domiciliarioTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m opciones[33m:[39m { confirmado[33m:[39m boolean[33m;[39m cobrado[33m?[39m[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPaso[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 45 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.marcarEntregado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 46 |[39m   }
+     [90m 47 |[39m
+     [90m 48 |[39m   [90m/** RF-055, AC-055. */[39m[0m
+
+      at SeguimientoServicio.marcarEntregado (modulos/seguimiento/seguimiento.contrato.ts:45:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/integracion.spec.ts:156:27)
+
+  ● seguimiento — reglas críticas › Reglas críticas / TC-120: los avisos a terceros y los logs no exponen coordenadas ni datos del cliente
+
+    NoImplementado: No implementado: SeguimientoServicio.recibirUbicacion
+
+    [0m [90m 33 |[39m   [90m/** Entrada del webhook: una ubicación del domiciliario. enVivo = mensaje con live_period de Telegram. */[39m
+     [90m 34 |[39m   [36masync[39m recibirUbicacion(domiciliarioTelegramId[33m:[39m string[33m,[39m ubicacion[33m:[39m { lat[33m:[39m number[33m;[39m lng[33m:[39m number[33m;[39m enVivo[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 35 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'SeguimientoServicio.recibirUbicacion'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 36 |[39m   }
+     [90m 37 |[39m
+     [90m 38 |[39m   [90m/** RF-050 a RF-052, AC-050 a AC-053, AC-067: de «recogido» a «en camino». */[39m[0m
+
+      at SeguimientoServicio.recibirUbicacion (modulos/seguimiento/seguimiento.contrato.ts:35:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/integracion.spec.ts:168:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       10 failed, 10 total
+Snapshots:   0 total
+Time:        11.796 s
+Ran all test suites matching /src\\modulos\\seguimiento\\pruebas/i.

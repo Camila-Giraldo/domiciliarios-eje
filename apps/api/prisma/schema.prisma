@@ -221,7 +221,7 @@ model FormaPagoNegocio {
   activa             Boolean       @default(true)
 }
 
-// ---------------- pedidos (mínimo para configuracion; SPEC-004 lo amplía) ----------------
+// ---------------- pedidos (SPEC-004; SPEC-005 y SPEC-006 agregan despacho y seguimiento) ----------------
 
 enum EstadoPedido {
   RECIBIDO
@@ -243,6 +243,15 @@ model Pedido {
   domiciliarioTelegramId  String?
   zonaId                  String?
   tarifaDomicilio         Int          @default(0)
+  subtotalProductos       Int          @default(0)
+  total                   Int          @default(0)
+  direccionEntrega        String?
+  referencias             String?
+  puntoEntregaLat         Float?
+  puntoEntregaLng         Float?
+  formaPagoId             String?
+  origen                  String       @default("BOT_CLIENTE")
+  cobradoConfirmado       Boolean      @default(false)
   motivoCancelacion       String?
   canceladoPor            String?
   creadoEn                DateTime     @default(now())
@@ -304,4 +313,56 @@ model ClienteNegocio {
   ultimaActividadEn  DateTime @default(now())
 
   @@unique([negocioId, usuarioId])
+}
+
+model TrazabilidadEstadoPedido {
+  id              String        @id @default(uuid())
+  pedidoId        String
+  estadoAnterior  EstadoPedido?
+  estadoNuevo     EstadoPedido
+  actorTelegramId String
+  motivo          String?
+  fechaHora       DateTime      @default(now())
+}
+
+// ---------------- despacho (SPEC-005) ----------------
+
+enum EstadoAsignacion {
+  PENDIENTE
+  ACEPTADA
+  RECHAZADA
+  EXPIRADA
+  LIBERADA
+}
+
+model Asignacion {
+  id                      String           @id @default(uuid())
+  negocioId               String
+  pedidoId                String
+  domiciliarioTelegramId  String
+  asignadoPorTelegramId   String
+  estado                  EstadoAsignacion @default(PENDIENTE)
+  asignadoEn              DateTime         @default(now())
+  expiraEn                DateTime
+  respondidaEn            DateTime?
+  motivoLiberacion        String?
+}
+
+// ---------------- seguimiento (SPEC-006) ----------------
+
+model UbicacionDomiciliario {
+  id                      String   @id @default(uuid())
+  domiciliarioTelegramId  String   @unique
+  lat                     Float
+  lng                     Float
+  enVivo                  Boolean
+  recibidaEn              DateTime
+}
+
+model RecorridoUbicacion {
+  id         String   @id @default(uuid())
+  pedidoId   String
+  lat        Float
+  lng        Float
+  fechaHora  DateTime
 }

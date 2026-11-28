@@ -1,0 +1,287 @@
+$ npx jest src/modulos/despacho/pruebas
+código 1
+
+FAIL src/modulos/despacho/pruebas/integracion.spec.ts (13.58 s)
+  despacho — listo para recoger y consola (REQ-008)
+    × AC-001 / TC-094: el personal marca «listo para recoger» y queda registrado el responsable (292 ms)
+    × AC-002 / TC-095: cliente y domiciliario no pueden marcar «listo para recoger» (242 ms)
+    × AC-003 / TC-096: la consola muestra solo pedidos sin repartidor del negocio y sus domiciliarios con la carga (257 ms)
+  despacho — asignación (REQ-008)
+    × AC-004 / TC-097: con 1 aceptado, 1 recogido y 1 pendiente (carga 3 = tope) no asigna más (301 ms)
+    × AC-005 / TC-098: asigna en estado pendiente, sube la carga y avisa al domiciliario con aceptar y rechazar (254 ms)
+    × AC-007 / TC-100: aceptar dentro de los 3 minutos deja la asignación aceptada (223 ms)
+    × AC-008 / TC-101: rechazar libera el pedido, baja la carga y avisa a quien asignó (230 ms)
+    × AC-009 / TC-102: sin respuesta a los 3 minutos, la asignación expira a más tardar a las 10:04:00 y se avisa (223 ms)
+    × AC-018 / TC-109: aceptar a las 10:02:59 se registra (241 ms)
+  despacho — disponibilidad, datos del cliente y recogida (REQ-009)
+    × AC-010 / TC-103: al pasar a no disponible libera lo no recogido y conserva lo recogido (233 ms)
+    × AC-011 / TC-104: el domiciliario ve los datos del cliente mientras el pedido está activo y deja de verlos al terminar (237 ms)
+    × AC-012 / TC-105: si cancelan un pedido asignado, sale de sus servicios, baja la carga y se le avisa (237 ms)
+    × AC-013 / TC-106: el domiciliario marca «recogido» sin compartir ubicación y queda registrado (233 ms)
+    × AC-014 / TC-107: un pedido «recogido» no se puede cancelar (228 ms)
+    × AC-017 / TC-108: con la asignación pendiente no puede marcar «recogido» (237 ms)
+  despacho — concurrencia (REQ-008)
+    × AC-006 / TC-099: dos asignaciones simultáneas del mismo pedido dejan una sola (224 ms)
+  despacho — reglas críticas
+    × Reglas críticas / TC-110: los avisos al personal y los logs no exponen datos del cliente (230 ms)
+
+  ● despacho — listo para recoger y consola (REQ-008) › AC-001 / TC-094: el personal marca «listo para recoger» y queda registrado el responsable
+
+    NoImplementado: No implementado: DespachoServicio.marcarListo
+
+    [0m [90m 48 |[39m   [90m/** RF-001, AC-001, AC-002. */[39m
+     [90m 49 |[39m   [36masync[39m marcarListo(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 50 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.marcarListo'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 51 |[39m   }
+     [90m 52 |[39m
+     [90m 53 |[39m   [90m/** RF-002, AC-003. */[39m[0m
+
+      at DespachoServicio.marcarListo (modulos/despacho/despacho.contrato.ts:50:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:76:28)
+
+  ● despacho — listo para recoger y consola (REQ-008) › AC-002 / TC-095: cliente y domiciliario no pueden marcar «listo para recoger»
+
+    NoImplementado: No implementado: DespachoServicio.marcarListo
+
+    [0m [90m 48 |[39m   [90m/** RF-001, AC-001, AC-002. */[39m
+     [90m 49 |[39m   [36masync[39m marcarListo(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 50 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.marcarListo'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 51 |[39m   }
+     [90m 52 |[39m
+     [90m 53 |[39m   [90m/** RF-002, AC-003. */[39m[0m
+
+      at DespachoServicio.marcarListo (modulos/despacho/despacho.contrato.ts:50:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:86:29)
+
+  ● despacho — listo para recoger y consola (REQ-008) › AC-003 / TC-096: la consola muestra solo pedidos sin repartidor del negocio y sus domiciliarios con la carga
+
+    NoImplementado: No implementado: DespachoServicio.consolaDespacho
+
+    [0m [90m 53 |[39m   [90m/** RF-002, AC-003. */[39m
+     [90m 54 |[39m   [36masync[39m consolaDespacho(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mConsolaDespacho[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 55 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.consolaDespacho'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 56 |[39m   }
+     [90m 57 |[39m
+     [90m 58 |[39m   [90m/** RF-003, RF-004, AC-004 a AC-006: asignación atómica bajo el tope. */[39m[0m
+
+      at DespachoServicio.consolaDespacho (modulos/despacho/despacho.contrato.ts:55:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:100:30)
+
+  ● despacho — asignación (REQ-008) › AC-004 / TC-097: con 1 aceptado, 1 recogido y 1 pendiente (carga 3 = tope) no asigna más
+
+    NoImplementado: No implementado: DespachoServicio.asignar
+
+    [0m [90m 58 |[39m   [90m/** RF-003, RF-004, AC-004 a AC-006: asignación atómica bajo el tope. */[39m
+     [90m 59 |[39m   [36masync[39m asignar(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m domiciliarioTelegramId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ asignacionId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 60 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.asignar'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 61 |[39m   }
+     [90m 62 |[39m
+     [90m 63 |[39m   [90m/** RF-005, RF-006, AC-007, AC-008, AC-018: respuesta del domiciliario dentro de los 3 minutos. */[39m[0m
+
+      at DespachoServicio.asignar (modulos/despacho/despacho.contrato.ts:60:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:120:27)
+
+  ● despacho — asignación (REQ-008) › AC-005 / TC-098: asigna en estado pendiente, sube la carga y avisa al domiciliario con aceptar y rechazar
+
+    NoImplementado: No implementado: DespachoServicio.asignar
+
+    [0m [90m 58 |[39m   [90m/** RF-003, RF-004, AC-004 a AC-006: asignación atómica bajo el tope. */[39m
+     [90m 59 |[39m   [36masync[39m asignar(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m domiciliarioTelegramId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ asignacionId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 60 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.asignar'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 61 |[39m   }
+     [90m 62 |[39m
+     [90m 63 |[39m   [90m/** RF-005, RF-006, AC-007, AC-008, AC-018: respuesta del domiciliario dentro de los 3 minutos. */[39m[0m
+
+      at DespachoServicio.asignar (modulos/despacho/despacho.contrato.ts:60:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:128:30)
+
+  ● despacho — asignación (REQ-008) › AC-007 / TC-100: aceptar dentro de los 3 minutos deja la asignación aceptada
+
+    NoImplementado: No implementado: DespachoServicio.responderAsignacion
+
+    [0m [90m 63 |[39m   [90m/** RF-005, RF-006, AC-007, AC-008, AC-018: respuesta del domiciliario dentro de los 3 minutos. */[39m
+     [90m 64 |[39m   [36masync[39m responderAsignacion(domiciliarioTelegramId[33m:[39m string[33m,[39m asignacionId[33m:[39m string[33m,[39m acepta[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.responderAsignacion'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 66 |[39m   }
+     [90m 67 |[39m
+     [90m 68 |[39m   [90m/** RF-005, BR-004, RNF-005, AC-009: la llama el cron de cada minuto. Devuelve cuántas expiró. */[39m[0m
+
+      at DespachoServicio.responderAsignacion (modulos/despacho/despacho.contrato.ts:65:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:142:28)
+
+  ● despacho — asignación (REQ-008) › AC-008 / TC-101: rechazar libera el pedido, baja la carga y avisa a quien asignó
+
+    NoImplementado: No implementado: DespachoServicio.responderAsignacion
+
+    [0m [90m 63 |[39m   [90m/** RF-005, RF-006, AC-007, AC-008, AC-018: respuesta del domiciliario dentro de los 3 minutos. */[39m
+     [90m 64 |[39m   [36masync[39m responderAsignacion(domiciliarioTelegramId[33m:[39m string[33m,[39m asignacionId[33m:[39m string[33m,[39m acepta[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.responderAsignacion'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 66 |[39m   }
+     [90m 67 |[39m
+     [90m 68 |[39m   [90m/** RF-005, BR-004, RNF-005, AC-009: la llama el cron de cada minuto. Devuelve cuántas expiró. */[39m[0m
+
+      at DespachoServicio.responderAsignacion (modulos/despacho/despacho.contrato.ts:65:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:152:28)
+
+  ● despacho — asignación (REQ-008) › AC-009 / TC-102: sin respuesta a los 3 minutos, la asignación expira a más tardar a las 10:04:00 y se avisa
+
+    NoImplementado: No implementado: DespachoServicio.expirarAsignacionesVencidas
+
+    [0m [90m 68 |[39m   [90m/** RF-005, BR-004, RNF-005, AC-009: la llama el cron de cada minuto. Devuelve cuántas expiró. */[39m
+     [90m 69 |[39m   [36masync[39m expirarAsignacionesVencidas()[33m:[39m [33mPromise[39m[33m<[39m[33mnumber[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 70 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.expirarAsignacionesVencidas'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m
+     [90m 73 |[39m   [90m/** RF-007, RF-008, AC-010. */[39m[0m
+
+      at DespachoServicio.expirarAsignacionesVencidas (modulos/despacho/despacho.contrato.ts:70:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:165:27)
+
+  ● despacho — asignación (REQ-008) › AC-018 / TC-109: aceptar a las 10:02:59 se registra
+
+    NoImplementado: No implementado: DespachoServicio.responderAsignacion
+
+    [0m [90m 63 |[39m   [90m/** RF-005, RF-006, AC-007, AC-008, AC-018: respuesta del domiciliario dentro de los 3 minutos. */[39m
+     [90m 64 |[39m   [36masync[39m responderAsignacion(domiciliarioTelegramId[33m:[39m string[33m,[39m asignacionId[33m:[39m string[33m,[39m acepta[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.responderAsignacion'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 66 |[39m   }
+     [90m 67 |[39m
+     [90m 68 |[39m   [90m/** RF-005, BR-004, RNF-005, AC-009: la llama el cron de cada minuto. Devuelve cuántas expiró. */[39m[0m
+
+      at DespachoServicio.responderAsignacion (modulos/despacho/despacho.contrato.ts:65:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:177:28)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-010 / TC-103: al pasar a no disponible libera lo no recogido y conserva lo recogido
+
+    NoImplementado: No implementado: DespachoServicio.cambiarDisponibilidad
+
+    [0m [90m 73 |[39m   [90m/** RF-007, RF-008, AC-010. */[39m
+     [90m 74 |[39m   [36masync[39m cambiarDisponibilidad(domiciliarioTelegramId[33m:[39m string[33m,[39m disponible[33m:[39m boolean[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 75 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.cambiarDisponibilidad'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 76 |[39m   }
+     [90m 77 |[39m
+     [90m 78 |[39m   [90m/** RF-009, RF-010, AC-011: datos del cliente solo mientras el pedido está activo y asignado a él. */[39m[0m
+
+      at DespachoServicio.cambiarDisponibilidad (modulos/despacho/despacho.contrato.ts:75:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:190:28)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-011 / TC-104: el domiciliario ve los datos del cliente mientras el pedido está activo y deja de verlos al terminar
+
+    NoImplementado: No implementado: DespachoServicio.detalleParaDomiciliario
+
+    [0m [90m 78 |[39m   [90m/** RF-009, RF-010, AC-011: datos del cliente solo mientras el pedido está activo y asignado a él. */[39m
+     [90m 79 |[39m   [36masync[39m detalleParaDomiciliario(domiciliarioTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mDetalleParaDomiciliario[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 80 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.detalleParaDomiciliario'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 81 |[39m   }
+     [90m 82 |[39m
+     [90m 83 |[39m   [90m/** RF-012, AC-013, AC-017: solo con la asignación aceptada; sin ubicación. */[39m[0m
+
+      at DespachoServicio.detalleParaDomiciliario (modulos/despacho/despacho.contrato.ts:80:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:202:27)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-012 / TC-105: si cancelan un pedido asignado, sale de sus servicios, baja la carga y se le avisa
+
+    NoImplementado: No implementado: PedidosServicio.cancelarPedido
+
+    [0m [90m 129 |[39m   [90m/** RF-013 a RF-015, AC-016 a AC-018: cliente o personal, hasta antes de «recogido». */[39m
+     [90m 130 |[39m   [36masync[39m cancelarPedido(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 131 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.cancelarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 132 |[39m   }
+     [90m 133 |[39m }
+     [90m 134 |[39m[0m
+
+      at PedidosServicio.cancelarPedido (modulos/pedidos/pedidos.contrato.ts:131:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:216:27)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-013 / TC-106: el domiciliario marca «recogido» sin compartir ubicación y queda registrado
+
+    NoImplementado: No implementado: DespachoServicio.marcarRecogido
+
+    [0m [90m 83 |[39m   [90m/** RF-012, AC-013, AC-017: solo con la asignación aceptada; sin ubicación. */[39m
+     [90m 84 |[39m   [36masync[39m marcarRecogido(domiciliarioTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.marcarRecogido'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 86 |[39m   }
+     [90m 87 |[39m
+     [90m 88 |[39m   [90m/** BR-002: carga simultánea actual del domiciliario (pendientes, aceptados, recogidos y en camino). */[39m[0m
+
+      at DespachoServicio.marcarRecogido (modulos/despacho/despacho.contrato.ts:85:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:227:28)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-014 / TC-107: un pedido «recogido» no se puede cancelar
+
+    NoImplementado: No implementado: PedidosServicio.cancelarPedido
+
+    [0m [90m 129 |[39m   [90m/** RF-013 a RF-015, AC-016 a AC-018: cliente o personal, hasta antes de «recogido». */[39m
+     [90m 130 |[39m   [36masync[39m cancelarPedido(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 131 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.cancelarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 132 |[39m   }
+     [90m 133 |[39m }
+     [90m 134 |[39m[0m
+
+      at PedidosServicio.cancelarPedido (modulos/pedidos/pedidos.contrato.ts:131:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:237:29)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-017 / TC-108: con la asignación pendiente no puede marcar «recogido»
+
+    NoImplementado: No implementado: DespachoServicio.marcarRecogido
+
+    [0m [90m 83 |[39m   [90m/** RF-012, AC-013, AC-017: solo con la asignación aceptada; sin ubicación. */[39m
+     [90m 84 |[39m   [36masync[39m marcarRecogido(domiciliarioTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.marcarRecogido'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 86 |[39m   }
+     [90m 87 |[39m
+     [90m 88 |[39m   [90m/** BR-002: carga simultánea actual del domiciliario (pendientes, aceptados, recogidos y en camino). */[39m[0m
+
+      at DespachoServicio.marcarRecogido (modulos/despacho/despacho.contrato.ts:85:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:247:27)
+
+  ● despacho — concurrencia (REQ-008) › AC-006 / TC-099: dos asignaciones simultáneas del mismo pedido dejan una sola
+
+    NoImplementado: No implementado: DespachoServicio.asignar
+
+    [0m [90m 58 |[39m   [90m/** RF-003, RF-004, AC-004 a AC-006: asignación atómica bajo el tope. */[39m
+     [90m 59 |[39m   [36masync[39m asignar(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m domiciliarioTelegramId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ asignacionId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 60 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.asignar'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 61 |[39m   }
+     [90m 62 |[39m
+     [90m 63 |[39m   [90m/** RF-005, RF-006, AC-007, AC-008, AC-018: respuesta del domiciliario dentro de los 3 minutos. */[39m[0m
+
+      at DespachoServicio.asignar (modulos/despacho/despacho.contrato.ts:60:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:257:52)
+
+  ● despacho — reglas críticas › Reglas críticas / TC-110: los avisos al personal y los logs no exponen datos del cliente
+
+    NoImplementado: No implementado: DespachoServicio.responderAsignacion
+
+    [0m [90m 63 |[39m   [90m/** RF-005, RF-006, AC-007, AC-008, AC-018: respuesta del domiciliario dentro de los 3 minutos. */[39m
+     [90m 64 |[39m   [36masync[39m responderAsignacion(domiciliarioTelegramId[33m:[39m string[33m,[39m asignacionId[33m:[39m string[33m,[39m acepta[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'DespachoServicio.responderAsignacion'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 66 |[39m   }
+     [90m 67 |[39m
+     [90m 68 |[39m   [90m/** RF-005, BR-004, RNF-005, AC-009: la llama el cron de cada minuto. Devuelve cuántas expiró. */[39m[0m
+
+      at DespachoServicio.responderAsignacion (modulos/despacho/despacho.contrato.ts:65:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:270:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       17 failed, 17 total
+Snapshots:   0 total
+Time:        13.794 s
+Ran all test suites matching /src\\modulos\\despacho\\pruebas/i.

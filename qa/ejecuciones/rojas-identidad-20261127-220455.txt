@@ -1,0 +1,355 @@
+$ npx jest src/modulos/identidad/pruebas
+código 1
+
+FAIL src/modulos/identidad/pruebas/concurrencia.spec.ts (10.651 s)
+  ● AC-015 / TC-015: dos postulaciones simultáneas de domiciliario a negocios distintos dejan una sola pendiente
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarVinculacion
+
+    [0m [90m 137 |[39m   [90m/** RF-009 a RF-013, RF-020, AC-007 a AC-011, AC-015, AC-019. */[39m
+     [90m 138 |[39m   [36masync[39m solicitarVinculacion(cmd[33m:[39m [33mSolicitudVinculacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 139 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarVinculacion'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 140 |[39m   }
+     [90m 141 |[39m
+     [90m 142 |[39m   [90m/** RF-014, AC-012. */[39m[0m
+
+      at IdentidadServicio.solicitarVinculacion (modulos/identidad/identidad.contrato.ts:139:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/concurrencia.spec.ts:27:14)
+
+FAIL src/modulos/identidad/pruebas/integracion.spec.ts (15.366 s)
+  ● identidad — registro y aprobación del negocio (REQ-001) › AC-001 / TC-001: registra la solicitud pendiente con la prueba de autorización y sin acceso operativo
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarRegistroNegocio
+
+    [0m [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m
+     [90m 109 |[39m   [36masync[39m solicitarRegistroNegocio(cmd[33m:[39m [33mSolicitudRegistroNegocioCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarRegistroNegocio'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 111 |[39m   }
+     [90m 112 |[39m
+     [90m 113 |[39m   [90m/** RF-006, AC-004. */[39m[0m
+
+      at IdentidadServicio.solicitarRegistroNegocio (modulos/identidad/identidad.contrato.ts:110:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:28:30)
+
+  ● identidad — registro y aprobación del negocio (REQ-001) › AC-002 / TC-002: rechaza sin mayoría de edad, sin autorización o con teléfono en texto libre
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarRegistroNegocio
+
+    [0m [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m
+     [90m 109 |[39m   [36masync[39m solicitarRegistroNegocio(cmd[33m:[39m [33mSolicitudRegistroNegocioCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarRegistroNegocio'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 111 |[39m   }
+     [90m 112 |[39m
+     [90m 113 |[39m   [90m/** RF-006, AC-004. */[39m[0m
+
+      at IdentidadServicio.solicitarRegistroNegocio (modulos/identidad/identidad.contrato.ts:110:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:42:36)
+
+  ● identidad — registro y aprobación del negocio (REQ-001) › AC-003 / TC-003: rechaza el nombre comercial duplicado en la misma ciudad
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarRegistroNegocio
+
+    [0m [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m
+     [90m 109 |[39m   [36masync[39m solicitarRegistroNegocio(cmd[33m:[39m [33mSolicitudRegistroNegocioCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarRegistroNegocio'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 111 |[39m   }
+     [90m 112 |[39m
+     [90m 113 |[39m   [90m/** RF-006, AC-004. */[39m[0m
+
+      at IdentidadServicio.solicitarRegistroNegocio (modulos/identidad/identidad.contrato.ts:110:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:55:30)
+
+  ● identidad — registro y aprobación del negocio (REQ-001) › AC-004 / TC-004: el dueño ve solo nombre comercial, ciudad y nombre de cuenta del solicitante
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarRegistroNegocio
+
+    [0m [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m
+     [90m 109 |[39m   [36masync[39m solicitarRegistroNegocio(cmd[33m:[39m [33mSolicitudRegistroNegocioCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarRegistroNegocio'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 111 |[39m   }
+     [90m 112 |[39m
+     [90m 113 |[39m   [90m/** RF-006, AC-004. */[39m[0m
+
+      at IdentidadServicio.solicitarRegistroNegocio (modulos/identidad/identidad.contrato.ts:110:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:63:20)
+
+  ● identidad — registro y aprobación del negocio (REQ-001) › AC-005 / TC-005: aprobar activa el negocio, asigna administrador, audita y envía la bienvenida con el acceso de personal
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarRegistroNegocio
+
+    [0m [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m
+     [90m 109 |[39m   [36masync[39m solicitarRegistroNegocio(cmd[33m:[39m [33mSolicitudRegistroNegocioCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarRegistroNegocio'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 111 |[39m   }
+     [90m 112 |[39m
+     [90m 113 |[39m   [90m/** RF-006, AC-004. */[39m[0m
+
+      at IdentidadServicio.solicitarRegistroNegocio (modulos/identidad/identidad.contrato.ts:110:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:76:30)
+
+  ● identidad — registro y aprobación del negocio (REQ-001) › AC-006 / TC-006: rechazar exige motivo, queda rechazada con auditoría y se notifica al solicitante
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarRegistroNegocio
+
+    [0m [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m
+     [90m 109 |[39m   [36masync[39m solicitarRegistroNegocio(cmd[33m:[39m [33mSolicitudRegistroNegocioCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarRegistroNegocio'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 111 |[39m   }
+     [90m 112 |[39m
+     [90m 113 |[39m   [90m/** RF-006, AC-004. */[39m[0m
+
+      at IdentidadServicio.solicitarRegistroNegocio (modulos/identidad/identidad.contrato.ts:110:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:93:30)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-007 / TC-007: registra la solicitud de domiciliario pendiente con ambas autorizaciones y avisa a aspirante y administrador
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarVinculacion
+
+    [0m [90m 137 |[39m   [90m/** RF-009 a RF-013, RF-020, AC-007 a AC-011, AC-015, AC-019. */[39m
+     [90m 138 |[39m   [36masync[39m solicitarVinculacion(cmd[33m:[39m [33mSolicitudVinculacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 139 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarVinculacion'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 140 |[39m   }
+     [90m 141 |[39m
+     [90m 142 |[39m   [90m/** RF-014, AC-012. */[39m[0m
+
+      at IdentidadServicio.solicitarVinculacion (modulos/identidad/identidad.contrato.ts:139:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:111:30)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-008 / TC-008: rechaza la postulación de domiciliario a otro negocio si ya tiene vínculo o solicitud de domiciliario
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarVinculacion
+
+    [0m [90m 137 |[39m   [90m/** RF-009 a RF-013, RF-020, AC-007 a AC-011, AC-015, AC-019. */[39m
+     [90m 138 |[39m   [36masync[39m solicitarVinculacion(cmd[33m:[39m [33mSolicitudVinculacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 139 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarVinculacion'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 140 |[39m   }
+     [90m 141 |[39m
+     [90m 142 |[39m   [90m/** RF-014, AC-012. */[39m[0m
+
+      at IdentidadServicio.solicitarVinculacion (modulos/identidad/identidad.contrato.ts:139:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:125:20)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-009 / TC-009: rechaza al domiciliario que no acepta el consentimiento de ubicación
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarVinculacion
+
+    [0m [90m 137 |[39m   [90m/** RF-009 a RF-013, RF-020, AC-007 a AC-011, AC-015, AC-019. */[39m
+     [90m 138 |[39m   [36masync[39m solicitarVinculacion(cmd[33m:[39m [33mSolicitudVinculacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 139 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarVinculacion'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 140 |[39m   }
+     [90m 141 |[39m
+     [90m 142 |[39m   [90m/** RF-014, AC-012. */[39m[0m
+
+      at IdentidadServicio.solicitarVinculacion (modulos/identidad/identidad.contrato.ts:139:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:133:30)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-010 / TC-010: registra la solicitud de empleado pendiente y avisa al administrador
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarVinculacion
+
+    [0m [90m 137 |[39m   [90m/** RF-009 a RF-013, RF-020, AC-007 a AC-011, AC-015, AC-019. */[39m
+     [90m 138 |[39m   [36masync[39m solicitarVinculacion(cmd[33m:[39m [33mSolicitudVinculacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 139 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarVinculacion'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 140 |[39m   }
+     [90m 141 |[39m
+     [90m 142 |[39m   [90m/** RF-014, AC-012. */[39m[0m
+
+      at IdentidadServicio.solicitarVinculacion (modulos/identidad/identidad.contrato.ts:139:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:141:30)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-011 / TC-011: bloquea una segunda postulación de empleado al mismo negocio
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarVinculacion
+
+    [0m [90m 137 |[39m   [90m/** RF-009 a RF-013, RF-020, AC-007 a AC-011, AC-015, AC-019. */[39m
+     [90m 138 |[39m   [36masync[39m solicitarVinculacion(cmd[33m:[39m [33mSolicitudVinculacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 139 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarVinculacion'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 140 |[39m   }
+     [90m 141 |[39m
+     [90m 142 |[39m   [90m/** RF-014, AC-012. */[39m[0m
+
+      at IdentidadServicio.solicitarVinculacion (modulos/identidad/identidad.contrato.ts:139:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:159:20)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-012 / TC-012: el administrador ve solo las solicitudes de su negocio
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarVinculacion
+
+    [0m [90m 137 |[39m   [90m/** RF-009 a RF-013, RF-020, AC-007 a AC-011, AC-015, AC-019. */[39m
+     [90m 138 |[39m   [36masync[39m solicitarVinculacion(cmd[33m:[39m [33mSolicitudVinculacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 139 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarVinculacion'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 140 |[39m   }
+     [90m 141 |[39m
+     [90m 142 |[39m   [90m/** RF-014, AC-012. */[39m[0m
+
+      at IdentidadServicio.solicitarVinculacion (modulos/identidad/identidad.contrato.ts:139:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:168:20)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-013 / TC-013: aprobar la vinculación asigna el rol en el negocio, audita y notifica
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarVinculacion
+
+    [0m [90m 137 |[39m   [90m/** RF-009 a RF-013, RF-020, AC-007 a AC-011, AC-015, AC-019. */[39m
+     [90m 138 |[39m   [36masync[39m solicitarVinculacion(cmd[33m:[39m [33mSolicitudVinculacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 139 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarVinculacion'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 140 |[39m   }
+     [90m 141 |[39m
+     [90m 142 |[39m   [90m/** RF-014, AC-012. */[39m[0m
+
+      at IdentidadServicio.solicitarVinculacion (modulos/identidad/identidad.contrato.ts:139:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:184:30)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-014 / TC-014: rechazar la vinculación exige motivo, audita, notifica y libera al domiciliario
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarVinculacion
+
+    [0m [90m 137 |[39m   [90m/** RF-009 a RF-013, RF-020, AC-007 a AC-011, AC-015, AC-019. */[39m
+     [90m 138 |[39m   [36masync[39m solicitarVinculacion(cmd[33m:[39m [33mSolicitudVinculacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 139 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarVinculacion'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 140 |[39m   }
+     [90m 141 |[39m
+     [90m 142 |[39m   [90m/** RF-014, AC-012. */[39m[0m
+
+      at IdentidadServicio.solicitarVinculacion (modulos/identidad/identidad.contrato.ts:139:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:198:30)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-016 / TC-016: guarda solo Telegram ID, nombre de cuenta, teléfono verificado y la prueba de las autorizaciones
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarRegistroNegocio
+
+    [0m [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m
+     [90m 109 |[39m   [36masync[39m solicitarRegistroNegocio(cmd[33m:[39m [33mSolicitudRegistroNegocioCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarRegistroNegocio'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 111 |[39m   }
+     [90m 112 |[39m
+     [90m 113 |[39m   [90m/** RF-006, AC-004. */[39m[0m
+
+      at IdentidadServicio.solicitarRegistroNegocio (modulos/identidad/identidad.contrato.ts:110:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:209:20)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-017 / TC-017: a las 168 horas pendiente la solicitud expira, se registra la hora y se avisa
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarRegistroNegocio
+
+    [0m [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m
+     [90m 109 |[39m   [36masync[39m solicitarRegistroNegocio(cmd[33m:[39m [33mSolicitudRegistroNegocioCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarRegistroNegocio'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 111 |[39m   }
+     [90m 112 |[39m
+     [90m 113 |[39m   [90m/** RF-006, AC-004. */[39m[0m
+
+      at IdentidadServicio.solicitarRegistroNegocio (modulos/identidad/identidad.contrato.ts:110:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:217:30)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-018 / TC-018: el solicitante cancela su trámite pendiente
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarRegistroNegocio
+
+    [0m [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m
+     [90m 109 |[39m   [36masync[39m solicitarRegistroNegocio(cmd[33m:[39m [33mSolicitudRegistroNegocioCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarRegistroNegocio'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 111 |[39m   }
+     [90m 112 |[39m
+     [90m 113 |[39m   [90m/** RF-006, AC-004. */[39m[0m
+
+      at IdentidadServicio.solicitarRegistroNegocio (modulos/identidad/identidad.contrato.ts:110:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:229:30)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-019 / TC-019: rechaza la vinculación de personal con el acceso de clientes
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarVinculacion
+
+    [0m [90m 137 |[39m   [90m/** RF-009 a RF-013, RF-020, AC-007 a AC-011, AC-015, AC-019. */[39m
+     [90m 138 |[39m   [36masync[39m solicitarVinculacion(cmd[33m:[39m [33mSolicitudVinculacionCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 139 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarVinculacion'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 140 |[39m   }
+     [90m 141 |[39m
+     [90m 142 |[39m   [90m/** RF-014, AC-012. */[39m[0m
+
+      at IdentidadServicio.solicitarVinculacion (modulos/identidad/identidad.contrato.ts:139:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:239:30)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-020 / TC-020: solo el administrador ve el acceso de personal
+
+    NoImplementado: No implementado: IdentidadServicio.consultarAccesoPersonal
+
+    [0m [90m 175 |[39m   [90m/** RF-020, AC-020: solo el administrador del negocio ve el acceso de personal. */[39m
+     [90m 176 |[39m   [36masync[39m consultarAccesoPersonal(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mAccesoPublico[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 177 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.consultarAccesoPersonal'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 178 |[39m   }
+     [90m 179 |[39m }
+     [90m 180 |[39m[0m
+
+      at IdentidadServicio.consultarAccesoPersonal (modulos/identidad/identidad.contrato.ts:177:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:248:34)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-025 / TC-021: ofrece el texto completo de la autorización antes de pedir la aceptación
+
+    NoImplementado: No implementado: IdentidadServicio.textoAutorizacion
+
+    [0m [90m 103 |[39m   [90m/** RF-025, AC-025: texto completo de la autorización antes de aceptarla. */[39m
+     [90m 104 |[39m   [36masync[39m textoAutorizacion(tipo[33m:[39m [33mTipoTextoLegal[39m)[33m:[39m [33mPromise[39m[33m<[39m{ version[33m:[39m string[33m;[39m texto[33m:[39m string }[33m>[39m {
+    [31m[1m>[22m[39m[90m 105 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.textoAutorizacion'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m
+     [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m[0m
+
+      at IdentidadServicio.textoAutorizacion (modulos/identidad/identidad.contrato.ts:105:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:255:34)
+
+  ● identidad — vinculación de personal (REQ-002) › AC-028 / TC-022: a las 167 horas sigue pendiente; a las 168 horas ya expiró en la revisión del minuto siguiente
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarRegistroNegocio
+
+    [0m [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m
+     [90m 109 |[39m   [36masync[39m solicitarRegistroNegocio(cmd[33m:[39m [33mSolicitudRegistroNegocioCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarRegistroNegocio'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 111 |[39m   }
+     [90m 112 |[39m
+     [90m 113 |[39m   [90m/** RF-006, AC-004. */[39m[0m
+
+      at IdentidadServicio.solicitarRegistroNegocio (modulos/identidad/identidad.contrato.ts:110:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:263:30)
+
+  ● identidad — reglas críticas › Reglas críticas / TC-023: ningún mensaje a terceros ni log expone teléfonos ni Telegram ID
+
+    NoImplementado: No implementado: IdentidadServicio.solicitarRegistroNegocio
+
+    [0m [90m 108 |[39m   [90m/** RF-001 a RF-004, AC-001 a AC-003, AC-016. */[39m
+     [90m 109 |[39m   [36masync[39m solicitarRegistroNegocio(cmd[33m:[39m [33mSolicitudRegistroNegocioCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ solicitudId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 110 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'IdentidadServicio.solicitarRegistroNegocio'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 111 |[39m   }
+     [90m 112 |[39m
+     [90m 113 |[39m   [90m/** RF-006, AC-004. */[39m[0m
+
+      at IdentidadServicio.solicitarRegistroNegocio (modulos/identidad/identidad.contrato.ts:110:11)
+      at Object.<anonymous> (modulos/identidad/pruebas/integracion.spec.ts:278:20)
+
+Test Suites: 2 failed, 2 total
+Tests:       23 failed, 23 total
+Snapshots:   0 total
+Time:        16.07 s
+Ran all test suites matching /src\\modulos\\identidad\\pruebas/i.

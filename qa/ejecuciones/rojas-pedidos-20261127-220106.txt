@@ -1,0 +1,430 @@
+$ npx jest src/modulos/pedidos/pruebas
+código 1
+
+FAIL src/modulos/pedidos/pruebas/integracion.spec.ts (15.08 s)
+  pedidos — registro del cliente (REQ-006)
+    × AC-001 / TC-068: una persona nueva debe registrarse y puede leer el texto completo de la autorización (292 ms)
+    × AC-002 / TC-069: al aceptar guarda fecha, hora y versión del texto (229 ms)
+    × AC-003 / TC-070: rechaza el teléfono escrito a mano (223 ms)
+    × AC-004 / TC-071: con el botón nativo registra el teléfono verificado y lo vincula como cliente de ese negocio (204 ms)
+    × AC-005 / TC-072: un cliente del negocio A que entra por el acceso de B debe registrarse de nuevo en B (239 ms)
+  pedidos — armado y envío (REQ-006)
+    × AC-006 / TC-073: con la suscripción vencida no deja iniciar el pedido (207 ms)
+    × AC-007 / TC-074: fuera de horario informa que está cerrado y muestra el horario (214 ms)
+    × AC-008 / TC-075: rechaza un barrio sin cobertura (223 ms)
+    × AC-009 / TC-076: el total suma productos más los $5.000 del domicilio (207 ms)
+    × AC-010 / TC-077: antes de enviar muestra el resumen y pide confirmación (205 ms)
+    × AC-011 / TC-078: confirmado, crea el pedido «recibido» con el pin, registra al cliente y avisa a administrador y empleados (202 ms)
+    × AC-012 / TC-079: un pedido igual dentro de 5 minutos se detiene como posible duplicado (210 ms)
+    × AC-013 / TC-080: si el cliente cancela ante el aviso de duplicado, se descarta sin tocar los pedidos existentes (199 ms)
+    × AC-019 / TC-086: si un producto quedó agotado al enviar, no crea el pedido y avisa (202 ms)
+    × AC-020 / TC-087: con productos por $9.999 y mínimo de $10.000 bloquea el envío (210 ms)
+    × AC-021 / TC-088: sin pin de ubicación no registra el pedido (206 ms)
+    × AC-024 / TC-089: las notificaciones al personal no llevan teléfono, dirección ni nombre del cliente (205 ms)
+    × AC-026 / TC-090: un pedido igual a los 5 minutos y 1 segundo se registra sin aviso (197 ms)
+    × AC-027 / TC-091: con productos por exactamente $10.000 permite el envío (200 ms)
+    × AC-028 / TC-092: a las 07:59 está cerrado y a las 08:00 deja continuar (206 ms)
+  pedidos — confirmación, rechazo y cancelación (REQ-007)
+    × AC-014 / TC-081: confirmar pasa a «en preparación», registra responsable y avisa al cliente con el total (202 ms)
+    × AC-015 / TC-082: rechazar pasa a «rechazado», registra responsable y avisa al cliente (207 ms)
+    × AC-016 / TC-083: el domiciliario no puede confirmar, rechazar ni cancelar (193 ms)
+    × AC-017 / TC-084: cliente o personal cancelan antes de «recogido» y se avisa a la otra parte (209 ms)
+    × AC-018 / TC-085: desde «recogido» o «en camino» nadie puede cancelar (223 ms)
+  pedidos — reglas críticas
+    × Reglas críticas / TC-093: ningún log expone el teléfono, la dirección ni el Telegram ID del cliente (216 ms)
+
+  ● pedidos — registro del cliente (REQ-006) › AC-001 / TC-068: una persona nueva debe registrarse y puede leer el texto completo de la autorización
+
+    NoImplementado: No implementado: PedidosServicio.ingresarComoCliente
+
+    [0m [90m 84 |[39m   [90m/** RF-001, RF-002, AC-001, AC-005: al entrar por el acceso de clientes; indica si debe aceptar la autorización de ese negocio. */[39m
+     [90m 85 |[39m   [36masync[39m ingresarComoCliente(telegramId[33m:[39m string[33m,[39m codigoAcceso[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ negocioId[33m:[39m string[33m;[39m requiereRegistro[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 86 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.ingresarComoCliente'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 87 |[39m   }
+     [90m 88 |[39m
+     [90m 89 |[39m   [90m/** RF-002, BR-009, AC-001: texto completo de la autorización del cliente para ese negocio. */[39m[0m
+
+      at PedidosServicio.ingresarComoCliente (modulos/pedidos/pedidos.contrato.ts:86:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:79:27)
+
+  ● pedidos — registro del cliente (REQ-006) › AC-002 / TC-069: al aceptar guarda fecha, hora y versión del texto
+
+    NoImplementado: No implementado: PedidosServicio.registrarCliente
+
+    [0m [90m 94 |[39m   [90m/** RF-002, RF-003, AC-002 a AC-005. */[39m
+     [90m 95 |[39m   [36masync[39m registrarCliente(cmd[33m:[39m [33mRegistroClienteCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ negocioId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 96 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.registrarCliente'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 97 |[39m   }
+     [90m 98 |[39m
+     [90m 99 |[39m   [90m/** RF-006, RF-007, AC-006, AC-007, AC-028: valida suscripción y horario al iniciar. */[39m[0m
+
+      at PedidosServicio.registrarCliente (modulos/pedidos/pedidos.contrato.ts:96:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:88:30)
+
+  ● pedidos — registro del cliente (REQ-006) › AC-003 / TC-070: rechaza el teléfono escrito a mano
+
+    NoImplementado: No implementado: PedidosServicio.registrarCliente
+
+    [0m [90m 94 |[39m   [90m/** RF-002, RF-003, AC-002 a AC-005. */[39m
+     [90m 95 |[39m   [36masync[39m registrarCliente(cmd[33m:[39m [33mRegistroClienteCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ negocioId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 96 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.registrarCliente'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 97 |[39m   }
+     [90m 98 |[39m
+     [90m 99 |[39m   [90m/** RF-006, RF-007, AC-006, AC-007, AC-028: valida suscripción y horario al iniciar. */[39m[0m
+
+      at PedidosServicio.registrarCliente (modulos/pedidos/pedidos.contrato.ts:96:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:102:30)
+
+  ● pedidos — registro del cliente (REQ-006) › AC-004 / TC-071: con el botón nativo registra el teléfono verificado y lo vincula como cliente de ese negocio
+
+    NoImplementado: No implementado: PedidosServicio.registrarCliente
+
+    [0m [90m 94 |[39m   [90m/** RF-002, RF-003, AC-002 a AC-005. */[39m
+     [90m 95 |[39m   [36masync[39m registrarCliente(cmd[33m:[39m [33mRegistroClienteCmd[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ negocioId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 96 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.registrarCliente'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 97 |[39m   }
+     [90m 98 |[39m
+     [90m 99 |[39m   [90m/** RF-006, RF-007, AC-006, AC-007, AC-028: valida suscripción y horario al iniciar. */[39m[0m
+
+      at PedidosServicio.registrarCliente (modulos/pedidos/pedidos.contrato.ts:96:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:114:20)
+
+  ● pedidos — registro del cliente (REQ-006) › AC-005 / TC-072: un cliente del negocio A que entra por el acceso de B debe registrarse de nuevo en B
+
+    NoImplementado: No implementado: PedidosServicio.ingresarComoCliente
+
+    [0m [90m 84 |[39m   [90m/** RF-001, RF-002, AC-001, AC-005: al entrar por el acceso de clientes; indica si debe aceptar la autorización de ese negocio. */[39m
+     [90m 85 |[39m   [36masync[39m ingresarComoCliente(telegramId[33m:[39m string[33m,[39m codigoAcceso[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ negocioId[33m:[39m string[33m;[39m requiereRegistro[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 86 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.ingresarComoCliente'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 87 |[39m   }
+     [90m 88 |[39m
+     [90m 89 |[39m   [90m/** RF-002, BR-009, AC-001: texto completo de la autorización del cliente para ese negocio. */[39m[0m
+
+      at PedidosServicio.ingresarComoCliente (modulos/pedidos/pedidos.contrato.ts:86:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:127:27)
+
+  ● pedidos — armado y envío (REQ-006) › AC-006 / TC-073: con la suscripción vencida no deja iniciar el pedido
+
+    NoImplementado: No implementado: PedidosServicio.iniciarPedido
+
+    [0m [90m  99 |[39m   [90m/** RF-006, RF-007, AC-006, AC-007, AC-028: valida suscripción y horario al iniciar. */[39m
+     [90m 100 |[39m   [36masync[39m iniciarPedido(clienteTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 101 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.iniciarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 102 |[39m   }
+     [90m 103 |[39m
+     [90m 104 |[39m   [90m/** RF-004, RF-005, RF-008, AC-008, AC-009. */[39m[0m
+
+      at PedidosServicio.iniciarPedido (modulos/pedidos/pedidos.contrato.ts:101:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:136:27)
+
+  ● pedidos — armado y envío (REQ-006) › AC-007 / TC-074: fuera de horario informa que está cerrado y muestra el horario
+
+    NoImplementado: No implementado: PedidosServicio.iniciarPedido
+
+    [0m [90m  99 |[39m   [90m/** RF-006, RF-007, AC-006, AC-007, AC-028: valida suscripción y horario al iniciar. */[39m
+     [90m 100 |[39m   [36masync[39m iniciarPedido(clienteTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 101 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.iniciarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 102 |[39m   }
+     [90m 103 |[39m
+     [90m 104 |[39m   [90m/** RF-004, RF-005, RF-008, AC-008, AC-009. */[39m[0m
+
+      at PedidosServicio.iniciarPedido (modulos/pedidos/pedidos.contrato.ts:101:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:142:30)
+
+  ● pedidos — armado y envío (REQ-006) › AC-008 / TC-075: rechaza un barrio sin cobertura
+
+    NoImplementado: No implementado: PedidosServicio.cotizar
+
+    [0m [90m 104 |[39m   [90m/** RF-004, RF-005, RF-008, AC-008, AC-009. */[39m
+     [90m 105 |[39m   [36masync[39m cotizar(clienteTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m items[33m:[39m [33mItemCarrito[39m[][33m,[39m zonaId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mCotizacion[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 106 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.cotizar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 107 |[39m   }
+     [90m 108 |[39m
+     [90m 109 |[39m   [90m/** RF-009, RF-010, RF-016 a RF-018, AC-010 a AC-013, AC-019 a AC-021, AC-024, AC-026, AC-027. */[39m[0m
+
+      at PedidosServicio.cotizar (modulos/pedidos/pedidos.contrato.ts:106:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:150:27)
+
+  ● pedidos — armado y envío (REQ-006) › AC-009 / TC-076: el total suma productos más los $5.000 del domicilio
+
+    NoImplementado: No implementado: PedidosServicio.cotizar
+
+    [0m [90m 104 |[39m   [90m/** RF-004, RF-005, RF-008, AC-008, AC-009. */[39m
+     [90m 105 |[39m   [36masync[39m cotizar(clienteTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m items[33m:[39m [33mItemCarrito[39m[][33m,[39m zonaId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mCotizacion[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 106 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.cotizar'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 107 |[39m   }
+     [90m 108 |[39m
+     [90m 109 |[39m   [90m/** RF-009, RF-010, RF-016 a RF-018, AC-010 a AC-013, AC-019 a AC-021, AC-024, AC-026, AC-027. */[39m[0m
+
+      at PedidosServicio.cotizar (modulos/pedidos/pedidos.contrato.ts:106:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:156:27)
+
+  ● pedidos — armado y envío (REQ-006) › AC-010 / TC-077: antes de enviar muestra el resumen y pide confirmación
+
+    NoImplementado: No implementado: PedidosServicio.enviarPedido
+
+    [0m [90m 114 |[39m     opciones[33m:[39m [33mOpcionesEnvio[39m[33m,[39m
+     [90m 115 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaEnvio[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.enviarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 117 |[39m   }
+     [90m 118 |[39m
+     [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m[0m
+
+      at PedidosServicio.enviarPedido (modulos/pedidos/pedidos.contrato.ts:116:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:162:30)
+
+  ● pedidos — armado y envío (REQ-006) › AC-011 / TC-078: confirmado, crea el pedido «recibido» con el pin, registra al cliente y avisa a administrador y empleados
+
+    NoImplementado: No implementado: PedidosServicio.enviarPedido
+
+    [0m [90m 114 |[39m     opciones[33m:[39m [33mOpcionesEnvio[39m[33m,[39m
+     [90m 115 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaEnvio[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.enviarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 117 |[39m   }
+     [90m 118 |[39m
+     [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m[0m
+
+      at PedidosServicio.enviarPedido (modulos/pedidos/pedidos.contrato.ts:116:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:170:30)
+
+  ● pedidos — armado y envío (REQ-006) › AC-012 / TC-079: un pedido igual dentro de 5 minutos se detiene como posible duplicado
+
+    NoImplementado: No implementado: PedidosServicio.enviarPedido
+
+    [0m [90m 114 |[39m     opciones[33m:[39m [33mOpcionesEnvio[39m[33m,[39m
+     [90m 115 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaEnvio[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.enviarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 117 |[39m   }
+     [90m 118 |[39m
+     [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m[0m
+
+      at PedidosServicio.enviarPedido (modulos/pedidos/pedidos.contrato.ts:116:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:182:20)
+
+  ● pedidos — armado y envío (REQ-006) › AC-013 / TC-080: si el cliente cancela ante el aviso de duplicado, se descarta sin tocar los pedidos existentes
+
+    NoImplementado: No implementado: PedidosServicio.enviarPedido
+
+    [0m [90m 114 |[39m     opciones[33m:[39m [33mOpcionesEnvio[39m[33m,[39m
+     [90m 115 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaEnvio[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.enviarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 117 |[39m   }
+     [90m 118 |[39m
+     [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m[0m
+
+      at PedidosServicio.enviarPedido (modulos/pedidos/pedidos.contrato.ts:116:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:191:20)
+
+  ● pedidos — armado y envío (REQ-006) › AC-019 / TC-086: si un producto quedó agotado al enviar, no crea el pedido y avisa
+
+    NoImplementado: No implementado: PedidosServicio.enviarPedido
+
+    [0m [90m 114 |[39m     opciones[33m:[39m [33mOpcionesEnvio[39m[33m,[39m
+     [90m 115 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaEnvio[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.enviarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 117 |[39m   }
+     [90m 118 |[39m
+     [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m[0m
+
+      at PedidosServicio.enviarPedido (modulos/pedidos/pedidos.contrato.ts:116:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:202:27)
+
+  ● pedidos — armado y envío (REQ-006) › AC-020 / TC-087: con productos por $9.999 y mínimo de $10.000 bloquea el envío
+
+    NoImplementado: No implementado: PedidosServicio.enviarPedido
+
+    [0m [90m 114 |[39m     opciones[33m:[39m [33mOpcionesEnvio[39m[33m,[39m
+     [90m 115 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaEnvio[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.enviarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 117 |[39m   }
+     [90m 118 |[39m
+     [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m[0m
+
+      at PedidosServicio.enviarPedido (modulos/pedidos/pedidos.contrato.ts:116:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:210:30)
+
+  ● pedidos — armado y envío (REQ-006) › AC-021 / TC-088: sin pin de ubicación no registra el pedido
+
+    NoImplementado: No implementado: PedidosServicio.enviarPedido
+
+    [0m [90m 114 |[39m     opciones[33m:[39m [33mOpcionesEnvio[39m[33m,[39m
+     [90m 115 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaEnvio[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.enviarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 117 |[39m   }
+     [90m 118 |[39m
+     [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m[0m
+
+      at PedidosServicio.enviarPedido (modulos/pedidos/pedidos.contrato.ts:116:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:217:30)
+
+  ● pedidos — armado y envío (REQ-006) › AC-024 / TC-089: las notificaciones al personal no llevan teléfono, dirección ni nombre del cliente
+
+    NoImplementado: No implementado: PedidosServicio.enviarPedido
+
+    [0m [90m 114 |[39m     opciones[33m:[39m [33mOpcionesEnvio[39m[33m,[39m
+     [90m 115 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaEnvio[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.enviarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 117 |[39m   }
+     [90m 118 |[39m
+     [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m[0m
+
+      at PedidosServicio.enviarPedido (modulos/pedidos/pedidos.contrato.ts:116:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:225:20)
+
+  ● pedidos — armado y envío (REQ-006) › AC-026 / TC-090: un pedido igual a los 5 minutos y 1 segundo se registra sin aviso
+
+    NoImplementado: No implementado: PedidosServicio.enviarPedido
+
+    [0m [90m 114 |[39m     opciones[33m:[39m [33mOpcionesEnvio[39m[33m,[39m
+     [90m 115 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaEnvio[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.enviarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 117 |[39m   }
+     [90m 118 |[39m
+     [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m[0m
+
+      at PedidosServicio.enviarPedido (modulos/pedidos/pedidos.contrato.ts:116:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:237:20)
+
+  ● pedidos — armado y envío (REQ-006) › AC-027 / TC-091: con productos por exactamente $10.000 permite el envío
+
+    NoImplementado: No implementado: PedidosServicio.enviarPedido
+
+    [0m [90m 114 |[39m     opciones[33m:[39m [33mOpcionesEnvio[39m[33m,[39m
+     [90m 115 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaEnvio[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.enviarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 117 |[39m   }
+     [90m 118 |[39m
+     [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m[0m
+
+      at PedidosServicio.enviarPedido (modulos/pedidos/pedidos.contrato.ts:116:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:246:27)
+
+  ● pedidos — armado y envío (REQ-006) › AC-028 / TC-092: a las 07:59 está cerrado y a las 08:00 deja continuar
+
+    NoImplementado: No implementado: PedidosServicio.iniciarPedido
+
+    [0m [90m  99 |[39m   [90m/** RF-006, RF-007, AC-006, AC-007, AC-028: valida suscripción y horario al iniciar. */[39m
+     [90m 100 |[39m   [36masync[39m iniciarPedido(clienteTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 101 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.iniciarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 102 |[39m   }
+     [90m 103 |[39m
+     [90m 104 |[39m   [90m/** RF-004, RF-005, RF-008, AC-008, AC-009. */[39m[0m
+
+      at PedidosServicio.iniciarPedido (modulos/pedidos/pedidos.contrato.ts:101:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:251:78)
+
+  ● pedidos — confirmación, rechazo y cancelación (REQ-007) › AC-014 / TC-081: confirmar pasa a «en preparación», registra responsable y avisa al cliente con el total
+
+    NoImplementado: No implementado: PedidosServicio.confirmarPedido
+
+    [0m [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m
+     [90m 120 |[39m   [36masync[39m confirmarPedido(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 121 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.confirmarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 122 |[39m   }
+     [90m 123 |[39m
+     [90m 124 |[39m   [90m/** RF-012, AC-015, AC-016. */[39m[0m
+
+      at PedidosServicio.confirmarPedido (modulos/pedidos/pedidos.contrato.ts:121:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:261:28)
+
+  ● pedidos — confirmación, rechazo y cancelación (REQ-007) › AC-015 / TC-082: rechazar pasa a «rechazado», registra responsable y avisa al cliente
+
+    NoImplementado: No implementado: PedidosServicio.rechazarPedido
+
+    [0m [90m 124 |[39m   [90m/** RF-012, AC-015, AC-016. */[39m
+     [90m 125 |[39m   [36masync[39m rechazarPedido(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 126 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.rechazarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 127 |[39m   }
+     [90m 128 |[39m
+     [90m 129 |[39m   [90m/** RF-013 a RF-015, AC-016 a AC-018: cliente o personal, hasta antes de «recogido». */[39m[0m
+
+      at PedidosServicio.rechazarPedido (modulos/pedidos/pedidos.contrato.ts:126:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:271:28)
+
+  ● pedidos — confirmación, rechazo y cancelación (REQ-007) › AC-016 / TC-083: el domiciliario no puede confirmar, rechazar ni cancelar
+
+    NoImplementado: No implementado: PedidosServicio.confirmarPedido
+
+    [0m [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m
+     [90m 120 |[39m   [36masync[39m confirmarPedido(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 121 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.confirmarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 122 |[39m   }
+     [90m 123 |[39m
+     [90m 124 |[39m   [90m/** RF-012, AC-015, AC-016. */[39m[0m
+
+      at PedidosServicio.confirmarPedido (modulos/pedidos/pedidos.contrato.ts:121:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:281:27)
+
+  ● pedidos — confirmación, rechazo y cancelación (REQ-007) › AC-017 / TC-084: cliente o personal cancelan antes de «recogido» y se avisa a la otra parte
+
+    NoImplementado: No implementado: PedidosServicio.cancelarPedido
+
+    [0m [90m 129 |[39m   [90m/** RF-013 a RF-015, AC-016 a AC-018: cliente o personal, hasta antes de «recogido». */[39m
+     [90m 130 |[39m   [36masync[39m cancelarPedido(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 131 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.cancelarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 132 |[39m   }
+     [90m 133 |[39m }
+     [90m 134 |[39m[0m
+
+      at PedidosServicio.cancelarPedido (modulos/pedidos/pedidos.contrato.ts:131:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:291:30)
+
+  ● pedidos — confirmación, rechazo y cancelación (REQ-007) › AC-018 / TC-085: desde «recogido» o «en camino» nadie puede cancelar
+
+    NoImplementado: No implementado: PedidosServicio.cancelarPedido
+
+    [0m [90m 129 |[39m   [90m/** RF-013 a RF-015, AC-016 a AC-018: cliente o personal, hasta antes de «recogido». */[39m
+     [90m 130 |[39m   [36masync[39m cancelarPedido(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 131 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.cancelarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 132 |[39m   }
+     [90m 133 |[39m }
+     [90m 134 |[39m[0m
+
+      at PedidosServicio.cancelarPedido (modulos/pedidos/pedidos.contrato.ts:131:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:305:31)
+
+  ● pedidos — reglas críticas › Reglas críticas / TC-093: ningún log expone el teléfono, la dirección ni el Telegram ID del cliente
+
+    NoImplementado: No implementado: PedidosServicio.enviarPedido
+
+    [0m [90m 114 |[39m     opciones[33m:[39m [33mOpcionesEnvio[39m[33m,[39m
+     [90m 115 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaEnvio[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 116 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'PedidosServicio.enviarPedido'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 117 |[39m   }
+     [90m 118 |[39m
+     [90m 119 |[39m   [90m/** RF-011, AC-014, AC-016. */[39m[0m
+
+      at PedidosServicio.enviarPedido (modulos/pedidos/pedidos.contrato.ts:116:11)
+      at Object.<anonymous> (modulos/pedidos/pruebas/integracion.spec.ts:316:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       26 failed, 26 total
+Snapshots:   0 total
+Time:        15.298 s
+Ran all test suites matching /src\\modulos\\pedidos\\pruebas/i.

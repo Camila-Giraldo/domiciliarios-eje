@@ -1,0 +1,269 @@
+$ npx jest src/modulos/catalogo/pruebas
+código 1
+
+FAIL src/modulos/catalogo/pruebas/integracion.spec.ts (11.761 s)
+  catalogo — gestión (REQ-005)
+    × AC-001 / TC-052: registra el producto con nombre y precio en su categoría como activo (269 ms)
+    × AC-002 / TC-053: al cambiar el precio pide confirmación con el precio actual y el nuevo (230 ms)
+    × AC-003 / TC-054: confirmado, el precio se actualiza y se confirma al usuario (190 ms)
+    × AC-004 / TC-055: desactivado, el cliente no lo ve y el pedido anterior lo conserva (196 ms)
+    × AC-005 / TC-056: cliente y domiciliario no pueden gestionar el catálogo (205 ms)
+    × AC-006 / TC-057: el personal del negocio A no consulta ni modifica el catálogo de B (194 ms)
+    × AC-008 / TC-059: la categoría nueva queda disponible para asociar productos (191 ms)
+    × AC-009 / TC-060: agotado se ve como no disponible y no se puede pedir (192 ms)
+    × AC-010 / TC-061: reactivar deja el estado elegido y el producto vuelve a verse (194 ms)
+    × AC-011 / TC-062: chat y Mini App ofrecen la misma consulta y la misma gestión (196 ms)
+    × AC-012 / TC-063: no registra un nombre que ya existe aunque el producto esté desactivado (199 ms)
+    × AC-013 / TC-064: edita nombre, descripción e imagen; rechaza un nombre que ya existe (250 ms)
+    × AC-014 / TC-065: elimina una categoría vacía y rechaza una con productos (211 ms)
+    × AC-015 / TC-066: acepta un producto con precio $0 (187 ms)
+  catalogo — consulta del cliente (REQ-005)
+    × AC-007 / TC-058: el cliente ve activos y agotados de su negocio, nunca desactivados (202 ms)
+  catalogo — reglas críticas
+    × Reglas críticas / TC-067: ningún mensaje a terceros ni log expone teléfonos ni Telegram ID (191 ms)
+
+  ● catalogo — gestión (REQ-005) › AC-001 / TC-052: registra el producto con nombre y precio en su categoría como activo
+
+    NoImplementado: No implementado: CatalogoServicio.registrarProducto
+
+    [0m [90m 68 |[39m   [90m/** RF-001, RF-010, AC-001, AC-012, AC-015. */[39m
+     [90m 69 |[39m   [36masync[39m registrarProducto(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m producto[33m:[39m [33mProductoNuevo[39m[33m,[39m canal[33m:[39m [33mCanal[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ productoId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 70 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.registrarProducto'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m
+     [90m 73 |[39m   [90m/** RF-002, AC-002, AC-003. */[39m[0m
+
+      at CatalogoServicio.registrarProducto (modulos/catalogo/catalogo.contrato.ts:70:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:55:30)
+
+  ● catalogo — gestión (REQ-005) › AC-002 / TC-053: al cambiar el precio pide confirmación con el precio actual y el nuevo
+
+    NoImplementado: No implementado: CatalogoServicio.modificarPrecio
+
+    [0m [90m 79 |[39m     confirmado[33m:[39m boolean[33m,[39m
+     [90m 80 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPasoConfirmacion[39m[33m<[39m{ precioActual[33m:[39m number[33m;[39m precioNuevo[33m:[39m number }[33m>>>[39m {
+    [31m[1m>[22m[39m[90m 81 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.modificarPrecio'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 82 |[39m   }
+     [90m 83 |[39m
+     [90m 84 |[39m   [90m/** RF-003, RF-008, AC-004, AC-009, AC-010. */[39m[0m
+
+      at CatalogoServicio.modificarPrecio (modulos/catalogo/catalogo.contrato.ts:81:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:66:30)
+
+  ● catalogo — gestión (REQ-005) › AC-003 / TC-054: confirmado, el precio se actualiza y se confirma al usuario
+
+    NoImplementado: No implementado: CatalogoServicio.modificarPrecio
+
+    [0m [90m 79 |[39m     confirmado[33m:[39m boolean[33m,[39m
+     [90m 80 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPasoConfirmacion[39m[33m<[39m{ precioActual[33m:[39m number[33m;[39m precioNuevo[33m:[39m number }[33m>>>[39m {
+    [31m[1m>[22m[39m[90m 81 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.modificarPrecio'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 82 |[39m   }
+     [90m 83 |[39m
+     [90m 84 |[39m   [90m/** RF-003, RF-008, AC-004, AC-009, AC-010. */[39m[0m
+
+      at CatalogoServicio.modificarPrecio (modulos/catalogo/catalogo.contrato.ts:81:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:74:30)
+
+  ● catalogo — gestión (REQ-005) › AC-004 / TC-055: desactivado, el cliente no lo ve y el pedido anterior lo conserva
+
+    NoImplementado: No implementado: CatalogoServicio.cambiarEstado
+
+    [0m [90m 90 |[39m     confirmado[33m:[39m boolean[33m,[39m
+     [90m 91 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPasoConfirmacion[39m[33m<[39m{ estadoActual[33m:[39m [33mEstadoProducto[39m[33m;[39m estadoNuevo[33m:[39m [33mEstadoProducto[39m }[33m>>>[39m {
+    [31m[1m>[22m[39m[90m 92 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.cambiarEstado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 93 |[39m   }
+     [90m 94 |[39m
+     [90m 95 |[39m   [90m/** RF-011, AC-013. */[39m[0m
+
+      at CatalogoServicio.cambiarEstado (modulos/catalogo/catalogo.contrato.ts:92:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:86:28)
+
+  ● catalogo — gestión (REQ-005) › AC-005 / TC-056: cliente y domiciliario no pueden gestionar el catálogo
+
+    NoImplementado: No implementado: CatalogoServicio.crearCategoria
+
+    [0m [90m 58 |[39m   [90m/** RF-007, AC-008. */[39m
+     [90m 59 |[39m   [36masync[39m crearCategoria(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m nombre[33m:[39m string[33m,[39m canal[33m:[39m [33mCanal[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ categoriaId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 60 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.crearCategoria'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 61 |[39m   }
+     [90m 62 |[39m
+     [90m 63 |[39m   [90m/** RF-012, AC-014: solo categorías vacías. */[39m[0m
+
+      at CatalogoServicio.crearCategoria (modulos/catalogo/catalogo.contrato.ts:60:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:98:29)
+
+  ● catalogo — gestión (REQ-005) › AC-006 / TC-057: el personal del negocio A no consulta ni modifica el catálogo de B
+
+    NoImplementado: No implementado: CatalogoServicio.catalogoParaPersonal
+
+    [0m [90m 111 |[39m   [90m/** RF-005, RF-006, AC-006, AC-011: lo que ve el personal del negocio (incluye desactivados). */[39m
+     [90m 112 |[39m   [36masync[39m catalogoParaPersonal(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m canal[33m:[39m [33mCanal[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m([33mProductoParaCliente[39m [33m&[39m { estado[33m:[39m [33mEstadoProducto[39m })[][33m>>[39m {
+    [31m[1m>[22m[39m[90m 113 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.catalogoParaPersonal'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 114 |[39m   }
+     [90m 115 |[39m }
+     [90m 116 |[39m[0m
+
+      at CatalogoServicio.catalogoParaPersonal (modulos/catalogo/catalogo.contrato.ts:113:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:109:27)
+
+  ● catalogo — gestión (REQ-005) › AC-008 / TC-059: la categoría nueva queda disponible para asociar productos
+
+    NoImplementado: No implementado: CatalogoServicio.crearCategoria
+
+    [0m [90m 58 |[39m   [90m/** RF-007, AC-008. */[39m
+     [90m 59 |[39m   [36masync[39m crearCategoria(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m nombre[33m:[39m string[33m,[39m canal[33m:[39m [33mCanal[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ categoriaId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 60 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.crearCategoria'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 61 |[39m   }
+     [90m 62 |[39m
+     [90m 63 |[39m   [90m/** RF-012, AC-014: solo categorías vacías. */[39m[0m
+
+      at CatalogoServicio.crearCategoria (modulos/catalogo/catalogo.contrato.ts:60:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:117:30)
+
+  ● catalogo — gestión (REQ-005) › AC-009 / TC-060: agotado se ve como no disponible y no se puede pedir
+
+    NoImplementado: No implementado: CatalogoServicio.cambiarEstado
+
+    [0m [90m 90 |[39m     confirmado[33m:[39m boolean[33m,[39m
+     [90m 91 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPasoConfirmacion[39m[33m<[39m{ estadoActual[33m:[39m [33mEstadoProducto[39m[33m;[39m estadoNuevo[33m:[39m [33mEstadoProducto[39m }[33m>>>[39m {
+    [31m[1m>[22m[39m[90m 92 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.cambiarEstado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 93 |[39m   }
+     [90m 94 |[39m
+     [90m 95 |[39m   [90m/** RF-011, AC-013. */[39m[0m
+
+      at CatalogoServicio.cambiarEstado (modulos/catalogo/catalogo.contrato.ts:92:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:127:28)
+
+  ● catalogo — gestión (REQ-005) › AC-010 / TC-061: reactivar deja el estado elegido y el producto vuelve a verse
+
+    NoImplementado: No implementado: CatalogoServicio.cambiarEstado
+
+    [0m [90m 90 |[39m     confirmado[33m:[39m boolean[33m,[39m
+     [90m 91 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPasoConfirmacion[39m[33m<[39m{ estadoActual[33m:[39m [33mEstadoProducto[39m[33m;[39m estadoNuevo[33m:[39m [33mEstadoProducto[39m }[33m>>>[39m {
+    [31m[1m>[22m[39m[90m 92 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.cambiarEstado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 93 |[39m   }
+     [90m 94 |[39m
+     [90m 95 |[39m   [90m/** RF-011, AC-013. */[39m[0m
+
+      at CatalogoServicio.cambiarEstado (modulos/catalogo/catalogo.contrato.ts:92:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:137:28)
+
+  ● catalogo — gestión (REQ-005) › AC-011 / TC-062: chat y Mini App ofrecen la misma consulta y la misma gestión
+
+    NoImplementado: No implementado: CatalogoServicio.catalogoParaCliente
+
+    [0m [90m 106 |[39m   [90m/** RF-004, RF-009, AC-007, AC-011: lo que ve un cliente del negocio (sin desactivados). */[39m
+     [90m 107 |[39m   [36masync[39m catalogoParaCliente(clienteTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m canal[33m:[39m [33mCanal[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mProductoParaCliente[39m[][33m>>[39m {
+    [31m[1m>[22m[39m[90m 108 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.catalogoParaCliente'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 109 |[39m   }
+     [90m 110 |[39m
+     [90m 111 |[39m   [90m/** RF-005, RF-006, AC-006, AC-011: lo que ve el personal del negocio (incluye desactivados). */[39m[0m
+
+      at CatalogoServicio.catalogoParaCliente (modulos/catalogo/catalogo.contrato.ts:108:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:146:33)
+
+  ● catalogo — gestión (REQ-005) › AC-012 / TC-063: no registra un nombre que ya existe aunque el producto esté desactivado
+
+    NoImplementado: No implementado: CatalogoServicio.registrarProducto
+
+    [0m [90m 68 |[39m   [90m/** RF-001, RF-010, AC-001, AC-012, AC-015. */[39m
+     [90m 69 |[39m   [36masync[39m registrarProducto(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m producto[33m:[39m [33mProductoNuevo[39m[33m,[39m canal[33m:[39m [33mCanal[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ productoId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 70 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.registrarProducto'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m
+     [90m 73 |[39m   [90m/** RF-002, AC-002, AC-003. */[39m[0m
+
+      at CatalogoServicio.registrarProducto (modulos/catalogo/catalogo.contrato.ts:70:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:158:30)
+
+  ● catalogo — gestión (REQ-005) › AC-013 / TC-064: edita nombre, descripción e imagen; rechaza un nombre que ya existe
+
+    NoImplementado: No implementado: CatalogoServicio.modificarProducto
+
+    [0m [90m 101 |[39m     confirmado[33m:[39m boolean[33m,[39m
+     [90m 102 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPasoConfirmacion[39m[33m<[39m[33mCambiosProducto[39m[33m>>>[39m {
+    [31m[1m>[22m[39m[90m 103 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.modificarProducto'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 104 |[39m   }
+     [90m 105 |[39m
+     [90m 106 |[39m   [90m/** RF-004, RF-009, AC-007, AC-011: lo que ve un cliente del negocio (sin desactivados). */[39m[0m
+
+      at CatalogoServicio.modificarProducto (modulos/catalogo/catalogo.contrato.ts:103:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:169:30)
+
+  ● catalogo — gestión (REQ-005) › AC-014 / TC-065: elimina una categoría vacía y rechaza una con productos
+
+    NoImplementado: No implementado: CatalogoServicio.eliminarCategoria
+
+    [0m [90m 63 |[39m   [90m/** RF-012, AC-014: solo categorías vacías. */[39m
+     [90m 64 |[39m   [36masync[39m eliminarCategoria(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m categoriaId[33m:[39m string[33m,[39m confirmado[33m:[39m boolean)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.eliminarCategoria'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 66 |[39m   }
+     [90m 67 |[39m
+     [90m 68 |[39m   [90m/** RF-001, RF-010, AC-001, AC-012, AC-015. */[39m[0m
+
+      at CatalogoServicio.eliminarCategoria (modulos/catalogo/catalogo.contrato.ts:65:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:180:28)
+
+  ● catalogo — gestión (REQ-005) › AC-015 / TC-066: acepta un producto con precio $0
+
+    NoImplementado: No implementado: CatalogoServicio.registrarProducto
+
+    [0m [90m 68 |[39m   [90m/** RF-001, RF-010, AC-001, AC-012, AC-015. */[39m
+     [90m 69 |[39m   [36masync[39m registrarProducto(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m producto[33m:[39m [33mProductoNuevo[39m[33m,[39m canal[33m:[39m [33mCanal[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ productoId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 70 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.registrarProducto'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 71 |[39m   }
+     [90m 72 |[39m
+     [90m 73 |[39m   [90m/** RF-002, AC-002, AC-003. */[39m[0m
+
+      at CatalogoServicio.registrarProducto (modulos/catalogo/catalogo.contrato.ts:70:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:188:28)
+
+  ● catalogo — consulta del cliente (REQ-005) › AC-007 / TC-058: el cliente ve activos y agotados de su negocio, nunca desactivados
+
+    NoImplementado: No implementado: CatalogoServicio.catalogoParaCliente
+
+    [0m [90m 106 |[39m   [90m/** RF-004, RF-009, AC-007, AC-011: lo que ve un cliente del negocio (sin desactivados). */[39m
+     [90m 107 |[39m   [36masync[39m catalogoParaCliente(clienteTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m canal[33m:[39m [33mCanal[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mProductoParaCliente[39m[][33m>>[39m {
+    [31m[1m>[22m[39m[90m 108 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.catalogoParaCliente'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 109 |[39m   }
+     [90m 110 |[39m
+     [90m 111 |[39m   [90m/** RF-005, RF-006, AC-006, AC-011: lo que ve el personal del negocio (incluye desactivados). */[39m[0m
+
+      at CatalogoServicio.catalogoParaCliente (modulos/catalogo/catalogo.contrato.ts:108:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:201:32)
+
+  ● catalogo — reglas críticas › Reglas críticas / TC-067: ningún mensaje a terceros ni log expone teléfonos ni Telegram ID
+
+    NoImplementado: No implementado: CatalogoServicio.modificarPrecio
+
+    [0m [90m 79 |[39m     confirmado[33m:[39m boolean[33m,[39m
+     [90m 80 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPasoConfirmacion[39m[33m<[39m{ precioActual[33m:[39m number[33m;[39m precioNuevo[33m:[39m number }[33m>>>[39m {
+    [31m[1m>[22m[39m[90m 81 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'CatalogoServicio.modificarPrecio'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 82 |[39m   }
+     [90m 83 |[39m
+     [90m 84 |[39m   [90m/** RF-003, RF-008, AC-004, AC-009, AC-010. */[39m[0m
+
+      at CatalogoServicio.modificarPrecio (modulos/catalogo/catalogo.contrato.ts:81:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/integracion.spec.ts:214:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       16 failed, 16 total
+Snapshots:   0 total
+Time:        11.98 s, estimated 13 s
+Ran all test suites matching /src\\modulos\\catalogo\\pruebas/i.
