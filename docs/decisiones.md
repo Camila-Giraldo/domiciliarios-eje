@@ -108,3 +108,4 @@ Nunca reutilices un id.
 | DEC-E92 | 2026-11-27 | Pedido del negocio: sin horario ni valor mínimo; zona obligatoria a domicilio | OPEN-Q-003 de SPEC-009 | SPEC-009 | Camila (estudiante) |
 | DEC-E93 | 2026-11-27 | Cliente registrado con el mismo teléfono recibe avisos y seguimiento | OPEN-Q-004 de SPEC-009 (amplía DEC-E67) | SPEC-009 | Camila (estudiante) |
 | DEC-E94 | 2026-11-27 | «Recogido» sigue al vencer el negocio; pedido en el local lo cierra el empleado | Revisión cruzada de SPEC-002 y SPEC-009 | SPEC-002, SPEC-009 | Camila (estudiante) |
+| DEC-E95 | 2026-11-27 | Señal perdida a los 2 minutos sin ubicación; se ajusta tras prueba real | ARCH-Q-005 de ARQ-001 v2.0 | ARQ-001, SPEC-006 | Camila (estudiante) |
