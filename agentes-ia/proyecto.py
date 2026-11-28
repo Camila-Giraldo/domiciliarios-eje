@@ -330,6 +330,10 @@ def registrar_evidencia(proyecto: dict, agente: str, modelo: str, tarea: str, co
         ruta.write_text(ENCABEZADO_EVIDENCIAS, encoding="utf-8", newline="\n")
     fila = (f"| {datetime.now():%Y-%m-%d %H:%M} | {_celda(agente, 40)} | {_celda(modelo, 40)} | {_celda(tarea)} | "
             f"{_celda(contexto)} | {_celda(resultado)} | pendiente |\n")
+    # Si alguien editó el archivo y quitó el salto final, la fila no debe quedar pegada a la anterior.
+    actual = ruta.read_bytes()
+    if actual and not actual.endswith(b"\n"):
+        fila = "\n" + fila
     with ruta.open("a", encoding="utf-8", newline="\n") as archivo:
         archivo.write(fila)
     return ruta

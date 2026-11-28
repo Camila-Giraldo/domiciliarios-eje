@@ -1,11 +1,10 @@
 {
   "nombre": "B4 Ejecutor y corrector",
   "descripcion": "B4: ejecuta la suite, clasifica fallos y corrige solo código de producción (máximo 3 iteraciones).",
-  "proveedor": "gemini",
-  "modelo": "gemini-3.5-flash",
+  "proveedor": "openrouter",
+  "modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "modelos_respaldo": [
-    "gemini-3.7-flash",
-    "gemini-3.6-flash"
+    "nvidia/nemotron-3.5-lightning:free"
   ],
   "parametros": {
     "temperature": 0.3,
@@ -18,12 +17,5 @@
     "politica-de-oraculos"
   ],
   "archivo_salida": "fix-run",
-  "proveedores_respaldo": [
-    {
-      "proveedor": "openrouter",
-      "modelos": [
-        "openrouter/free"
-      ]
-    }
-  ]
+  "proveedores_respaldo": []
 }

@@ -1,0 +1,7 @@
+Runner 20261127-221216 | Domiciliarios Eje
+
+== Paso 1: [identidad] B1 — runner
+  Paso forzado con --paso.
+  Bloqueado por: — ==
+[api] B1 identidad: código 3 con nvidia/nemotron-3-ultra-550b-a55b:free (openrouter). Registro: qa/ejecuciones/api-B1-identidad-20261127-221218.jsonl
+Error de la API: Error de la API (openrouter): Error code: 429 - {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit', 'code': 429, 'metadata': {'headers': {'X-RateLimit-Limit': '50', 'X-RateLimit-Remaining': '0', 'X-RateLimit-Reset': '1795910400000'}, 'limit_source': 'openrouter_free_tier_daily', 'remedy_hint': 'Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.', 'provider_name': None}}, 'user_id': 'user_3KOOS2URn3BZ4bU4i65mNLQDZtH'}

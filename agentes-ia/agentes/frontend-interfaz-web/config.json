@@ -1,11 +1,10 @@
 {
   "nombre": "B3 Interfaz web",
   "descripcion": "B3: implementa la interfaz gráfica (web, PWA o Mini App) con cliente tipado de la API.",
-  "proveedor": "gemini",
-  "modelo": "gemini-3.5-flash",
+  "proveedor": "openrouter",
+  "modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "modelos_respaldo": [
-    "gemini-3.7-flash",
-    "gemini-3.6-flash"
+    "nvidia/nemotron-3.5-lightning:free"
   ],
   "parametros": {
     "temperature": 0.3,
@@ -19,12 +18,5 @@
     "plantillas-sin-datos-sensibles"
   ],
   "archivo_salida": "frontend",
-  "proveedores_respaldo": [
-    {
-      "proveedor": "openrouter",
-      "modelos": [
-        "openrouter/free"
-      ]
-    }
-  ]
+  "proveedores_respaldo": []
 }
