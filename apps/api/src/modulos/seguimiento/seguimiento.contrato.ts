@@ -29,6 +29,20 @@ export type Paso = { requiereConfirmacion: true } | { requiereConfirmacion: fals
 /** Sin una actualización en este tiempo la ubicación en vivo se considera interrumpida (DEC-E95, BR-030). */
 const UMBRAL_SENAL_MS = 2 * MINUTO_MS;
 
+/** Pasos para compartir la ubicación en tiempo real (solo desde la app de Telegram del celular). */
+export const TEXTO_COMPARTIR_EN_VIVO =
+  'Para salir con el pedido comparte tu ubicación en tiempo real desde el celular: en este chat toca el clip (Adjuntar) → Ubicación → «Compartir mi ubicación en tiempo real» y elige el tiempo (por ejemplo 1 hora). Luego toca «En camino».';
+
+/**
+ * BR-020: la transmisión en tiempo real está activa si Telegram no la ha detenido y no ha vencido el tiempo elegido.
+ * Sin ese tiempo (ubicaciones anteriores al cambio) se exige una actualización reciente, como antes.
+ */
+function transmisionActiva(u: { enVivo: boolean; recibidaEn: Date; vivoHasta: Date | null }, ahora: Date): boolean {
+  if (!u.enVivo) return false;
+  if (u.vivoHasta) return ahora.getTime() < u.vivoHasta.getTime();
+  return ahora.getTime() - u.recibidaEn.getTime() <= UMBRAL_SENAL_MS;
+}
+
 /** La versión v1 del texto de ubicación ya incluye la difusión en chats y el envío al servicio de mapas (AC-070, TC-158). */
 const VERSION_MINIMA_UBICACION = 'v1';
 
@@ -160,7 +174,8 @@ export class SeguimientoServicio {
     let nuevas = 0;
     for (const p of pedidos) {
       const u = await this.prisma.ubicacionDomiciliario.findUnique({ where: { domiciliarioTelegramId: p.domiciliarioTelegramId! } });
-      if (u && ahora.getTime() - u.recibidaEn.getTime() < UMBRAL_SENAL_MS) continue;
+      // DEC-E95: interrumpida tras 2 minutos sin ubicación, o en cuanto Telegram la detiene o vence su tiempo.
+      if (u && transmisionActiva(u, ahora) && ahora.getTime() - u.recibidaEn.getTime() < UMBRAL_SENAL_MS) continue;
       // Una alerta por interrupción (TC-155): solo si el pedido aún no la tenía registrada.
       const r = await this.prisma.pedido.updateMany({
         where: { id: p.id, estado: 'EN_CAMINO', senalPerdidaEn: null },
@@ -199,10 +214,10 @@ export class SeguimientoServicio {
   }
 
   /** Entrada del webhook: una ubicación del domiciliario. enVivo = mensaje con live_period de Telegram. */
-  async recibirUbicacion(domiciliarioTelegramId: string, ubicacion: { lat: number; lng: number; enVivo: boolean }): Promise<void> {
+  async recibirUbicacion(domiciliarioTelegramId: string, ubicacion: { lat: number; lng: number; enVivo: boolean; vivoHasta?: Date }): Promise<void> {
     if (!Number.isFinite(ubicacion.lat) || !Number.isFinite(ubicacion.lng)) return;
     const ahora = this.reloj.ahora();
-    const datos = { lat: ubicacion.lat, lng: ubicacion.lng, enVivo: ubicacion.enVivo, recibidaEn: ahora };
+    const datos = { lat: ubicacion.lat, lng: ubicacion.lng, enVivo: ubicacion.enVivo, recibidaEn: ahora, vivoHasta: ubicacion.enVivo ? ubicacion.vivoHasta ?? null : null };
     await this.prisma.ubicacionDomiciliario.upsert({
       where: { domiciliarioTelegramId }, update: datos, create: { domiciliarioTelegramId, ...datos },
     });
@@ -285,8 +300,8 @@ export class SeguimientoServicio {
     }
     const ahora = this.reloj.ahora();
     const ubicacion = await this.prisma.ubicacionDomiciliario.findUnique({ where: { domiciliarioTelegramId } });
-    if (!ubicacion || !ubicacion.enVivo || ahora.getTime() - ubicacion.recibidaEn.getTime() > UMBRAL_SENAL_MS) {
-      return fallo(ErrorSeguimiento.UBICACION_REQUERIDA, 'Comparte tu ubicación en tiempo real de Telegram para salir con el pedido.');
+    if (!ubicacion || !transmisionActiva(ubicacion, ahora)) {
+      return fallo(ErrorSeguimiento.UBICACION_REQUERIDA, TEXTO_COMPARTIR_EN_VIVO);
     }
     if (await this.prisma.pedido.findFirst({ where: { domiciliarioTelegramId, estado: 'EN_CAMINO', id: { not: pedidoId } } })) {
       return fallo(ErrorSeguimiento.OTRO_PEDIDO_EN_CAMINO, 'Ya llevas un pedido «en camino»; entrégalo o registra la novedad antes de salir con otro.');

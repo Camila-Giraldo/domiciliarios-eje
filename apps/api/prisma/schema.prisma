@@ -368,6 +368,9 @@ model UbicacionDomiciliario {
   lng                     Float
   enVivo                  Boolean
   recibidaEn              DateTime
+  /// Hasta cuándo Telegram mantiene la ubicación en tiempo real (fecha del mensaje + tiempo elegido). Un celular quieto
+  /// no envía actualizaciones, así que la transmisión se considera activa hasta esta hora o hasta que la detenga.
+  vivoHasta               DateTime?
 }
 
 model RecorridoUbicacion {

@@ -18,6 +18,13 @@ export interface OpcionesBot {
   client?: BotConfig<Context>['client'];
 }
 
+/** Fin de la ubicación en tiempo real: fecha del mensaje original + tiempo elegido (0x7FFFFFFF = indefinida, se toma 24 h). */
+function vivoHasta(fechaMensaje: number, livePeriod?: number): Date | undefined {
+  if (!livePeriod) return undefined;
+  const segundos = livePeriod >= 0x7fffffff ? 24 * 3600 : livePeriod;
+  return new Date((fechaMensaje + segundos) * 1000);
+}
+
 async function menu(ctx: Ctx, s: Servicios): Promise<void> {
   const perfil = await s.perfil(idDe(ctx));
   const partes: string[] = [];
@@ -96,14 +103,20 @@ export function crearBot(token: string, s: Servicios, opciones: OpcionesBot = {}
   bot.on('message:location', async (ctx) => {
     const sesion = await s.sesiones.leer(idDe(ctx));
     const l = ctx.message.location;
-    const ubicacion = { lat: l.latitude, lng: l.longitude, enVivo: !!l.live_period };
+    const ubicacion = { lat: l.latitude, lng: l.longitude, enVivo: !!l.live_period, vivoHasta: vivoHasta(ctx.message.date, l.live_period) };
     const paso = sesion.flujo ? pasos.ubicacion.get(sesion.flujo) : undefined;
     if (paso && !ubicacion.enVivo) return paso(ctx, s, sesion, ubicacion);
     // Ubicación del domiciliario (en vivo o no): el servicio decide si sirve para salir «en camino».
     const perfil = await s.perfil(idDe(ctx));
     if (!perfil.vinculos.some((v) => v.rol === 'DOMICILIARIO')) return responder(ctx, T.generico);
     await s.seguimiento.recibirUbicacion(idDe(ctx), ubicacion);
-    await responder(ctx, ubicacion.enVivo ? T.ubicacionRecibida : T.ubicacionNoEnVivo);
+    if (!ubicacion.enVivo) return responder(ctx, T.ubicacionNoEnVivo);
+    // Con un pedido «recogido» se ofrece salir «en camino» de una vez, sin volver a /servicios.
+    const recogidos = (await s.despacho.serviciosDe(idDe(ctx))).filter((x) => x.estado === 'RECOGIDO' && x.asignacion === 'ACEPTADA');
+    await responder(ctx, {
+      texto: recogidos.length ? `${T.ubicacionRecibida} Ya puedes salir con el pedido:` : T.ubicacionRecibida,
+      botones: recogidos.map((x) => [{ texto: `En camino: pedido ${x.numero}`, accion: `dC:${x.pedidoId}` }]),
+    });
   });
 
   // Cada actualización de la ubicación en tiempo real llega como mensaje editado.
@@ -111,7 +124,10 @@ export function crearBot(token: string, s: Servicios, opciones: OpcionesBot = {}
     const l = ctx.editedMessage.location;
     const perfil = await s.perfil(idDe(ctx));
     if (!perfil.vinculos.some((v) => v.rol === 'DOMICILIARIO')) return;
-    await s.seguimiento.recibirUbicacion(idDe(ctx), { lat: l.latitude, lng: l.longitude, enVivo: !!l.live_period });
+    // Al detenerla, Telegram envía una última edición sin «live_period»: la transmisión queda inactiva.
+    await s.seguimiento.recibirUbicacion(idDe(ctx), {
+      lat: l.latitude, lng: l.longitude, enVivo: !!l.live_period, vivoHasta: vivoHasta(ctx.editedMessage.date, l.live_period),
+    });
   });
 
   bot.on('message:photo', async (ctx) => {

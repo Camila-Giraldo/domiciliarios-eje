@@ -90,7 +90,7 @@ const AVISOS: Record<string, (datos: Datos) => MensajeBot> = {
   },
   senal_recuperada: (x) => ({ texto: `Volvió la ubicación del domiciliario del pedido ${d(x, 'pedido')}.` }),
   reactivar_ubicacion: (x) => ({
-    texto: `No recibimos tu ubicación del pedido ${d(x, 'pedido')} hace 2 minutos. Vuelve a compartir tu ubicación en tiempo real (Adjuntar → Ubicación → Compartir mi ubicación en tiempo real).`,
+    texto: `Tu ubicación en tiempo real del pedido ${d(x, 'pedido')} se detuvo o no llega hace 2 minutos. Vuelve a compartirla: clip (Adjuntar) → Ubicación → «Compartir mi ubicación en tiempo real».`,
   }),
   domiciliario_disponible: () => ({ texto: 'Un domiciliario de tu negocio quedó disponible.' }),
   domiciliario_no_disponible: (x) => ({
@@ -201,7 +201,7 @@ export const T = {
   cobradoPregunta: 'Este pedido se cobra al entregar. ¿Ya cobraste?',
   siCobre: 'Sí, cobré',
   ubicacionRecibida: 'Recibí tu ubicación en tiempo real.',
-  ubicacionNoEnVivo: 'Para salir con un pedido comparte tu ubicación en tiempo real (Adjuntar → Ubicación → Compartir mi ubicación en tiempo real).',
+  ubicacionNoEnVivo: 'Recibí una ubicación fija, no en tiempo real. Para salir con un pedido, desde el celular toca el clip (Adjuntar) → Ubicación → «Compartir mi ubicación en tiempo real» y elige el tiempo (por ejemplo 1 hora).',
   // DEC-E116: aviso obligatorio de Mapbox al usar su API de rutas.
   avisoRutas: 'Las indicaciones de ruta no reemplazan la información de la vía: respeta siempre las señales y las normas de tránsito.',
 };

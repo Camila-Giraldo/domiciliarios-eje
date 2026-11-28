@@ -97,6 +97,16 @@ describe('bot — seguimiento en vivo (SPEC-006 REQ-011, REQ-012)', () => {
     expect(webApps(mapa!.datos)).toEqual([`${URL_MINIAPP}/?negocio=${negocioId}&modo=personal&vista=monitoreo`]);
   });
 
+  it('al recibir la ubicación en vivo con un pedido «recogido», ofrece «En camino» de una vez; una ubicación fija explica cómo compartirla en vivo', async () => {
+    const { pedido } = await escenario();
+    const sim = new Simulador(entorno.prisma);
+    await sim.ubicacion(D1, 5.068, -75.517, false);
+    expect(sim.metodo('sendMessage').at(-1)!.text).toContain('Compartir mi ubicación en tiempo real');
+    await sim.ubicacion(D1, 5.068, -75.517, true);
+    const ultimo = sim.metodo('sendMessage').at(-1)!;
+    expect(ultimo.reply_markup.inline_keyboard.flat().map((b: any) => b.callback_data)).toEqual([`dC:${pedido.id}`]);
+  });
+
   // Quien también es personal del negocio debe poder abrir la Mini App como cliente desde el catálogo del chat.
   it('/pedir ofrece abrir el catálogo con fotos en la Mini App como cliente', async () => {
     const { negocioId } = await escenario();

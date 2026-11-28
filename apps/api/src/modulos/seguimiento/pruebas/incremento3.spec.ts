@@ -199,6 +199,34 @@ describe('seguimiento — mapa de la Mini App (REQ-011)', () => {
   });
 });
 
+describe('seguimiento — ubicación en vivo con el celular quieto (prueba real, DEC-E95)', () => {
+  // Telegram solo envía actualizaciones cuando el celular se mueve: vale el tiempo en vivo que eligió el domiciliario.
+  it('con el tiempo en vivo vigente sale «en camino» aunque la última ubicación sea de hace 10 minutos; vencido, no', async () => {
+    const { n1, pago } = await escenario(entorno.prisma);
+    const p1 = await pedido(entorno.prisma, n1.negocio.id, 'RECOGIDO', D1, { cliente: C1, formaPagoId: pago.id });
+    const p2 = await pedido(entorno.prisma, n1.negocio.id, 'RECOGIDO', D2, { cliente: C2, formaPagoId: pago.id });
+    const ctx = crear(entorno.prisma);
+    await ctx.servicio.recibirUbicacion(D1, { ...POS_D1, enVivo: true, vivoHasta: new Date('2026-12-01T11:00:00-05:00') });
+    await ctx.servicio.recibirUbicacion(D2, { ...POS_D1, enVivo: true, vivoHasta: new Date('2026-12-01T10:05:00-05:00') });
+    ctx.reloj.momento = new Date('2026-12-01T10:10:00-05:00');
+    expect(await ctx.servicio.iniciarRecorrido(D1, p1.id, true)).toMatchObject({ ok: true });
+    expect(await ctx.servicio.iniciarRecorrido(D2, p2.id, true)).toMatchObject({ ok: false, error: ErrorSeguimiento.UBICACION_REQUERIDA });
+    expect((await entorno.prisma.pedido.findUniqueOrThrow({ where: { id: p2.id } })).estado).toBe('RECOGIDO');
+  });
+
+  it('si el domiciliario detiene la ubicación en vivo, la siguiente revisión registra la interrupción sin esperar 2 minutos', async () => {
+    const { n1, pago } = await escenario(entorno.prisma);
+    const p1 = await pedido(entorno.prisma, n1.negocio.id, 'EN_CAMINO', D1, { cliente: C1, formaPagoId: pago.id });
+    const ctx = crear(entorno.prisma);
+    await ctx.servicio.recibirUbicacion(D1, { ...POS_D1, enVivo: true, vivoHasta: new Date('2026-12-01T11:00:00-05:00') });
+    expect(await ctx.servicio.revisarSenal()).toBe(0);
+    // Al detenerla, Telegram envía una última edición sin «live_period».
+    await ctx.servicio.recibirUbicacion(D1, { ...POS_D1, enVivo: false });
+    expect(await ctx.servicio.revisarSenal()).toBe(1);
+    expect((await entorno.prisma.pedido.findUniqueOrThrow({ where: { id: p1.id } })).estado).toBe('EN_CAMINO');
+  });
+});
+
 describe('seguimiento — chats y señal (REQ-012)', () => {
   it('AC-057 y AC-073 / TC-155: a 1:59 no hay alerta; a los 2 minutos se registra, se avisa una vez y se puede entregar', async () => {
     const { n1, pago } = await escenario(entorno.prisma);
