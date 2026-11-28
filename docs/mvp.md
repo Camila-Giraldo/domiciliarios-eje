@@ -2,7 +2,7 @@
 
 estado: aprobado
 aprobado_por: Camila (2026-11-27)
-hash_specs: pendiente
+hash_specs: 03e5b6084ed1
 rondas_de_negociacion: 0
 
 > Documento compartido. Cada sección tiene un solo dueño.

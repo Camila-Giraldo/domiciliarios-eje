@@ -144,6 +144,21 @@ def cargar_agente_py():
     return modulo
 
 
+def _llamada_completa(llamada) -> dict:
+    """Llamada a herramienta como dict, conservando campos extra del proveedor.
+
+    Gemini (API compatible con OpenAI) agrega `extra_content.google.thought_signature`
+    a cada llamada y exige recibirla igual en el turno siguiente.
+    """
+    if hasattr(llamada, "model_dump"):
+        datos = llamada.model_dump(exclude_none=True)
+    else:
+        datos = {"id": llamada.id, "function": {"name": llamada.function.name,
+                                                 "arguments": llamada.function.arguments}}
+    datos["type"] = "function"
+    return datos
+
+
 def cumple(ruta: str, patrones: list[str]) -> bool:
     # fnmatch: «*» también cruza «/», así que «apps/*» cubre todo apps/ y «*.spec.ts» cualquier carpeta.
     return any(fnmatch.fnmatchcase(ruta, p) for p in patrones)
@@ -297,9 +312,10 @@ class Ejecutor:
                          herramientas=[c.function.name for c in llamadas])
             if not llamadas:
                 return 0, texto or "Terminó sin resumen."
-            mensajes.append({"role": "assistant", "content": texto, "tool_calls": [
-                {"id": c.id, "type": "function", "function": {"name": c.function.name, "arguments": c.function.arguments}}
-                for c in llamadas]})
+            # Se devuelve cada llamada completa, con sus campos extra: los modelos de Gemini
+            # con razonamiento exigen recibir de vuelta su «thought_signature» o fallan con 400.
+            mensajes.append({"role": "assistant", "content": texto,
+                             "tool_calls": [_llamada_completa(c) for c in llamadas]})
             for llamada in llamadas:
                 nombre = llamada.function.name
                 argumentos = {}

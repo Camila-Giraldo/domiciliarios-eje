@@ -5,10 +5,101 @@
     "estado": "aprobado",
     "ronda": 0,
     "aprobado_por": "Camila (2026-11-27)",
-    "hash_specs": "pendiente",
+    "hash_specs": "03e5b6084ed1",
     "archivo": "docs/mvp.md"
   },
-  "modulos": {},
+  "modulos": {
+    "identidad": {
+      "spec": "aprobada",
+      "revision": "pendiente",
+      "oraculos": "pendiente",
+      "pruebas": "pendiente",
+      "implementacion": "pendiente",
+      "humo": "pendiente",
+      "spec_id": "SPEC-001",
+      "spec_hash": "ac8f1e14d90f"
+    },
+    "configuracion": {
+      "spec": "aprobada",
+      "revision": "pendiente",
+      "oraculos": "pendiente",
+      "pruebas": "pendiente",
+      "implementacion": "pendiente",
+      "humo": "pendiente",
+      "spec_id": "SPEC-002",
+      "spec_hash": "c2443a22d5ab"
+    },
+    "catalogo": {
+      "spec": "aprobada",
+      "revision": "pendiente",
+      "oraculos": "pendiente",
+      "pruebas": "pendiente",
+      "implementacion": "pendiente",
+      "humo": "pendiente",
+      "spec_id": "SPEC-003",
+      "spec_hash": "1e4582f0fffa"
+    },
+    "pedidos": {
+      "spec": "aprobada",
+      "revision": "pendiente",
+      "oraculos": "pendiente",
+      "pruebas": "pendiente",
+      "implementacion": "pendiente",
+      "humo": "pendiente",
+      "spec_id": "SPEC-004",
+      "spec_hash": "b12987690c86"
+    },
+    "despacho": {
+      "spec": "aprobada",
+      "revision": "pendiente",
+      "oraculos": "pendiente",
+      "pruebas": "pendiente",
+      "implementacion": "pendiente",
+      "humo": "pendiente",
+      "spec_id": "SPEC-005",
+      "spec_hash": "515fd1769dcd"
+    },
+    "seguimiento": {
+      "spec": "aprobada",
+      "revision": "pendiente",
+      "oraculos": "pendiente",
+      "pruebas": "pendiente",
+      "implementacion": "pendiente",
+      "humo": "pendiente",
+      "spec_id": "SPEC-006",
+      "spec_hash": "e63d5f0bed5a"
+    },
+    "privacidad": {
+      "spec": "aprobada",
+      "revision": "pendiente",
+      "oraculos": "pendiente",
+      "pruebas": "pendiente",
+      "implementacion": "pendiente",
+      "humo": "pendiente",
+      "spec_id": "SPEC-008",
+      "spec_hash": "20efe4c8face"
+    },
+    "pedidos_negocio": {
+      "spec": "aprobada",
+      "revision": "pendiente",
+      "oraculos": "pendiente",
+      "pruebas": "pendiente",
+      "implementacion": "pendiente",
+      "humo": "pendiente",
+      "spec_id": "SPEC-009",
+      "spec_hash": "bbd0ae10e149"
+    },
+    "reportes": {
+      "spec": "aprobada",
+      "revision": "pendiente",
+      "oraculos": "pendiente",
+      "pruebas": "pendiente",
+      "implementacion": "pendiente",
+      "humo": "pendiente",
+      "spec_id": "SPEC-007",
+      "spec_hash": "9abb9e7cbfbd"
+    }
+  },
   "iteraciones": {},
   "escalados": [],
   "historial": []

@@ -1,0 +1,17 @@
+{
+  "fecha": "20261127-210727",
+  "proyecto": "Domiciliarios Eje",
+  "pasos": [
+    {
+      "paso": "S1",
+      "modulo": "identidad"
+    }
+  ],
+  "detenido_en": {
+    "motivo": "marcado manual",
+    "paso": "S1",
+    "modulo": "identidad",
+    "responsable": "runner",
+    "accion": "Paso forzado con --paso."
+  }
+}
