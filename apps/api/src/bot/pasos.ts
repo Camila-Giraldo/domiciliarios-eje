@@ -21,4 +21,6 @@ export class Pasos {
   readonly contacto = new Map<string, Paso<Contacto>>();
   readonly ubicacion = new Map<string, Paso<Ubicacion>>();
   readonly foto = new Map<string, Paso<string>>();
+  /** «ver estado» escrito como texto, además del comando /ver_estado (SPEC-004 RF-019). */
+  verEstado?: (ctx: Ctx) => Promise<void>;
 }

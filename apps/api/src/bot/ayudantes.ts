@@ -3,7 +3,7 @@ import { Context, InlineKeyboard, Keyboard } from 'grammy';
 import { Rol } from '@prisma/client';
 import { Resultado } from '../comunes/contrato';
 import { teclado } from '../comunes/notificador-telegram';
-import { Boton, MensajeBot, T } from './plantillas';
+import { Boton, MensajeBot, T, urlMiniApp } from './plantillas';
 import { Servicios } from './servicios';
 
 export type Ctx = Context;
@@ -77,13 +77,9 @@ export async function negocioDelPersonal(s: Servicios, telegramId: string, roles
  * así el bot sigue funcionando solo por chat. «modo» dice con qué papel se abre: quien es personal y también cliente
  * del mismo negocio pide como cliente desde «Hacer un pedido» y gestiona desde /catalogo. El backend valida el papel.
  */
-export function botonMiniApp(negocioId: string, modo: 'cliente' | 'personal'): Boton[] {
-  const base = process.env.MINIAPP_URL?.trim();
-  if (!base || !base.startsWith('https://')) return [];
-  const url = new URL(base);
-  url.searchParams.set('negocio', negocioId);
-  url.searchParams.set('modo', modo);
-  return [{ texto: T.abrirMiniApp, accion: 'miniapp', miniApp: url.toString() }];
+export function botonMiniApp(negocioId: string, modo: 'cliente' | 'personal' | 'domiciliario', extra: Record<string, string> = {}, texto: string = T.abrirMiniApp): Boton[] {
+  const url = urlMiniApp({ negocio: negocioId, modo, ...extra });
+  return url ? [{ texto, accion: 'miniapp', miniApp: url }] : [];
 }
 
 /** Texto que sigue al comando: «/tope 3» → «3». */

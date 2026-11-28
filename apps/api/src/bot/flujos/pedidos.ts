@@ -7,7 +7,7 @@ import { Api, Bot } from 'grammy';
 import { Resultado } from '../../comunes/contrato';
 import { formatoPesos } from '../../comunes/util';
 import {
-  Ctx, ESTADOS, SIN_TECLADO, idDe, informar, negocioDelPersonal, pedirConfirmacion, responder, tecladoUbicacion,
+  Ctx, ESTADOS, SIN_TECLADO, botonMiniApp, idDe, informar, negocioDelPersonal, pedirConfirmacion, responder, tecladoUbicacion,
 } from '../ayudantes';
 import { Boton, T } from '../plantillas';
 import { Pasos } from '../pasos';
@@ -254,6 +254,24 @@ export function registrarPedidos(bot: Bot, s: Servicios, pasos: Pasos): void {
   bot.callbackQuery('cD1', (ctx) => enviar(ctx, true));
   bot.callbackQuery('cD0', (ctx) => enviar(ctx, false));
 
+  // SPEC-004 RF-019 (incremento 3): «ver estado», según la opción de cada negocio (DEC-E68, DEC-E100).
+  const verEstado = async (ctx: Ctx) => {
+    const r = await s.pedidos.verEstado(idDe(ctx));
+    if (!r.ok) return responder(ctx, r.mensaje);
+    if (!r.valor.length) return responder(ctx, T.sinPedidos);
+    const partes = r.valor.map((n) => {
+      if (!n.consultaActiva) return `${n.nombreComercial}: la consulta manual de pedidos no está activa en este negocio. Te seguiremos avisando cada cambio.`;
+      const lineas = n.pedidos.map((p) => {
+        const productos = p.productos.map((x) => `${x.cantidad} × ${x.nombre}`).join(', ');
+        return `Pedido ${p.numero}: ${ESTADOS[p.estado] ?? p.estado} · ${formatoPesos(p.total)}${productos ? `\n  ${productos}` : ''}`;
+      });
+      return `${n.nombreComercial}:\n${lineas.join('\n')}`;
+    });
+    await responder(ctx, partes.join('\n\n'));
+  };
+  bot.command('ver_estado', verEstado);
+  pasos.verEstado = verEstado;
+
   bot.command('mis_pedidos', async (ctx) => {
     const pedidos = await s.pedidos.misPedidos(idDe(ctx));
     if (!pedidos.length) return responder(ctx, T.sinPedidos);
@@ -303,6 +321,9 @@ export function registrarPedidos(bot: Bot, s: Servicios, pasos: Pasos): void {
   bot.command('despacho', async (ctx) => {
     const negocioId = await negocioPersonal(idDe(ctx));
     if (!negocioId) return responder(ctx, SIN_NEGOCIO);
+    // RF-058: mapa de los domiciliarios en ruta del negocio (Mini App).
+    const mapa = botonMiniApp(negocioId, 'personal', { vista: 'monitoreo' }, 'Mapa de domiciliarios');
+    if (mapa.length) await responder(ctx, { texto: 'Domiciliarios en ruta, en el mapa:', botones: [mapa] });
     const r = await s.despacho.consolaDespacho(idDe(ctx), negocioId);
     if (!r.ok) return responder(ctx, r.mensaje);
     const equipo = r.valor.domiciliarios.map((d) => {

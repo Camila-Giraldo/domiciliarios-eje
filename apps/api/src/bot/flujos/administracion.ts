@@ -149,6 +149,26 @@ export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): v
   comandoAdmin('tope', (id, negocioId, arg) => s.configuracion.configurarTope(id, negocioId, arg));
   comandoAdmin('minimo', (id, negocioId, arg) => s.configuracion.configurarValorMinimo(id, negocioId, arg.replace(/[$.\s]/g, '')));
 
+  // SPEC-002 RF-022 (incremento 3): «/consulta_estado activar» o «desactivar», con confirmación.
+  bot.command('consulta_estado', async (ctx) => {
+    const negocioId = await negocioAdmin(idDe(ctx));
+    if (!negocioId) return responder(ctx, SIN_NEGOCIO);
+    const arg = argumento(ctx).toLowerCase();
+    const activa = ['activar', 'on', 'si', 'sí'].includes(arg) ? true : ['desactivar', 'off', 'no'].includes(arg) ? false : null;
+    if (activa === null) return responder(ctx, 'Escribe: /consulta_estado activar (o desactivar)');
+    const r = await s.configuracion.configurarConsultaEstado(idDe(ctx), negocioId, activa, { confirmado: false });
+    if (!r.ok && r.error === 'CONFIRMACION_REQUERIDA') return pedirConfirmacion(ctx, r.mensaje, activa ? 'cs1' : 'cs0');
+    await informar(ctx, r);
+  });
+
+  bot.callbackQuery(/^!cs([01])$/, async (ctx) => {
+    const negocioId = await negocioAdmin(idDe(ctx));
+    if (!negocioId) return responder(ctx, SIN_NEGOCIO);
+    const activa = ctx.match[1] === '1';
+    const r = await s.configuracion.configurarConsultaEstado(idDe(ctx), negocioId, activa, { confirmado: true });
+    await informar(ctx, r, activa ? 'Listo: tus clientes pueden consultar el estado con /ver_estado.' : 'Listo: la consulta manual quedó desactivada; tus clientes siguen recibiendo los avisos y el mapa.');
+  });
+
   comandoAdmin('zona_nueva', async (id, negocioId, arg) => {
     const m = arg.match(/^(.+?)\s*,\s*\$?([\d.]+)$/);
     if (!m) return { ok: false, mensaje: 'Escribe: /zona_nueva Nombre del barrio, 5000' };

@@ -8,7 +8,7 @@ import { ConfiguracionServicio } from '../modulos/configuracion/configuracion.co
 import { CatalogoServicio } from '../modulos/catalogo/catalogo.contrato';
 import { PedidosServicio } from '../modulos/pedidos/pedidos.contrato';
 import { DespachoServicio } from '../modulos/despacho/despacho.contrato';
-import { SeguimientoServicio } from '../modulos/seguimiento/seguimiento.contrato';
+import { SIN_UBICACIONES_CHAT, SeguimientoServicio, UbicacionesChat } from '../modulos/seguimiento/seguimiento.contrato';
 import { PrivacidadServicio } from '../modulos/privacidad/privacidad.contrato';
 import { SesionesBot } from './sesiones';
 
@@ -29,14 +29,16 @@ export interface Servicios {
   registro: Registro;
 }
 
-export function armarServicios(prisma: PrismaClient, notificador: Notificador, reloj: Reloj, registro: Registro): Servicios {
+export function armarServicios(
+  prisma: PrismaClient, notificador: Notificador, reloj: Reloj, registro: Registro, ubicaciones: UbicacionesChat = SIN_UBICACIONES_CHAT,
+): Servicios {
   return {
     identidad: new IdentidadServicio(prisma, notificador, reloj, registro),
     configuracion: new ConfiguracionServicio(prisma, notificador, reloj, registro),
     catalogo: new CatalogoServicio(prisma, notificador, registro),
     pedidos: new PedidosServicio(prisma, notificador, reloj, registro),
     despacho: new DespachoServicio(prisma, notificador, reloj, registro),
-    seguimiento: new SeguimientoServicio(prisma, notificador, reloj, registro),
+    seguimiento: new SeguimientoServicio(prisma, notificador, reloj, registro, ubicaciones),
     privacidad: new PrivacidadServicio(prisma, notificador, reloj, registro),
     sesiones: new SesionesBot(prisma, reloj),
     perfil: (telegramId) => perfilDe(prisma, telegramId),

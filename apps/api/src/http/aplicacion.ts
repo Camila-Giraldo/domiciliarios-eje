@@ -6,6 +6,8 @@ import { PrismaClient } from '@prisma/client';
 import { Notificador, Registro, Reloj } from '../comunes/contrato';
 import { RegistroConsola, RelojSistema } from '../comunes/adaptadores';
 import { NotificadorTelegram } from '../comunes/notificador-telegram';
+import { UbicacionesTelegram } from '../comunes/ubicaciones-telegram';
+import { UbicacionesChat } from '../modulos/seguimiento/seguimiento.contrato';
 import { OpcionesBot, crearBot } from '../bot/bot';
 import { armarServicios } from '../bot/servicios';
 import { Entorno, leerEntorno } from './configuracion-entorno';
@@ -31,9 +33,16 @@ export function armarDependencias(o: OpcionesAplicacion = {}): Dependencias {
   // El notificador usa la API del bot; el bot usa los servicios: se enlazan con una referencia diferida.
   let api: NotificadorTelegram | undefined;
   const notificador: Notificador = o.notificador ?? { enviar: (id, p, d) => api!.enviar(id, p, d) };
-  const servicios = armarServicios(prisma, notificador, reloj, registro);
+  let mapas: UbicacionesTelegram | undefined;
+  const ubicaciones: UbicacionesChat = {
+    iniciar: (c, lat, lng) => mapas!.iniciar(c, lat, lng),
+    actualizar: (c, m, lat, lng) => mapas!.actualizar(c, m, lat, lng),
+    detener: (c, m) => mapas!.detener(c, m),
+  };
+  const servicios = armarServicios(prisma, notificador, reloj, registro, ubicaciones);
   const bot = crearBot(entorno.tokenBot, servicios, o.bot);
   api = new NotificadorTelegram(bot.api, registro);
+  mapas = new UbicacionesTelegram(bot.api);
   return { servicios, bot, entorno };
 }
 

@@ -129,6 +129,7 @@ export function crearBot(token: string, s: Servicios, opciones: OpcionesBot = {}
     const paso = sesion.flujo ? pasos.texto.get(sesion.flujo) : undefined;
     if (paso) return paso(ctx, s, sesion, texto);
     if (esCodigoDeAcceso(texto)) return entrarConCodigo(ctx, s, texto);
+    if (/^\s*ver estado\s*$/i.test(texto) && pasos.verEstado) return pasos.verEstado(ctx);
     await responder(ctx, T.generico);
   });
 

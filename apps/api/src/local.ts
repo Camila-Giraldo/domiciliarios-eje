@@ -13,6 +13,7 @@ async function arrancar() {
   setInterval(() => {
     servicios.despacho.expirarAsignacionesVencidas().catch((e) => console.error('cron de cada minuto:', (e as Error).message));
     servicios.privacidad.aplicarDiferidas().catch((e) => console.error('cron de cada minuto:', (e as Error).message));
+    servicios.seguimiento.revisarSenal().catch((e) => console.error('cron de cada minuto:', (e as Error).message));
   }, 60_000);
   setInterval(() => {
     servicios.identidad.expirarSolicitudesVencidas().catch((e) => console.error('cron diario:', (e as Error).message));
@@ -31,6 +32,7 @@ async function arrancar() {
     { command: 'registrar_negocio', description: 'Registrar mi negocio' },
     { command: 'pedir', description: 'Hacer un pedido' },
     { command: 'mis_pedidos', description: 'Mis pedidos en curso' },
+    { command: 'ver_estado', description: 'Estado de mis pedidos' },
     { command: 'servicios', description: 'Mis servicios (domiciliario)' },
     { command: 'privacidad', description: 'Mis datos, consultas y reclamos' },
     { command: 'cancelar', description: 'Cancelar lo que estoy haciendo' },

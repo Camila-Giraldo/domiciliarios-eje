@@ -69,12 +69,29 @@ const AVISOS: Record<string, (datos: Datos) => MensajeBot> = {
   pedido_recibido: (x) => ({ texto: `Recibimos tu pedido ${d(x, 'pedido')} por ${d(x, 'total')}. Te avisaremos cuando el negocio lo confirme.` }),
   pedido_confirmado: (x) => ({ texto: `El negocio confirmó tu pedido ${d(x, 'pedido')} y lo está preparando. Total a pagar: ${d(x, 'total')}.` }),
   pedido_rechazado: (x) => ({ texto: `El negocio no pudo aceptar tu pedido ${d(x, 'pedido')}.` }),
-  pedido_en_camino: (x) => ({ texto: `Tu pedido ${d(x, 'pedido')} va en camino.` }),
+  pedido_en_camino: (x) => {
+    const url = urlMiniApp({ negocio: d(x, 'negocioId'), modo: 'cliente', pedido: d(x, 'pedidoId') });
+    return {
+      texto: `Tu pedido ${d(x, 'pedido')} va en camino.${url ? ' Míralo en el mapa:' : ''}`,
+      botones: url && x.pedidoId ? [[{ texto: 'Ver en el mapa', accion: 'miniapp', miniApp: url }]] : undefined,
+    };
+  },
   pedido_en_camino_personal: (x) => ({ texto: `El pedido ${d(x, 'pedido')} salió en camino.` }),
   pedido_entregado: (x) => ({ texto: `Tu pedido ${d(x, 'pedido')} fue entregado. ¡Gracias!` }),
   pedido_entregado_personal: (x) => ({ texto: `El pedido ${d(x, 'pedido')} fue entregado. Cobro confirmado: ${d(x, 'cobrado')}.` }),
   pedido_con_novedad: (x) => ({ texto: `Novedad en el pedido ${d(x, 'pedido')}: ${d(x, 'novedad')}.` }),
   pedido_con_novedad_cliente: (x) => ({ texto: `Hubo una novedad con la entrega de tu pedido ${d(x, 'pedido')}; el negocio se comunicará contigo.` }),
+  senal_perdida: (x) => {
+    const url = urlMiniApp({ negocio: d(x, 'negocioId'), modo: 'personal', vista: 'monitoreo' });
+    return {
+      texto: `El domiciliario del pedido ${d(x, 'pedido')} dejó de enviar su ubicación (última a las ${d(x, 'hora')}). El pedido sigue en camino.`,
+      botones: url && x.negocioId ? [[{ texto: 'Ver mapa de domiciliarios', accion: 'miniapp', miniApp: url }]] : undefined,
+    };
+  },
+  senal_recuperada: (x) => ({ texto: `Volvió la ubicación del domiciliario del pedido ${d(x, 'pedido')}.` }),
+  reactivar_ubicacion: (x) => ({
+    texto: `No recibimos tu ubicación del pedido ${d(x, 'pedido')} hace 2 minutos. Vuelve a compartir tu ubicación en tiempo real (Adjuntar → Ubicación → Compartir mi ubicación en tiempo real).`,
+  }),
   domiciliario_disponible: () => ({ texto: 'Un domiciliario de tu negocio quedó disponible.' }),
   domiciliario_no_disponible: (x) => ({
     texto: x.liberados && x.liberados !== '0'
@@ -107,6 +124,18 @@ const AVISOS: Record<string, (datos: Datos) => MensajeBot> = {
   tramite_negado: (x) => ({ texto: `Tu reclamo ${d(x, 'codigo')} fue negado. Motivo: ${d(x, 'motivo')}.\n${d(x, 'sic')}` }),
   tramite_desistido: (x) => ({ texto: `Tu reclamo ${d(x, 'codigo')} se cerró por desistimiento: pasaron 2 meses sin que lo completaras.` }),
 };
+
+/**
+ * Dirección HTTPS de la Mini App con sus parámetros (MINIAPP_URL). Sin la variable, o con algún parámetro vacío, no hay
+ * botón: el bot sigue funcionando solo por chat.
+ */
+export function urlMiniApp(parametros: Record<string, string>): string | null {
+  const base = process.env.MINIAPP_URL?.trim();
+  if (!base || !base.startsWith('https://') || Object.values(parametros).some((v) => !v)) return null;
+  const url = new URL(base);
+  for (const [k, v] of Object.entries(parametros)) url.searchParams.set(k, v);
+  return url.toString();
+}
 
 export function aviso(plantilla: string, datos: Datos = {}): MensajeBot | null {
   const f = AVISOS[plantilla];
@@ -173,6 +202,8 @@ export const T = {
   siCobre: 'Sí, cobré',
   ubicacionRecibida: 'Recibí tu ubicación en tiempo real.',
   ubicacionNoEnVivo: 'Para salir con un pedido comparte tu ubicación en tiempo real (Adjuntar → Ubicación → Compartir mi ubicación en tiempo real).',
+  // DEC-E116: aviso obligatorio de Mapbox al usar su API de rutas.
+  avisoRutas: 'Las indicaciones de ruta no reemplazan la información de la vía: respeta siempre las señales y las normas de tránsito.',
 };
 
 export const NOVEDADES: { tipo: 'CLIENTE_AUSENTE' | 'DIRECCION_NO_ENCONTRADA' | 'CLIENTE_RECHAZA' | 'OTRO'; texto: string }[] = [
@@ -192,6 +223,7 @@ export const AYUDA_ADMIN =
   '/horario lun a vie 08:00-20:00 (o «cerrado»; también «todos») · /festivos · /horario_festivo 2026-12-08 10:00-14:00\n' +
   '/pago efectivo Efectivo (efectivo, transferencia o datafono) · /minimo 10000\n' +
   '/datos — dirección, teléfono y nombre del negocio\n' +
+  '/consulta_estado activar o desactivar — «ver estado» para tus clientes\n' +
   '/privacidad — tus datos y los trámites de datos de tus clientes';
 
 export const AYUDA_EMPLEADO =
@@ -206,4 +238,5 @@ export const AYUDA_DUENO =
   'Opciones del dueño de la plataforma:\n/negocios_pendientes — solicitudes de negocio\n/suscripciones — estado de cada negocio\n/festivo 2026-12-08 Inmaculada Concepción\n' +
   '/privacidad — trámites de datos del personal';
 
-export const AYUDA_CLIENTE = 'Opciones del cliente:\n/pedir — hacer un pedido\n/mis_pedidos — pedidos en curso\n/privacidad — tus datos, consultas y reclamos';
+export const AYUDA_CLIENTE =
+  'Opciones del cliente:\n/pedir — hacer un pedido\n/mis_pedidos — pedidos en curso\n/ver_estado — estado de tus pedidos\n/privacidad — tus datos, consultas y reclamos';

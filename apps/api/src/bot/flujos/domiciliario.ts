@@ -3,7 +3,8 @@
  * ubicación en tiempo real, «en camino», «entregado» con cobro y novedades (SPEC-006 REQ-010).
  */
 import { Bot } from 'grammy';
-import { ESTADOS, idDe, informar, pedirConfirmacion, responder } from '../ayudantes';
+import { ESTADOS, botonMiniApp, idDe, informar, mostrarTextoLegal, negocioDelPersonal, pedirConfirmacion, responder } from '../ayudantes';
+import { VERSION_TEXTOS } from '../../comunes/textos-legales';
 import { Boton, NOVEDADES, T } from '../plantillas';
 import { Pasos } from '../pasos';
 import { Servicios } from '../servicios';
@@ -64,9 +65,22 @@ export function registrarDomiciliario(bot: Bot, s: Servicios, pasos: Pasos): voi
 
   bot.callbackQuery(/^(!?)dC:(.+)$/, async (ctx) => {
     const r = await s.seguimiento.iniciarRecorrido(idDe(ctx), ctx.match[2], ctx.match[1] === '!');
+    // AC-070: sin el consentimiento vigente se muestra el texto completo para aceptarlo y luego seguir.
+    if (!r.ok && r.error === 'CONSENTIMIENTO_REQUERIDO') return mostrarTextoLegal(ctx, r.mensaje, `dU:${ctx.match[2]}`);
     if (!r.ok) return responder(ctx, r.mensaje);
     if (r.valor.requiereConfirmacion) return pedirConfirmacion(ctx, '¿Confirmas que sales «en camino» con este pedido?', `dC:${ctx.match[2]}`);
-    await responder(ctx, 'Vas «en camino». Mantén activa tu ubicación en tiempo real hasta entregar.');
+    const negocioId = await negocioDelPersonal(s, idDe(ctx), ['DOMICILIARIO']);
+    await responder(ctx, {
+      texto: `Vas «en camino». Mantén activa tu ubicación en tiempo real hasta entregar.
+${T.avisoRutas}`,
+      botones: negocioId ? [botonMiniApp(negocioId, 'domiciliario', { pedido: ctx.match[2] }, 'Ver ruta en el mapa')] : [],
+    });
+  });
+
+  bot.callbackQuery(/^dU:(.+)$/, async (ctx) => {
+    const r = await s.seguimiento.aceptarConsentimientoUbicacion(idDe(ctx), { leyoTextoCompleto: true, mayorDeEdad: true, aceptaTratamiento: true, versionTexto: VERSION_TEXTOS });
+    if (!r.ok) return responder(ctx, r.mensaje);
+    await pedirConfirmacion(ctx, 'Gracias. ¿Confirmas que sales «en camino» con este pedido?', `dC:${ctx.match[1]}`);
   });
 
   /** Entregado: si la forma de pago se cobra al entregar, primero «cobré» (dQ) y luego la confirmación. */

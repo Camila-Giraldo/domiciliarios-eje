@@ -66,7 +66,9 @@ export class CronControlador {
     const asignacionesExpiradas = await this.d.servicios.despacho.expirarAsignacionesVencidas();
     // SPEC-008 RF-010: supresiones diferidas cuyo pedido ya terminó.
     const supresionesAplicadas = await this.d.servicios.privacidad.aplicarDiferidas();
-    return { asignacionesExpiradas, supresionesAplicadas };
+    // SPEC-006 RF-056: señal de ubicación interrumpida (2 minutos sin ubicación, DEC-E95).
+    const senalesInterrumpidas = await this.d.servicios.seguimiento.revisarSenal();
+    return { asignacionesExpiradas, supresionesAplicadas, senalesInterrumpidas };
   }
 
   /** Vercel Cron diario (envía «Authorization: Bearer <CRON_SECRET>»): solicitudes vencidas a los 7 días (SPEC-001 RF-018). */
@@ -298,6 +300,24 @@ export class MiniAppControlador {
   @HttpCode(200)
   async continuarEnChat(@Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string, @Body() b: PedidoDesdeMiniApp) {
     return responder(await continuarPedidoEnChat(this.s, this.d.bot.api, req.telegramId, negocioId, b));
+  }
+
+  /** SPEC-006 RF-057, AC-059 a AC-061: seguimiento de un pedido (consulta periódica desde la Mini App, ADR-004). */
+  @Get('pedidos/:pedidoId/seguimiento')
+  async seguimiento(@Req() req: PeticionAutenticada, @Param('pedidoId') pedidoId: string) {
+    return responder(await this.s.seguimiento.seguimientoPedido(req.telegramId, pedidoId));
+  }
+
+  /** SPEC-006 RF-061, AC-068: origen y destino para que la Mini App pida la ruta a Mapbox. */
+  @Get('pedidos/:pedidoId/ruta')
+  async ruta(@Req() req: PeticionAutenticada, @Param('pedidoId') pedidoId: string) {
+    return responder(await this.s.seguimiento.rutaDomiciliario(req.telegramId, pedidoId));
+  }
+
+  /** SPEC-006 RF-058, AC-062, AC-063: domiciliarios en ruta del negocio. */
+  @Get('negocios/:negocioId/monitoreo')
+  async monitoreo(@Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string) {
+    return responder(await this.s.seguimiento.monitoreo(req.telegramId, negocioId));
   }
 
   @Get('mis-pedidos')

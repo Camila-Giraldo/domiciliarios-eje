@@ -168,7 +168,7 @@ export class SeguimientoServicio {
       });
       if (!r.count) continue;
       nuevas++;
-      const datos = { pedido: numeroPedido(p.id), hora: u ? enColombia(u.recibidaEn).hora : 'sin registro' };
+      const datos = { pedido: numeroPedido(p.id), hora: u ? enColombia(u.recibidaEn).hora : 'sin registro', negocioId: p.negocioId };
       await this.avisarPersonal(p.negocioId, 'senal_perdida', datos);
       await this.notificador.enviar(p.domiciliarioTelegramId!, 'reactivar_ubicacion', { pedido: datos.pedido });
     }
@@ -299,7 +299,7 @@ export class SeguimientoServicio {
     const cliente = await this.clienteDelPedido(pedido!);
     const datos = { pedido: numeroPedido(pedidoId) };
     // RF-053: el aviso al cliente lleva el pedido para abrir su mapa en la Mini App (DEC-E101).
-    if (cliente) await this.notificador.enviar(cliente, 'pedido_en_camino', { ...datos, pedidoId });
+    if (cliente) await this.notificador.enviar(cliente, 'pedido_en_camino', { ...datos, pedidoId, negocioId: pedido!.negocioId });
     await this.avisarPersonal(pedido!.negocioId, 'pedido_en_camino_personal', datos);
     await this.iniciarMensajesDeUbicacion(pedido!, cliente, ubicacion.lat, ubicacion.lng);
     this.registro.info('pedido en camino', { pedidoId });

@@ -44,6 +44,8 @@ export class Simulador {
         ? { message_id: this.siguienteId++, date: 0, chat, text: (datos as any).text }
         : metodo === 'getFile'
           ? { file_id: (datos as any).file_id, file_unique_id: 'u1', file_path: `photos/${(datos as any).file_id}.jpg` }
+          : metodo === 'sendLocation'
+            ? { message_id: this.siguienteId++, date: 0, chat, location: { latitude: (datos as any).latitude, longitude: (datos as any).longitude } }
           : metodo === 'sendPhoto'
             ? {
               message_id: this.siguienteId++, date: 0, chat, caption: (datos as any).caption,
@@ -92,6 +94,16 @@ export class Simulador {
     await this.update({
       message: this.mensaje(id, { photo: [{ file_id: `${fileId}-chica`, file_unique_id: 'a', width: 90, height: 90 }, { file_id: fileId, file_unique_id: 'b', width: 800, height: 800 }] }),
     });
+  }
+
+  /** Actualización de una ubicación en tiempo real: Telegram la entrega como mensaje editado. */
+  async ubicacionEditada(id: string, lat: number, lng: number): Promise<void> {
+    await this.update({ edited_message: { ...this.mensaje(id, { location: { latitude: lat, longitude: lng, live_period: 900 } }), edit_date: 1 } });
+  }
+
+  /** Llamadas a la Bot API con ese método (p. ej. «sendLocation»), en orden. */
+  metodo(nombre: string): Record<string, any>[] {
+    return this.llamadas.filter((l) => l.metodo === nombre).map((l) => l.datos);
   }
 
   async ubicacion(id: string, lat: number, lng: number, enVivo = false): Promise<void> {

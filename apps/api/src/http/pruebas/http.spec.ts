@@ -75,7 +75,7 @@ describe('http — tareas programadas', () => {
     });
     await request(app.getHttpServer()).post('/api/cron/frequent').expect(401);
     const r = await request(app.getHttpServer()).post('/api/cron/frequent').set('X-Cron-Secret', ENTORNO_PRUEBA.secretoCron).expect(200);
-    expect(r.body).toEqual({ asignacionesExpiradas: 1, supresionesAplicadas: 0 });
+    expect(r.body).toEqual({ asignacionesExpiradas: 1, supresionesAplicadas: 0, senalesInterrumpidas: 0 });
     expect(sim.ultimo(n.admin).texto).toMatch(/no respondió en 3 minutos/);
   });
 
