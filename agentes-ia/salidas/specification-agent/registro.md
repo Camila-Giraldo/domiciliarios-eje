@@ -52,3 +52,4 @@
 - 2026-11-27 20:42 | SPEC-007 | versión 1.2 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-007_v1.2.md | El equipo aprueba la SPEC-007
 - 2026-11-27 20:42 | SPEC-008 | versión 1.1 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-008_v1.1.md | El equipo aprueba la SPEC-008
 - 2026-11-27 20:42 | SPEC-009 | versión 1.1 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-009_v1.1.md | El equipo aprueba la SPEC-009
+- 2026-11-27 20:56 | - | versión - | Sin encabezado de SPEC | gemini-3.7-flash | sin-clasificar\20261127-2056_sin-clasificar.md | priorizar MVP. Arma la sección Requisitos de docs/mvp.md a partir de las 9 SPEC aprobadas adjuntas. Regla del proyecto (

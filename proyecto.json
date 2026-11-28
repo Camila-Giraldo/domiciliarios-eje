@@ -1,11 +1,11 @@
 {
-  "_ayuda": "Domiciliarios Eje (Aplicativo 1, Ingeniería de Software III). El stack es una propuesta preferida por la estudiante; queda pendiente de formalizar en un ARQ con alternativas, matriz y ADR.",
+  "_ayuda": "Domiciliarios Eje (Aplicativo 1, Ingeniería de Software III). Stack aprobado en docs/arquitectura/propuesta-tecnologica.md (ARQ-001 v2.1).",
   "nombre": "Domiciliarios Eje",
   "archivo_contexto": "CONTEXTO_PROYECTO.md",
   "idioma": "español de Colombia",
   "stack": {
     "documento": "docs/arquitectura/propuesta-tecnologica.md",
-    "resumen": "Propuesta preferida, pendiente de ADR: backend TypeScript + NestJS + Prisma + PostgreSQL; bot de Telegram con grammY (conversations y menús) como interfaz principal; ubicación del domiciliario con la ubicación en tiempo real nativa de Telegram; Telegram Mini App en React + Vite para el catálogo y el pedido (DEC-E47) y para el mapa de los domiciliarios con Leaflet y OpenStreetMap, alimentado por SSE desde el backend; pruebas con Jest + Testcontainers, updates simulados de grammY y Playwright para la Mini App; despliegue con HTTPS (webhook y Mini App)."
+    "resumen": "Aprobado (ARQ-001 v2.1, DEC-E97): TypeScript; backend NestJS como monolito modular desplegado como una función de Vercel Hobby; bot de Telegram con grammY por webhook; PostgreSQL en Supabase Free con Prisma y pooler de transacciones; atomicidad con UPDATE condicional (DEC-E64); tareas con cron externo cada minuto y Vercel Cron diario (DEC-E79); Telegram Mini App en React + Vite con Mapbox GL JS y Mapbox Directions; mapa en vivo por consultas periódicas (sin SSE); seguimiento por chat con sendLocation y editMessageLiveLocation; imágenes con file_id de Telegram y Supabase Storage; identidad en la Mini App por initData y token de sesión; pruebas con Jest, Testcontainers, updates simulados de grammY y Playwright."
   },
   "perfiles": [
     "nestjs-prisma",
@@ -50,7 +50,53 @@
     "pruebas_modulo": "npx jest {ruta_pruebas}",
     "senal_no_implementado": "No implementado"
   },
-  "modulos": [],
+  "modulos": [
+    {
+      "nombre": "identidad",
+      "carpeta": "identidad",
+      "construye": "B2"
+    },
+    {
+      "nombre": "configuracion",
+      "carpeta": "configuracion",
+      "construye": "B2"
+    },
+    {
+      "nombre": "catalogo",
+      "carpeta": "catalogo",
+      "construye": "B3"
+    },
+    {
+      "nombre": "pedidos",
+      "carpeta": "pedidos",
+      "construye": "B2"
+    },
+    {
+      "nombre": "despacho",
+      "carpeta": "despacho",
+      "construye": "B2"
+    },
+    {
+      "nombre": "seguimiento",
+      "carpeta": "seguimiento",
+      "construye": "B3"
+    },
+    {
+      "nombre": "privacidad",
+      "carpeta": "privacidad",
+      "construye": "B2"
+    },
+    {
+      "nombre": "pedidos_negocio",
+      "carpeta": "pedidos-negocio",
+      "construye": "B3"
+    },
+    {
+      "nombre": "reportes",
+      "carpeta": "reportes",
+      "construye": "B2"
+    }
+  ],
   "datos_sensibles": [
     "nombre del cliente",
     "teléfono del cliente",

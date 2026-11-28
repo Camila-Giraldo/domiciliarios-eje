@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "actualizado": null,
+  "actualizado": "2026-11-27",
   "mvp": {
-    "estado": "borrador",
+    "estado": "aprobado",
     "ronda": 0,
-    "aprobado_por": null,
-    "hash_specs": null,
+    "aprobado_por": "Camila (2026-11-27)",
+    "hash_specs": "pendiente",
     "archivo": "docs/mvp.md"
   },
   "modulos": {},

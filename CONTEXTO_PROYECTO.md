@@ -260,6 +260,8 @@ Respuestas del profesor (reunión 2026-11-24, registradas 2026-11-27):
 - DEC-E93. Si el teléfono de un pedido registrado por el negocio coincide con el de un cliente registrado en Telegram en ese negocio, ese cliente recibe los avisos y el seguimiento como en un pedido del bot; si no coincide, no recibe nada (amplía DEC-E67).
 - DEC-E94. Un pedido «recogido» sigue su flujo al vencer la suscripción del negocio, igual que uno «en camino» (DEC-E26, DEC-E69). Un pedido «en el local» registrado por el negocio lo cierra el empleado o el administrador pasándolo de «en preparación» a «entregado», o cancelándolo; no usa domiciliario.
 - DEC-E95. La señal de ubicación se considera interrumpida tras 2 minutos sin recibir la ubicación del domiciliario en «en camino»; el umbral se ajusta tras probar con un celular real.
+- DEC-E96. El MVP es el primer incremento que se construye y prueba de punta a punta; los demás requisitos se construyen después en incrementos ordenados y ninguno queda fuera (DEC-E80). Incremento 1: registro del negocio y del personal, configuración y catálogo, pedido del cliente, asignación, «recogido», «en camino» con ubicación y entrega, con las autorizaciones básicas. Mapa y ruta, seguimiento por chat, reportes, privacidad completa y pedidos registrados por el negocio van en incrementos siguientes.
+- DEC-E97. La privacidad completa (SPEC-008) se construye en el incremento 2, antes de cualquier uso con datos reales; luego van mapa y seguimiento (3), pedidos del negocio y suspensión de personal (4) e historial y reportes (5). La propuesta tecnológica (stack de ARQ-001 v2.1 y pruebas con Jest, Testcontainers, grammY simulado y Playwright) queda aprobada.
 - DEC-E81. El servicio es solo para mayores de 18 años, en todos los roles. Cada autorización incluye la declaración «soy mayor de 18 años»; quien no la acepta no puede continuar (Ley 1581 art. 7).
 
 Cambios a decisiones anteriores (2026-11-19, revisión de conflictos):
@@ -323,7 +325,7 @@ Cambios a decisiones anteriores (2026-11-27, respuestas del profesor):
 
 El enunciado no los define. Cualquier agente que los necesite crea una pregunta (`OPEN-Q` en la SPEC o `docs/preguntas/PREG-xxx.md`) y no los resuelve solo.
 
-Resueltos el 2026-11-21 y el 2026-11-27 (ver 3.11, DEC-E01 a DEC-E95): acceso e identidad, vinculación, uso del bot por el cliente, multi-negocio, ciclo de vida y responsables de cada estado, asignación y rechazo, tope de carga, ubicación, quién ve el mapa, notificaciones, cobertura y horario, pago, duplicados, suscripción, reportes y plazo.
+Resueltos el 2026-11-21 y el 2026-11-27 (ver 3.11, DEC-E01 a DEC-E97): acceso e identidad, vinculación, uso del bot por el cliente, multi-negocio, ciclo de vida y responsables de cada estado, asignación y rechazo, tope de carga, ubicación, quién ve el mapa, notificaciones, cobertura y horario, pago, duplicados, suscripción, reportes y plazo.
 
 Siguen abiertos (los resuelve el agente de especificación con preguntas en cada SPEC):
 
