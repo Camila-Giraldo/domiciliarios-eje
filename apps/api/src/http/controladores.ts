@@ -112,6 +112,10 @@ export class AutenticacionControlador {
         throw new HttpException({ error: 'NO_ES_CLIENTE', mensaje: 'Para pedir, entra primero con el enlace de clientes del negocio en el chat del bot.' }, 403);
       }
       elegido = { negocioId: elegido.negocioId, rol: 'CLIENTE' };
+    } else if (elegido && cuerpo?.rol && cuerpo.rol !== elegido.rol) {
+      // Varios papeles en el mismo negocio: se acepta el pedido solo si la persona tiene ese papel activo allí.
+      const tiene = perfil.vinculos.some((v) => v.negocioId === elegido!.negocioId && v.rol === cuerpo.rol);
+      if (tiene) elegido = { negocioId: elegido.negocioId, rol: cuerpo.rol as RolSesion };
     }
     const sesion: SesionMiniApp = {
       sub: usuario.telegramId, usuario_id: perfil.usuarioId, telegram_id: usuario.telegramId,

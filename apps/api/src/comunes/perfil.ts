@@ -1,5 +1,6 @@
 /** Perfil de una cuenta de Telegram: qué papeles tiene y en qué negocios (para el menú del bot y la Mini App). */
 import { PrismaClient, Rol } from '@prisma/client';
+import { PRIORIDAD_ROL } from './acceso';
 
 export interface Perfil {
   usuarioId: string | null;
@@ -42,7 +43,9 @@ export type RolSesion = 'ADMIN' | 'EMPLEADO' | 'DOMICILIARIO' | 'CLIENTE';
 export function contextosDe(perfil: Perfil): { negocioId: string; rol: RolSesion }[] {
   const vistos = new Set<string>();
   const contextos: { negocioId: string; rol: RolSesion }[] = [];
-  for (const v of perfil.vinculos) {
+  // Con varios papeles en el mismo negocio se usa el de más permisos (ADMIN, EMPLEADO, DOMICILIARIO).
+  const ordenados = [...perfil.vinculos].sort((a, b) => PRIORIDAD_ROL.indexOf(a.rol) - PRIORIDAD_ROL.indexOf(b.rol));
+  for (const v of ordenados) {
     if (!vistos.has(v.negocioId)) contextos.push({ negocioId: v.negocioId, rol: v.rol });
     vistos.add(v.negocioId);
   }

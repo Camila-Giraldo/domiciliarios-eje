@@ -23,7 +23,9 @@ export function App() {
       return;
     }
     try {
-      const { sesion, perfil } = await iniciarSesion(datos, negocioId, modoInicial() === 'cliente' ? 'CLIENTE' : undefined);
+      const modo = modoInicial();
+      // Quien tiene varios papeles en el negocio entra con el del botón que tocó (cliente, domiciliario o personal).
+      const { sesion, perfil } = await iniciarSesion(datos, negocioId, modo === 'cliente' ? 'CLIENTE' : modo === 'domiciliario' ? 'DOMICILIARIO' : undefined);
       setEstado({ tipo: 'listo', sesion, perfil });
     } catch (e) {
       setEstado({ tipo: 'error', mensaje: e instanceof ErrorApi ? e.message : 'No se pudo conectar. Revisa tu conexión e intenta de nuevo.' });

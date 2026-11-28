@@ -115,7 +115,7 @@ async function llamar<T>(metodo: string, ruta: string, cuerpo?: unknown): Promis
   return (datos.valor ?? datos) as T;
 }
 
-export async function iniciarSesion(initData: string, negocioId?: string, rol?: 'CLIENTE'): Promise<{ sesion: Sesion; perfil: Perfil }> {
+export async function iniciarSesion(initData: string, negocioId?: string, rol?: 'CLIENTE' | 'DOMICILIARIO'): Promise<{ sesion: Sesion; perfil: Perfil }> {
   const r = await llamar<{ token: string; sesion: Sesion; perfil: Perfil }>('POST', '/api/auth/telegram-miniapp', { initData, negocioId, rol });
   token = r.token;
   return { sesion: r.sesion, perfil: r.perfil };

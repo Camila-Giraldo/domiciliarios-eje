@@ -262,6 +262,26 @@ describe('http — catálogo y pedido desde la Mini App', () => {
     expect((await request(app.getHttpServer()).post(url).set(personal).send({ imagenBase64: pesada, confirmado: true }).expect(422)).body.mensaje).toMatch(/muy pesada/);
   });
 
+  it('con varios papeles en el mismo negocio: entra como administradora por defecto, como domiciliaria si lo pide, y conserva los permisos de administradora', async () => {
+    const ctx = await preparar();
+    const admin = await entorno.prisma.usuario.findUniqueOrThrow({ where: { telegramId: ctx.admin } });
+    // El papel de domiciliario se crea antes que el de administrador: el orden en la base no debe decidir.
+    await entorno.prisma.vinculacionPersonal.updateMany({ where: { usuarioId: admin.id }, data: { creadaEn: new Date('2026-01-02') } });
+    await entorno.prisma.vinculacionPersonal.create({ data: { negocioId: ctx.negocioId, usuarioId: admin.id, rol: 'DOMICILIARIO', disponible: true, creadaEn: new Date('2026-01-01') } });
+    await entorno.prisma.vinculacionPersonal.create({ data: { negocioId: ctx.negocioId, usuarioId: admin.id, rol: 'EMPLEADO', creadaEn: new Date('2026-01-01') } });
+    const login = (rol?: string) =>
+      request(app.getHttpServer()).post('/api/auth/telegram-miniapp').send({ initData: initData(ctx.admin, ahoraS()), negocioId: ctx.negocioId, rol });
+    expect((await login().expect(200)).body.sesion.rol).toBe('ADMIN');
+    expect((await login('DOMICILIARIO').expect(200)).body.sesion.rol).toBe('DOMICILIARIO');
+    expect((await login('EMPLEADO').expect(200)).body.sesion.rol).toBe('EMPLEADO');
+    // Los permisos de administradora siguen vigentes aunque también sea domiciliaria del negocio.
+    expect((await sim.deps.servicios.configuracion.configurarTope(ctx.admin, ctx.negocioId, '4')).ok).toBe(true);
+    expect(await sim.deps.servicios.catalogo.listarCategorias(ctx.admin, ctx.negocioId)).toMatchObject({ ok: true });
+    // Un aviso al personal no llega dos veces a la misma persona por tener dos papeles.
+    await sim.deps.servicios.despacho.cambiarDisponibilidad(ctx.admin, false, true);
+    expect(sim.enviados(ctx.admin).filter((m) => /no disponible/.test(m.texto))).toHaveLength(1);
+  });
+
   it('un token de un negocio no sirve en las rutas de otro (aislamiento por negocio)', async () => {
     const ctx = await preparar();
     const otro = await negocioActivo(entorno.prisma, 'Negocio B', 'Manizales', '900000003');
