@@ -159,7 +159,7 @@ export const AYUDA_ADMIN =
   '/catalogo — productos · /categoria_nueva Nombre · /producto_nuevo\n' +
   '/tope 3 — pedidos simultáneos por domiciliario (1 a 7)\n' +
   '/zona_nueva Barrio, 5000 · /zonas\n' +
-  '/horario lun 08:00-20:00 (o «cerrado») · /festivos · /horario_festivo 2026-12-08 10:00-14:00\n' +
+  '/horario lun a vie 08:00-20:00 (o «cerrado»; también «todos») · /festivos · /horario_festivo 2026-12-08 10:00-14:00\n' +
   '/pago efectivo Efectivo (efectivo, transferencia o datafono) · /minimo 10000\n' +
   '/datos — dirección, teléfono y nombre del negocio';
 

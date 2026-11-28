@@ -165,6 +165,28 @@ describe('bot — configuración por chat (SPEC-002 REQ-003)', () => {
     expect(await entorno.prisma.horarioAtencion.count({ where: { negocioId: n.negocio.id } })).toBe(2);
   });
 
+  it('el horario acepta rangos de días, listas, «todos» y «cerrado»', async () => {
+    const n = await negocioActivo(entorno.prisma);
+    const sim = new Simulador(entorno.prisma);
+    const horarios = async () =>
+      (await entorno.prisma.horarioAtencion.findMany({ where: { negocioId: n.negocio.id }, orderBy: { diaSemana: 'asc' } }))
+        .map((h) => [h.diaSemana, h.cerrado ? 'cerrado' : `${h.apertura}-${h.cierre}`]);
+    await sim.texto(ADMIN, '/horario lun a vie 08:00 - 20:00');
+    expect(sim.ultimo(ADMIN).texto).toBe('Horario guardado para lunes, martes, miércoles, jueves, viernes: de 08:00 a 20:00.');
+    await sim.texto(ADMIN, '/horario sáb y dom 9:00-13:00');
+    expect(await horarios()).toEqual([[0, '09:00-13:00'], [1, '08:00-20:00'], [2, '08:00-20:00'], [3, '08:00-20:00'], [4, '08:00-20:00'], [5, '08:00-20:00'], [6, '09:00-13:00']]);
+    await sim.texto(ADMIN, '/horario dom cerrado');
+    expect(sim.ultimo(ADMIN).texto).toBe('Quedó cerrado: domingo.');
+    await sim.texto(ADMIN, '/horario vie a lun 10:00-22:00');
+    expect((await horarios()).filter(([, h]) => h === '10:00-22:00').map(([d]) => d)).toEqual([0, 1, 5, 6]);
+    await sim.texto(ADMIN, '/horario todos 07:00-21:00');
+    expect((await horarios()).every(([, h]) => h === '07:00-21:00')).toBe(true);
+    await sim.texto(ADMIN, '/horario lunes a feriado 08:00-20:00');
+    expect(sim.ultimo(ADMIN).texto).toMatch(/Escribe, por ejemplo/);
+    await sim.texto(ADMIN, '/horario lun 20:00-08:00');
+    expect(sim.ultimo(ADMIN).texto).toMatch(/único rango/);
+  });
+
   it('un empleado no puede cambiar la configuración', async () => {
     const ctx = await negocioListo();
     const sim = new Simulador(entorno.prisma);

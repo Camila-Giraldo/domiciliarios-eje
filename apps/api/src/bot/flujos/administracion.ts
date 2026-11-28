@@ -5,7 +5,7 @@
 import { Bot } from 'grammy';
 import { formatoPesos } from '../../comunes/util';
 import {
-  DIAS, argumento, idDe, informar, leerHorario, negocioDelPersonal, pedirConfirmacion, responder,
+  NOMBRES_DIAS, argumento, idDe, leerDias, informar, leerHorario, negocioDelPersonal, pedirConfirmacion, responder,
 } from '../ayudantes';
 import { T } from '../plantillas';
 import { Pasos } from '../pasos';
@@ -188,12 +188,22 @@ export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): v
     await informar(ctx, await s.configuracion.desactivarZona(idDe(ctx), negocioId, ctx.match[1]), 'Barrio desactivado: ya no se ofrece a los clientes.');
   });
 
-  comandoAdmin('horario', async (id, negocioId, arg) => {
-    const m = arg.match(/^(\S+)\s+(.+)$/);
-    const dia = m ? DIAS[m[1].toLowerCase().slice(0, 3)] : undefined;
+  // «/horario lun a vie 08:00-20:00», «/horario sab 09:00 - 13:00», «/horario dom cerrado»: un registro por día.
+  bot.command('horario', async (ctx) => {
+    const negocioId = await negocioAdmin(idDe(ctx));
+    if (!negocioId) return responder(ctx, SIN_NEGOCIO);
+    const m = argumento(ctx).match(/^(.+?)\s+(cerrado|\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})$/i);
+    const dias = m ? leerDias(m[1]) : undefined;
     const horario = m ? leerHorario(m[2]) : undefined;
-    if (dia === undefined || horario === undefined) return { ok: false, mensaje: 'Escribe: /horario lun 08:00-20:00 (o /horario dom cerrado)' };
-    return s.configuracion.configurarHorarioDia(id, negocioId, dia, horario);
+    if (!dias || horario === undefined) {
+      return responder(ctx, 'Escribe, por ejemplo:\n/horario lun a vie 08:00-20:00\n/horario sab 09:00-13:00\n/horario dom cerrado\n/horario todos 07:00-21:00');
+    }
+    for (const dia of dias) {
+      const r = await s.configuracion.configurarHorarioDia(idDe(ctx), negocioId, dia, horario);
+      if (!r.ok) return responder(ctx, r.mensaje);
+    }
+    const nombres = dias.map((d) => NOMBRES_DIAS[d]).join(', ');
+    await responder(ctx, horario ? `Horario guardado para ${nombres}: de ${horario.apertura} a ${horario.cierre}.` : `Quedó cerrado: ${nombres}.`);
   });
 
   bot.command('festivos', async (ctx) => {

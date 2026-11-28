@@ -89,7 +89,6 @@ export const ESTADOS: Record<string, string> = {
   RECHAZADO: 'rechazado',
 };
 
-export const DIAS: Record<string, number> = { dom: 0, lun: 1, mar: 2, mie: 3, mié: 3, jue: 4, vie: 5, sab: 6, sáb: 6 };
 
 /** «08:00-20:00» → horario; «cerrado» → null; otro texto → undefined (formato inválido). */
 export function leerHorario(texto: string): { apertura: string; cierre: string } | null | undefined {
@@ -99,4 +98,39 @@ export function leerHorario(texto: string): { apertura: string; cierre: string }
   if (!m) return undefined;
   const dos = (h: string) => (h.length === 4 ? `0${h}` : h);
   return { apertura: dos(m[1]), cierre: dos(m[2]) };
+}
+
+export const NOMBRES_DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+/** Día escrito por la persona («lun», «Lunes», «mié»…) → 0 a 6 (0 = domingo); undefined si no lo reconoce. */
+function leerDia(texto: string): number | undefined {
+  const t = texto.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').slice(0, 3);
+  return ({ dom: 0, lun: 1, mar: 2, mie: 3, jue: 4, vie: 5, sab: 6 } as Record<string, number>)[t];
+}
+
+/**
+ * Días de un comando de horario: «lun», «lun a vie», «lun-vie», «lun, mie y vie», «sab a lun» (cruza el domingo)
+ * o «todos». Devuelve undefined si alguna parte no se entiende.
+ */
+export function leerDias(texto: string): number[] | undefined {
+  const t = texto.trim().toLowerCase();
+  if (['todos', 'todos los dias', 'todos los días', 'toda la semana'].includes(t)) return [1, 2, 3, 4, 5, 6, 0];
+  const dias: number[] = [];
+  for (const parte of t.split(/\s*(?:,|\by\b)\s*/).filter(Boolean)) {
+    const rango = parte.match(/^(\S+)\s*(?:\ba\b|-)\s*(\S+)$/);
+    if (rango) {
+      const desde = leerDia(rango[1]);
+      const hasta = leerDia(rango[2]);
+      if (desde === undefined || hasta === undefined) return undefined;
+      for (let d = desde; ; d = (d + 1) % 7) {
+        dias.push(d);
+        if (d === hasta) break;
+      }
+    } else {
+      const dia = leerDia(parte);
+      if (dia === undefined) return undefined;
+      dias.push(dia);
+    }
+  }
+  return dias.length ? [...new Set(dias)] : undefined;
 }
