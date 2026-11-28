@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-11-27",
+  "actualizado": "2026-11-28",
   "mvp": {
     "estado": "aprobado",
     "ronda": 0,
@@ -14,7 +14,7 @@
       "revision": "APTA_CON_RESERVAS",
       "oraculos": "aprobados",
       "pruebas": "rojas",
-      "implementacion": "pendiente",
+      "implementacion": "verde",
       "humo": "pendiente",
       "spec_id": "SPEC-001",
       "spec_hash": "10b141ac9c76"

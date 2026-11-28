@@ -4,29 +4,29 @@ Formato del skill `matriz-de-trazabilidad`. S2 agrega AC y TC; S3 la ruta de la 
 
 | REQ | SPEC | AC | TC | Prueba (ruta) | RUN | Estado | Notas |
 |---|---|---|---|---|---|---|---|
-| SPEC-001/REQ-001 | SPEC-001 | AC-001 | TC-001 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-002 | TC-002 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-003 | TC-003 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-004 | TC-004 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-005 | TC-005 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-006 | TC-006 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-002 | SPEC-001 | AC-007 | TC-007 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-002 | SPEC-001 | AC-008 | TC-008 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-002 | SPEC-001 | AC-009 | TC-009 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-002 | SPEC-001 | AC-010 | TC-010 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-002 | SPEC-001 | AC-011 | TC-011 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-002 | SPEC-001 | AC-012 | TC-012 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-002 | SPEC-001 | AC-013 | TC-013 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-002 | SPEC-001 | AC-014 | TC-014 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-002 | SPEC-001 | AC-015 | TC-015 | apps/api/src/modulos/identidad/pruebas/concurrencia.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-016 | TC-016 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-017 | TC-017 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-018 | TC-018 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-019 | TC-019 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-020 | TC-020 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-025 | TC-021 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | AC-028 | TC-022 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
-| SPEC-001/REQ-001 | SPEC-001 | reglas críticas | TC-023 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | roja (No implementado) | datos sensibles en mensajes y logs |
+| SPEC-001/REQ-001 | SPEC-001 | AC-001 | TC-001 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-002 | TC-002 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-003 | TC-003 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-004 | TC-004 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-005 | TC-005 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-006 | TC-006 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-002 | SPEC-001 | AC-007 | TC-007 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-002 | SPEC-001 | AC-008 | TC-008 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-002 | SPEC-001 | AC-009 | TC-009 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-002 | SPEC-001 | AC-010 | TC-010 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-002 | SPEC-001 | AC-011 | TC-011 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-002 | SPEC-001 | AC-012 | TC-012 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-002 | SPEC-001 | AC-013 | TC-013 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-002 | SPEC-001 | AC-014 | TC-014 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-002 | SPEC-001 | AC-015 | TC-015 | apps/api/src/modulos/identidad/pruebas/concurrencia.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-016 | TC-016 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-017 | TC-017 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-018 | TC-018 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-019 | TC-019 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-020 | TC-020 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-025 | TC-021 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | AC-028 | TC-022 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-001/REQ-001 | SPEC-001 | reglas críticas | TC-023 | apps/api/src/modulos/identidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) | datos sensibles en mensajes y logs |
 | SPEC-002/REQ-003 | SPEC-002 | AC-001 | TC-024 | apps/api/src/modulos/configuracion/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
 | SPEC-002/REQ-003 | SPEC-002 | AC-002 | TC-025 | apps/api/src/modulos/configuracion/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
 | SPEC-002/REQ-003 | SPEC-002 | AC-003 | TC-026 | apps/api/src/modulos/configuracion/pruebas/integracion.spec.ts |  | roja (No implementado) |  |
