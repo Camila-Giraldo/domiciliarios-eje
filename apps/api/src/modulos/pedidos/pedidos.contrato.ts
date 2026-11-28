@@ -1,9 +1,13 @@
 /**
  * Contrato del módulo pedidos (SPEC-004 v1.3, incremento 1: REQ-006 y REQ-007).
- * Escrito en S3; cada método lanza NoImplementado hasta que lo implementen los agentes B.
+ * El contrato se escribió en S3; la implementación la hizo el asistente sin cambiar firmas ni códigos.
  */
-import { PrismaClient } from '@prisma/client';
-import { NoImplementado, Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
+import { EstadoPedido, PrismaClient } from '@prisma/client';
+import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
+import { esClienteDe, esPersonal, personalDe } from '../../comunes/acceso';
+import { VERSION_TEXTOS, textoClienteNegocio } from '../../comunes/textos-legales';
+import { MINUTO_MS, fallo, formatoPesos, normalizar, ok, okVacio, vacio } from '../../comunes/util';
+import { ConfiguracionServicio } from '../configuracion/configuracion.contrato';
 
 export const ErrorPedidos = {
   AUTORIZACION_REQUERIDA: 'AUTORIZACION_REQUERIDA',
@@ -17,6 +21,7 @@ export const ErrorPedidos = {
   PRODUCTO_NO_DISPONIBLE: 'PRODUCTO_NO_DISPONIBLE',
   BAJO_VALOR_MINIMO: 'BAJO_VALOR_MINIMO',
   PIN_REQUERIDO: 'PIN_REQUERIDO',
+  DATO_OBLIGATORIO: 'DATO_OBLIGATORIO',
   FORMA_PAGO_INVALIDA: 'FORMA_PAGO_INVALIDA',
   SIN_PERMISO: 'SIN_PERMISO',
   ESTADO_NO_PERMITE: 'ESTADO_NO_PERMITE',
@@ -73,37 +78,152 @@ export interface OpcionesEnvio {
   confirmaDuplicado?: boolean;
 }
 
+/** Estados desde los que el cliente o el personal aún pueden cancelar (RF-013, DEC-E94: desde «recogido» ya no). */
+const CANCELABLES: EstadoPedido[] = ['RECIBIDO', 'EN_PREPARACION', 'LISTO_PARA_RECOGER'];
+/** Ventana de posible duplicado: 5 minutos inclusive (RF-016, AC-012, AC-026). */
+const VENTANA_DUPLICADO_MS = 5 * MINUTO_MS;
+
 export class PedidosServicio {
+  private readonly configuracion: ConfiguracionServicio;
+
   constructor(
     protected readonly prisma: PrismaClient,
     protected readonly notificador: Notificador,
     protected readonly reloj: Reloj,
     protected readonly registro: Registro,
-  ) {}
+  ) {
+    this.configuracion = new ConfiguracionServicio(prisma, notificador, reloj, registro);
+  }
+
+  private async accesoClientes(codigoAcceso: string) {
+    const acceso = await this.prisma.accesoNegocio.findUnique({ where: { codigo: (codigoAcceso ?? '').trim() } });
+    return acceso && acceso.tipo === 'CLIENTE' ? acceso : null;
+  }
 
   /** RF-001, RF-002, AC-001, AC-005: al entrar por el acceso de clientes; indica si debe aceptar la autorización de ese negocio. */
   async ingresarComoCliente(telegramId: string, codigoAcceso: string): Promise<Resultado<{ negocioId: string; requiereRegistro: boolean }>> {
-    throw new NoImplementado('PedidosServicio.ingresarComoCliente');
+    const acceso = await this.accesoClientes(codigoAcceso);
+    if (!acceso) return fallo(ErrorPedidos.ACCESO_INVALIDO, 'Ese enlace o código no corresponde a ningún negocio.');
+    const requiereRegistro = !(await esClienteDe(this.prisma, telegramId, acceso.negocioId));
+    return ok({ negocioId: acceso.negocioId, requiereRegistro });
   }
 
   /** RF-002, BR-009, AC-001: texto completo de la autorización del cliente para ese negocio. */
   async textoAutorizacionCliente(negocioId: string): Promise<{ version: string; texto: string }> {
-    throw new NoImplementado('PedidosServicio.textoAutorizacionCliente');
+    const negocio = await this.prisma.negocio.findUniqueOrThrow({ where: { id: negocioId } });
+    return { version: VERSION_TEXTOS, texto: textoClienteNegocio(negocio.nombreComercial, negocio.correoHabeasData) };
   }
 
   /** RF-002, RF-003, AC-002 a AC-005. */
   async registrarCliente(cmd: RegistroClienteCmd): Promise<Resultado<{ negocioId: string }>> {
-    throw new NoImplementado('PedidosServicio.registrarCliente');
+    const acceso = await this.accesoClientes(cmd.codigoAcceso);
+    if (!acceso) return fallo(ErrorPedidos.ACCESO_INVALIDO, 'Ese enlace o código no corresponde a ningún negocio.');
+    const a = cmd.autorizacion;
+    if (!a.mayorDeEdad) return fallo(ErrorPedidos.MAYORIA_EDAD_REQUERIDA, 'El servicio es solo para mayores de 18 años.');
+    if (!a.leyoTextoCompleto || !a.aceptaTratamiento || a.versionTexto !== VERSION_TEXTOS) {
+      return fallo(ErrorPedidos.AUTORIZACION_REQUERIDA, 'Para pedir debes leer y aceptar la autorización de tratamiento de datos.');
+    }
+    if (!cmd.contacto.viaBotonNativo || cmd.contacto.telegramIdDelContacto !== cmd.telegramId || vacio(cmd.contacto.telefono)) {
+      return fallo(ErrorPedidos.CONTACTO_NO_NATIVO, 'Comparte tu número con el botón «Compartir mi teléfono» de Telegram; no se acepta escrito a mano.');
+    }
+    const ahora = this.reloj.ahora();
+    const negocioId = acceso.negocioId;
+    await this.prisma.$transaction(async (tx) => {
+      const usuario = await tx.usuario.upsert({
+        where: { telegramId: cmd.telegramId },
+        update: { nombreCuenta: cmd.nombreCuenta, telefonoVerificado: cmd.contacto.telefono },
+        create: { telegramId: cmd.telegramId, nombreCuenta: cmd.nombreCuenta, telefonoVerificado: cmd.contacto.telefono },
+      });
+      await tx.autorizacionDatos.create({
+        data: {
+          usuarioId: usuario.id, negocioId, tipo: 'CLIENTE_NEGOCIO', version: a.versionTexto,
+          lecturaPreviaConfirmada: true, mayorEdadConfirmada: true, fechaAceptacion: ahora,
+        },
+      });
+      await tx.clienteNegocio.upsert({
+        where: { negocioId_usuarioId: { negocioId, usuarioId: usuario.id } },
+        update: { telefonoVerificado: cmd.contacto.telefono, ultimaActividadEn: ahora },
+        create: { negocioId, usuarioId: usuario.id, telefonoVerificado: cmd.contacto.telefono, creadoEn: ahora, ultimaActividadEn: ahora },
+      });
+    });
+    this.registro.info('cliente registrado en negocio', { negocioId });
+    return ok({ negocioId });
   }
 
   /** RF-006, RF-007, AC-006, AC-007, AC-028: valida suscripción y horario al iniciar. */
   async iniciarPedido(clienteTelegramId: string, negocioId: string): Promise<Resultado> {
-    throw new NoImplementado('PedidosServicio.iniciarPedido');
+    if (!(await esClienteDe(this.prisma, clienteTelegramId, negocioId))) {
+      return fallo(ErrorPedidos.NO_ES_CLIENTE, 'Primero ingresa con el enlace o el código del negocio y acepta su autorización.');
+    }
+    if (!(await this.configuracion.admitePedidos(negocioId))) {
+      return fallo(ErrorPedidos.SUSCRIPCION_VENCIDA, 'Este negocio no está recibiendo pedidos en este momento.');
+    }
+    const apertura = await this.configuracion.consultarApertura(negocioId, this.reloj.ahora());
+    if (!apertura.abierto) {
+      const horario = apertura.horario ? `Hoy atiende de ${apertura.horario.apertura} a ${apertura.horario.cierre}.` : 'Hoy no atiende.';
+      return fallo(ErrorPedidos.NEGOCIO_CERRADO, `El negocio está cerrado. ${horario}`);
+    }
+    return okVacio();
+  }
+
+  /** Suma los productos del carrito; falla si alguno no está activo en el negocio (AC-019). */
+  private async subtotal(negocioId: string, items: ItemCarrito[]) {
+    if (!items?.length || items.some((i) => !Number.isInteger(i.cantidad) || i.cantidad < 1)) {
+      return { error: fallo(ErrorPedidos.PRODUCTO_NO_DISPONIBLE, 'Agrega al menos un producto con una cantidad válida.') };
+    }
+    const productos = await this.prisma.producto.findMany({ where: { negocioId, id: { in: items.map((i) => i.productoId) } } });
+    const porId = new Map(productos.map((p) => [p.id, p]));
+    const lineas = [];
+    for (const i of items) {
+      const p = porId.get(i.productoId);
+      if (!p || p.estado !== 'ACTIVO') {
+        return { error: fallo(ErrorPedidos.PRODUCTO_NO_DISPONIBLE, `${p ? p.nombre : 'Un producto'} ya no está disponible; quítalo del pedido para continuar.`) };
+      }
+      lineas.push({ producto: p, cantidad: i.cantidad });
+    }
+    return { lineas, subtotal: lineas.reduce((s, l) => s + l.producto.precio * l.cantidad, 0) };
+  }
+
+  private async zonaActiva(negocioId: string, zonaId: string) {
+    return this.prisma.zonaCobertura.findFirst({ where: { id: zonaId, negocioId, activa: true } });
   }
 
   /** RF-004, RF-005, RF-008, AC-008, AC-009. */
   async cotizar(clienteTelegramId: string, negocioId: string, items: ItemCarrito[], zonaId: string): Promise<Resultado<Cotizacion>> {
-    throw new NoImplementado('PedidosServicio.cotizar');
+    if (!(await esClienteDe(this.prisma, clienteTelegramId, negocioId))) {
+      return fallo(ErrorPedidos.NO_ES_CLIENTE, 'Primero ingresa con el enlace o el código del negocio y acepta su autorización.');
+    }
+    const zona = await this.zonaActiva(negocioId, zonaId);
+    if (!zona) return fallo(ErrorPedidos.SIN_COBERTURA, 'El negocio no hace domicilios a ese barrio.');
+    const suma = await this.subtotal(negocioId, items);
+    if (suma.error) return suma.error;
+    return ok({ subtotal: suma.subtotal, tarifa: zona.tarifaDomicilio, total: suma.subtotal + zona.tarifaDomicilio });
+  }
+
+  /** Firma comparable del carrito: mismos productos y cantidades, sin importar el orden. */
+  private firma(items: { productoId: string; cantidad: number }[]): string {
+    const total = new Map<string, number>();
+    for (const i of items) total.set(i.productoId, (total.get(i.productoId) ?? 0) + i.cantidad);
+    return [...total.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, c]) => `${id}:${c}`).join('|');
+  }
+
+  /** RF-016, AC-012, AC-026: pedido igual del mismo cliente en los últimos 5 minutos (inclusive). */
+  private async hayDuplicado(clienteTelegramId: string, negocioId: string, borrador: BorradorPedido, ahora: Date): Promise<boolean> {
+    const recientes = await this.prisma.pedido.findMany({
+      where: {
+        negocioId, clienteTelegramId, zonaId: borrador.zonaId,
+        creadoEn: { gte: new Date(ahora.getTime() - VENTANA_DUPLICADO_MS) },
+        estado: { notIn: ['CANCELADO', 'RECHAZADO'] },
+      },
+    });
+    const firma = this.firma(borrador.items);
+    const direccion = normalizar(borrador.direccion);
+    for (const p of recientes) {
+      if (normalizar(p.direccionEntrega ?? '') !== direccion) continue;
+      const detalles = await this.prisma.detallePedido.findMany({ where: { pedidoId: p.id } });
+      if (this.firma(detalles) === firma) return true;
+    }
+    return false;
   }
 
   /** RF-009, RF-010, RF-016 a RF-018, AC-010 a AC-013, AC-019 a AC-021, AC-024, AC-026, AC-027. */
@@ -113,21 +233,148 @@ export class PedidosServicio {
     borrador: BorradorPedido,
     opciones: OpcionesEnvio,
   ): Promise<Resultado<RespuestaEnvio>> {
-    throw new NoImplementado('PedidosServicio.enviarPedido');
+    const inicio = await this.iniciarPedido(clienteTelegramId, negocioId);
+    if (!inicio.ok) return inicio;
+    if (vacio(borrador.direccion)) return fallo(ErrorPedidos.DATO_OBLIGATORIO, 'Escribe la dirección de entrega.');
+    if (!borrador.pin || !Number.isFinite(borrador.pin.lat) || !Number.isFinite(borrador.pin.lng)) {
+      return fallo(ErrorPedidos.PIN_REQUERIDO, 'Comparte el punto de entrega con el botón de ubicación de Telegram.');
+    }
+    const cotizacion = await this.cotizar(clienteTelegramId, negocioId, borrador.items, borrador.zonaId);
+    if (!cotizacion.ok) return cotizacion;
+    const minimo = await this.configuracion.valorMinimoVigente(negocioId);
+    if (cotizacion.valor.subtotal < minimo) {
+      return fallo(ErrorPedidos.BAJO_VALOR_MINIMO, `El pedido mínimo es ${formatoPesos(minimo)} en productos (sin contar el domicilio).`);
+    }
+    const forma = await this.prisma.formaPagoNegocio.findFirst({ where: { id: borrador.formaPagoId, negocioId, activa: true } });
+    if (!forma) return fallo(ErrorPedidos.FORMA_PAGO_INVALIDA, 'Elige una de las formas de pago del negocio.');
+    if (!opciones.confirmado) return ok({ tipo: 'REQUIERE_CONFIRMACION' as const, resumen: cotizacion.valor });
+
+    const ahora = this.reloj.ahora();
+    if (opciones.confirmaDuplicado !== true && (await this.hayDuplicado(clienteTelegramId, negocioId, borrador, ahora))) {
+      return ok(opciones.confirmaDuplicado === false ? { tipo: 'DESCARTADO' as const } : { tipo: 'POSIBLE_DUPLICADO' as const });
+    }
+    const suma = await this.subtotal(negocioId, borrador.items);
+    if (suma.error) return suma.error;
+    const { subtotal, tarifa, total } = cotizacion.valor;
+    const pedido = await this.prisma.$transaction(async (tx) => {
+      const p = await tx.pedido.create({
+        data: {
+          negocioId, estado: 'RECIBIDO', clienteTelegramId, zonaId: borrador.zonaId, tarifaDomicilio: tarifa,
+          subtotalProductos: subtotal, total, direccionEntrega: borrador.direccion.trim(), referencias: borrador.referencias?.trim() || null,
+          puntoEntregaLat: borrador.pin!.lat, puntoEntregaLng: borrador.pin!.lng, formaPagoId: forma.id, origen: 'BOT_CLIENTE', creadoEn: ahora,
+        },
+      });
+      for (const l of suma.lineas!) {
+        await tx.detallePedido.create({
+          data: { pedidoId: p.id, productoId: l.producto.id, nombreSnapshot: l.producto.nombre, precioSnapshot: l.producto.precio, cantidad: l.cantidad },
+        });
+      }
+      await tx.trazabilidadEstadoPedido.create({
+        data: { pedidoId: p.id, estadoAnterior: null, estadoNuevo: 'RECIBIDO', actorTelegramId: clienteTelegramId, fechaHora: ahora },
+      });
+      const usuario = await tx.usuario.findUniqueOrThrow({ where: { telegramId: clienteTelegramId } });
+      await tx.clienteNegocio.update({ where: { negocioId_usuarioId: { negocioId, usuarioId: usuario.id } }, data: { ultimaActividadEn: ahora } });
+      return p;
+    });
+    // AC-024: al personal solo el número del pedido y el total; nunca teléfono, dirección ni nombre del cliente.
+    for (const destino of await personalDe(this.prisma, negocioId, ['ADMIN', 'EMPLEADO'])) {
+      await this.notificador.enviar(destino, 'pedido_nuevo', { pedido: numeroPedido(pedido.id), total: formatoPesos(total) });
+    }
+    await this.notificador.enviar(clienteTelegramId, 'pedido_recibido', { pedido: numeroPedido(pedido.id), total: formatoPesos(total) });
+    this.registro.info('pedido creado', { pedidoId: pedido.id, negocioId });
+    return ok({ tipo: 'CREADO' as const, pedidoId: pedido.id });
+  }
+
+  /** Cambia el estado solo si sigue en uno de los permitidos (DEC-E64) y deja la trazabilidad. */
+  private async transicion(
+    pedidoId: string,
+    desde: EstadoPedido[],
+    hacia: EstadoPedido,
+    actorTelegramId: string,
+    extra: { motivoCancelacion?: string; canceladoPor?: string } = {},
+  ): Promise<boolean> {
+    const ahora = this.reloj.ahora();
+    return this.prisma.$transaction(async (tx) => {
+      const actual = await tx.pedido.findUniqueOrThrow({ where: { id: pedidoId } });
+      const r = await tx.pedido.updateMany({ where: { id: pedidoId, estado: { in: desde } }, data: { estado: hacia, ...extra } });
+      if (!r.count) return false;
+      await tx.trazabilidadEstadoPedido.create({
+        data: { pedidoId, estadoAnterior: actual.estado, estadoNuevo: hacia, actorTelegramId, motivo: extra.motivoCancelacion ?? null, fechaHora: ahora },
+      });
+      return true;
+    });
+  }
+
+  private async pedidoYPermisoPersonal(actorTelegramId: string, pedidoId: string) {
+    const pedido = await this.prisma.pedido.findUnique({ where: { id: pedidoId } });
+    if (!pedido) return { error: fallo(ErrorPedidos.NO_ENCONTRADO, 'El pedido no existe.') };
+    if (!(await esPersonal(this.prisma, actorTelegramId, pedido.negocioId, ['ADMIN', 'EMPLEADO']))) {
+      return { error: fallo(ErrorPedidos.SIN_PERMISO, 'Solo el administrador o un empleado del negocio puede hacerlo.') };
+    }
+    return { pedido };
   }
 
   /** RF-011, AC-014, AC-016. */
   async confirmarPedido(actorTelegramId: string, pedidoId: string, confirmado: boolean): Promise<Resultado> {
-    throw new NoImplementado('PedidosServicio.confirmarPedido');
+    const { pedido, error } = await this.pedidoYPermisoPersonal(actorTelegramId, pedidoId);
+    if (error) return error;
+    if (!confirmado) return fallo(ErrorPedidos.CONFIRMACION_REQUERIDA, '¿Confirmas que el negocio acepta este pedido?');
+    if (!(await this.transicion(pedidoId, ['RECIBIDO'], 'EN_PREPARACION', actorTelegramId))) {
+      return fallo(ErrorPedidos.ESTADO_NO_PERMITE, 'El pedido ya no está «recibido».');
+    }
+    if (pedido!.clienteTelegramId) {
+      await this.notificador.enviar(pedido!.clienteTelegramId, 'pedido_confirmado', { pedido: numeroPedido(pedidoId), total: formatoPesos(pedido!.total) });
+    }
+    this.registro.info('pedido confirmado', { pedidoId });
+    return okVacio();
   }
 
   /** RF-012, AC-015, AC-016. */
   async rechazarPedido(actorTelegramId: string, pedidoId: string, confirmado: boolean): Promise<Resultado> {
-    throw new NoImplementado('PedidosServicio.rechazarPedido');
+    const { pedido, error } = await this.pedidoYPermisoPersonal(actorTelegramId, pedidoId);
+    if (error) return error;
+    if (!confirmado) return fallo(ErrorPedidos.CONFIRMACION_REQUERIDA, '¿Confirmas rechazar este pedido?');
+    if (!(await this.transicion(pedidoId, ['RECIBIDO'], 'RECHAZADO', actorTelegramId))) {
+      return fallo(ErrorPedidos.ESTADO_NO_PERMITE, 'El pedido ya no está «recibido».');
+    }
+    if (pedido!.clienteTelegramId) await this.notificador.enviar(pedido!.clienteTelegramId, 'pedido_rechazado', { pedido: numeroPedido(pedidoId) });
+    this.registro.info('pedido rechazado', { pedidoId });
+    return okVacio();
   }
 
   /** RF-013 a RF-015, AC-016 a AC-018: cliente o personal, hasta antes de «recogido». */
   async cancelarPedido(actorTelegramId: string, pedidoId: string, confirmado: boolean): Promise<Resultado> {
-    throw new NoImplementado('PedidosServicio.cancelarPedido');
+    const pedido = await this.prisma.pedido.findUnique({ where: { id: pedidoId } });
+    if (!pedido) return fallo(ErrorPedidos.NO_ENCONTRADO, 'El pedido no existe.');
+    const esSuCliente = !!pedido.clienteTelegramId && pedido.clienteTelegramId === actorTelegramId;
+    const esDelPersonal = await esPersonal(this.prisma, actorTelegramId, pedido.negocioId, ['ADMIN', 'EMPLEADO']);
+    if (!esSuCliente && !esDelPersonal) return fallo(ErrorPedidos.SIN_PERMISO, 'Solo el cliente del pedido o el personal del negocio puede cancelarlo.');
+    if (!CANCELABLES.includes(pedido.estado)) {
+      return fallo(ErrorPedidos.ESTADO_NO_PERMITE, 'El pedido ya fue recogido por el domiciliario; no se puede cancelar.');
+    }
+    if (!confirmado) return fallo(ErrorPedidos.CONFIRMACION_REQUERIDA, '¿Confirmas cancelar este pedido?');
+    const motivo = esSuCliente ? 'cancelado por el cliente' : 'cancelado por el negocio';
+    if (!(await this.transicion(pedidoId, CANCELABLES, 'CANCELADO', actorTelegramId, { motivoCancelacion: motivo, canceladoPor: actorTelegramId }))) {
+      return fallo(ErrorPedidos.ESTADO_NO_PERMITE, 'El pedido ya fue recogido por el domiciliario; no se puede cancelar.');
+    }
+    // Despacho AC-012: se liberan las asignaciones y se avisa al domiciliario.
+    const asignaciones = await this.prisma.asignacion.findMany({ where: { pedidoId, estado: { in: ['PENDIENTE', 'ACEPTADA'] } } });
+    await this.prisma.asignacion.updateMany({
+      where: { pedidoId, estado: { in: ['PENDIENTE', 'ACEPTADA'] } },
+      data: { estado: 'LIBERADA', motivoLiberacion: 'pedido cancelado', respondidaEn: this.reloj.ahora() },
+    });
+    const datos = { pedido: numeroPedido(pedidoId), motivo };
+    for (const d of new Set(asignaciones.map((a) => a.domiciliarioTelegramId))) await this.notificador.enviar(d, 'servicio_cancelado', datos);
+    for (const destino of await personalDe(this.prisma, pedido.negocioId, ['ADMIN', 'EMPLEADO'])) {
+      if (destino !== actorTelegramId) await this.notificador.enviar(destino, 'pedido_cancelado', datos);
+    }
+    if (pedido.clienteTelegramId && !esSuCliente) await this.notificador.enviar(pedido.clienteTelegramId, 'pedido_cancelado', datos);
+    this.registro.info('pedido cancelado', { pedidoId });
+    return okVacio();
   }
+}
+
+/** Número corto del pedido para los avisos (los 6 primeros caracteres del identificador). */
+function numeroPedido(pedidoId: string): string {
+  return pedidoId.slice(0, 6).toUpperCase();
 }

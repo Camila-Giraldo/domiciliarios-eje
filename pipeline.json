@@ -44,7 +44,7 @@
       "revision": "APTA",
       "oraculos": "aprobados",
       "pruebas": "rojas",
-      "implementacion": "pendiente",
+      "implementacion": "verde",
       "humo": "pendiente",
       "spec_id": "SPEC-004",
       "spec_hash": "80e4a9b6b9b2"
