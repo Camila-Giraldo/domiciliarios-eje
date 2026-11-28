@@ -75,9 +75,10 @@ export async function levantarBase(): Promise<Entorno> {
 }
 
 export async function limpiar(prisma: PrismaClient): Promise<void> {
-  await prisma.$executeRawUnsafe(
-    'TRUNCATE "EventoAuditoria","SolicitudVinculacion","VinculacionPersonal","AccesoNegocio","Negocio","SolicitudRegistroNegocio","AutorizacionDatos","Usuario" CASCADE',
+  const tablas: { tablename: string }[] = await prisma.$queryRawUnsafe(
+    "SELECT tablename FROM pg_tables WHERE schemaname = 'public'",
   );
+  await prisma.$executeRawUnsafe(`TRUNCATE ${tablas.map((t) => `"${t.tablename}"`).join(',')} CASCADE`);
   await prisma.usuario.create({ data: { ...DUENO, esDuenoPlataforma: true } });
 }
 

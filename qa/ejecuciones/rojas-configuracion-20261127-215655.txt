@@ -1,0 +1,465 @@
+$ npx jest src/modulos/configuracion/pruebas
+código 1
+
+FAIL src/modulos/configuracion/pruebas/integracion.spec.ts (13.234 s)
+  configuracion — datos, accesos y permisos (REQ-003)
+    × AC-001 / TC-024: el administrador actualiza nombre, dirección y teléfono y se guardan (196 ms)
+    × AC-002 / TC-025: el administrador de A no modifica la configuración ni las zonas de B (179 ms)
+    × AC-003 / TC-026: empleado y domiciliario no pueden cambiar la configuración (163 ms)
+    × AC-004 / TC-027: el administrador recibe por separado el acceso de clientes y el de personal (155 ms)
+    × AC-022 / TC-045: no guarda datos comerciales sin dirección o sin teléfono (140 ms)
+  configuracion — tope de domiciliarios (REQ-003)
+    × AC-005 / TC-028: guarda un tope entero entre 1 y 7 (139 ms)
+    × AC-006 / TC-029: rechaza tope menor a 1, mayor a 7 o texto (156 ms)
+    × AC-017 / TC-040: sin tope configurado se aplica 3 (157 ms)
+    × AC-029 / TC-050: rechaza 0 y 8; guarda 1 y 7 (143 ms)
+  configuracion — zonas y tarifas (REQ-003)
+    × AC-007 / TC-030: registra un barrio único con tarifa válida como activo (141 ms)
+    × AC-008 / TC-031: rechaza un barrio con el mismo nombre en el negocio (152 ms)
+    × AC-009 / TC-032: la nueva tarifa aplica a pedidos futuros y no cambia los anteriores (146 ms)
+    × AC-010 / TC-033: un barrio inactivo no se ofrece para cotizar y su registro se conserva (146 ms)
+    × AC-028 / TC-049: rechaza $50.001 y valores negativos; guarda $50.000 exactos (141 ms)
+  configuracion — horarios y festivos (REQ-003)
+    × AC-018 / TC-041: fuera del horario del día el negocio está cerrado (126 ms)
+    × AC-025 / TC-046: el dueño agrega un festivo que ven los negocios; un administrador no puede (129 ms)
+    × AC-026 / TC-047: el festivo con horario propio 10:00 a 14:00 está cerrado a las 15:00 y muestra ese horario (130 ms)
+    × AC-027 / TC-048: el festivo marcado como cerrado está cerrado a cualquier hora (129 ms)
+  configuracion — formas de pago y valor mínimo (REQ-003)
+    × AC-019 / TC-042: registra la forma de pago con su tipo, marca el cobro al entregar y el cliente solo ve las activas (137 ms)
+    × AC-020 / TC-043: guarda un valor mínimo entero mayor o igual a $0 (135 ms)
+    × AC-021 / TC-044: rechaza un valor mínimo negativo o texto y conserva el anterior (130 ms)
+  configuracion — suscripción (REQ-004)
+    × AC-011 / TC-034: el dueño ve nombre y estado de suscripción, sin pedidos, clientes ni repartidores (119 ms)
+    × AC-012 / TC-035: antes de vencer muestra el número exacto de pedidos a cancelar (143 ms)
+    × AC-013 / TC-036: al confirmar, vence, cancela los no despachados con motivo y responsable, bloquea pedidos y notifica (130 ms)
+    × AC-014 / TC-037: los pedidos «recogido» y «en camino» siguen su curso al vencer (137 ms)
+    × AC-015 / TC-038: reactivar deja la suscripción al día y vuelve a admitir pedidos (121 ms)
+    × AC-016 / TC-039: administrador y empleado no pueden cambiar la suscripción (131 ms)
+  configuracion — reglas críticas
+    × Reglas críticas / TC-051: ningún mensaje a terceros ni log expone teléfonos ni Telegram ID (136 ms)
+
+  ● configuracion — datos, accesos y permisos (REQ-003) › AC-001 / TC-024: el administrador actualiza nombre, dirección y teléfono y se guardan
+
+    NoImplementado: No implementado: ConfiguracionServicio.actualizarDatosComerciales
+
+    [0m [90m 57 |[39m   [90m/** RF-001, AC-001, AC-002, AC-003, AC-022. */[39m
+     [90m 58 |[39m   [36masync[39m actualizarDatosComerciales(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m datos[33m:[39m [33mDatosComerciales[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 59 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.actualizarDatosComerciales'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 60 |[39m   }
+     [90m 61 |[39m
+     [90m 62 |[39m   [90m/** RF-003, RF-004, AC-004: accesos de clientes para cualquier administrador; el de personal solo para el administrador. */[39m[0m
+
+      at ConfiguracionServicio.actualizarDatosComerciales (modulos/configuracion/configuracion.contrato.ts:59:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:42:30)
+
+  ● configuracion — datos, accesos y permisos (REQ-003) › AC-002 / TC-025: el administrador de A no modifica la configuración ni las zonas de B
+
+    NoImplementado: No implementado: ConfiguracionServicio.actualizarDatosComerciales
+
+    [0m [90m 57 |[39m   [90m/** RF-001, AC-001, AC-002, AC-003, AC-022. */[39m
+     [90m 58 |[39m   [36masync[39m actualizarDatosComerciales(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m datos[33m:[39m [33mDatosComerciales[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 59 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.actualizarDatosComerciales'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 60 |[39m   }
+     [90m 61 |[39m
+     [90m 62 |[39m   [90m/** RF-003, RF-004, AC-004: accesos de clientes para cualquier administrador; el de personal solo para el administrador. */[39m[0m
+
+      at ConfiguracionServicio.actualizarDatosComerciales (modulos/configuracion/configuracion.contrato.ts:59:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:55:34)
+
+  ● configuracion — datos, accesos y permisos (REQ-003) › AC-003 / TC-026: empleado y domiciliario no pueden cambiar la configuración
+
+    NoImplementado: No implementado: ConfiguracionServicio.configurarTope
+
+    [0m [90m 70 |[39m   [90m/** RF-005 a RF-008, AC-005, AC-006, AC-029. El valor llega como texto, tal como lo escribe el administrador. */[39m
+     [90m 71 |[39m   [36masync[39m configurarTope(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m valor[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 72 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.configurarTope'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 73 |[39m   }
+     [90m 74 |[39m
+     [90m 75 |[39m   [90m/** RF-006, AC-017: tope vigente (3 si el negocio no lo ha configurado). */[39m[0m
+
+      at ConfiguracionServicio.configurarTope (modulos/configuracion/configuracion.contrato.ts:72:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:71:29)
+
+  ● configuracion — datos, accesos y permisos (REQ-003) › AC-004 / TC-027: el administrador recibe por separado el acceso de clientes y el de personal
+
+    NoImplementado: No implementado: ConfiguracionServicio.consultarAccesos
+
+    [0m [90m 65 |[39m     negocioId[33m:[39m string[33m,[39m
+     [90m 66 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ clientes[33m:[39m [33mAccesoPublico[39m[33m;[39m personal[33m?[39m[33m:[39m [33mAccesoPublico[39m }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 67 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.consultarAccesos'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 68 |[39m   }
+     [90m 69 |[39m
+     [90m 70 |[39m   [90m/** RF-005 a RF-008, AC-005, AC-006, AC-029. El valor llega como texto, tal como lo escribe el administrador. */[39m[0m
+
+      at ConfiguracionServicio.consultarAccesos (modulos/configuracion/configuracion.contrato.ts:67:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:79:34)
+
+  ● configuracion — datos, accesos y permisos (REQ-003) › AC-022 / TC-045: no guarda datos comerciales sin dirección o sin teléfono
+
+    NoImplementado: No implementado: ConfiguracionServicio.actualizarDatosComerciales
+
+    [0m [90m 57 |[39m   [90m/** RF-001, AC-001, AC-002, AC-003, AC-022. */[39m
+     [90m 58 |[39m   [36masync[39m actualizarDatosComerciales(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m datos[33m:[39m [33mDatosComerciales[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 59 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.actualizarDatosComerciales'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 60 |[39m   }
+     [90m 61 |[39m
+     [90m 62 |[39m   [90m/** RF-003, RF-004, AC-004: accesos de clientes para cualquier administrador; el de personal solo para el administrador. */[39m[0m
+
+      at ConfiguracionServicio.actualizarDatosComerciales (modulos/configuracion/configuracion.contrato.ts:59:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:91:41)
+
+  ● configuracion — tope de domiciliarios (REQ-003) › AC-005 / TC-028: guarda un tope entero entre 1 y 7
+
+    NoImplementado: No implementado: ConfiguracionServicio.configurarTope
+
+    [0m [90m 70 |[39m   [90m/** RF-005 a RF-008, AC-005, AC-006, AC-029. El valor llega como texto, tal como lo escribe el administrador. */[39m
+     [90m 71 |[39m   [36masync[39m configurarTope(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m valor[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 72 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.configurarTope'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 73 |[39m   }
+     [90m 74 |[39m
+     [90m 75 |[39m   [90m/** RF-006, AC-017: tope vigente (3 si el negocio no lo ha configurado). */[39m[0m
+
+      at ConfiguracionServicio.configurarTope (modulos/configuracion/configuracion.contrato.ts:72:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:102:28)
+
+  ● configuracion — tope de domiciliarios (REQ-003) › AC-006 / TC-029: rechaza tope menor a 1, mayor a 7 o texto
+
+    NoImplementado: No implementado: ConfiguracionServicio.configurarTope
+
+    [0m [90m 70 |[39m   [90m/** RF-005 a RF-008, AC-005, AC-006, AC-029. El valor llega como texto, tal como lo escribe el administrador. */[39m
+     [90m 71 |[39m   [36masync[39m configurarTope(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m valor[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 72 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.configurarTope'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 73 |[39m   }
+     [90m 74 |[39m
+     [90m 75 |[39m   [90m/** RF-006, AC-017: tope vigente (3 si el negocio no lo ha configurado). */[39m[0m
+
+      at ConfiguracionServicio.configurarTope (modulos/configuracion/configuracion.contrato.ts:72:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:110:32)
+
+  ● configuracion — tope de domiciliarios (REQ-003) › AC-017 / TC-040: sin tope configurado se aplica 3
+
+    NoImplementado: No implementado: ConfiguracionServicio.topeVigente
+
+    [0m [90m 75 |[39m   [90m/** RF-006, AC-017: tope vigente (3 si el negocio no lo ha configurado). */[39m
+     [90m 76 |[39m   [36masync[39m topeVigente(negocioId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mnumber[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 77 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.topeVigente'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 78 |[39m   }
+     [90m 79 |[39m
+     [90m 80 |[39m   [90m/** RF-009, RF-010, AC-007, AC-008, AC-028. */[39m[0m
+
+      at ConfiguracionServicio.topeVigente (modulos/configuracion/configuracion.contrato.ts:77:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:119:27)
+
+  ● configuracion — tope de domiciliarios (REQ-003) › AC-029 / TC-050: rechaza 0 y 8; guarda 1 y 7
+
+    NoImplementado: No implementado: ConfiguracionServicio.configurarTope
+
+    [0m [90m 70 |[39m   [90m/** RF-005 a RF-008, AC-005, AC-006, AC-029. El valor llega como texto, tal como lo escribe el administrador. */[39m
+     [90m 71 |[39m   [36masync[39m configurarTope(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m valor[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 72 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.configurarTope'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 73 |[39m   }
+     [90m 74 |[39m
+     [90m 75 |[39m   [90m/** RF-006, AC-017: tope vigente (3 si el negocio no lo ha configurado). */[39m[0m
+
+      at ConfiguracionServicio.configurarTope (modulos/configuracion/configuracion.contrato.ts:72:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:125:27)
+
+  ● configuracion — zonas y tarifas (REQ-003) › AC-007 / TC-030: registra un barrio único con tarifa válida como activo
+
+    NoImplementado: No implementado: ConfiguracionServicio.registrarZona
+
+    [0m [90m 85 |[39m     tarifa[33m:[39m number[33m,[39m
+     [90m 86 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ zonaId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 87 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.registrarZona'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 88 |[39m   }
+     [90m 89 |[39m
+     [90m 90 |[39m   [90m/** RF-011, AC-009: la nueva tarifa aplica solo a pedidos futuros. */[39m[0m
+
+      at ConfiguracionServicio.registrarZona (modulos/configuracion/configuracion.contrato.ts:87:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:138:30)
+
+  ● configuracion — zonas y tarifas (REQ-003) › AC-008 / TC-031: rechaza un barrio con el mismo nombre en el negocio
+
+    NoImplementado: No implementado: ConfiguracionServicio.registrarZona
+
+    [0m [90m 85 |[39m     tarifa[33m:[39m number[33m,[39m
+     [90m 86 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ zonaId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 87 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.registrarZona'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 88 |[39m   }
+     [90m 89 |[39m
+     [90m 90 |[39m   [90m/** RF-011, AC-009: la nueva tarifa aplica solo a pedidos futuros. */[39m[0m
+
+      at ConfiguracionServicio.registrarZona (modulos/configuracion/configuracion.contrato.ts:87:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:146:20)
+
+  ● configuracion — zonas y tarifas (REQ-003) › AC-009 / TC-032: la nueva tarifa aplica a pedidos futuros y no cambia los anteriores
+
+    NoImplementado: No implementado: ConfiguracionServicio.registrarZona
+
+    [0m [90m 85 |[39m     tarifa[33m:[39m number[33m,[39m
+     [90m 86 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ zonaId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 87 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.registrarZona'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 88 |[39m   }
+     [90m 89 |[39m
+     [90m 90 |[39m   [90m/** RF-011, AC-009: la nueva tarifa aplica solo a pedidos futuros. */[39m[0m
+
+      at ConfiguracionServicio.registrarZona (modulos/configuracion/configuracion.contrato.ts:87:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:153:30)
+
+  ● configuracion — zonas y tarifas (REQ-003) › AC-010 / TC-033: un barrio inactivo no se ofrece para cotizar y su registro se conserva
+
+    NoImplementado: No implementado: ConfiguracionServicio.registrarZona
+
+    [0m [90m 85 |[39m     tarifa[33m:[39m number[33m,[39m
+     [90m 86 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ zonaId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 87 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.registrarZona'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 88 |[39m   }
+     [90m 89 |[39m
+     [90m 90 |[39m   [90m/** RF-011, AC-009: la nueva tarifa aplica solo a pedidos futuros. */[39m[0m
+
+      at ConfiguracionServicio.registrarZona (modulos/configuracion/configuracion.contrato.ts:87:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:164:30)
+
+  ● configuracion — zonas y tarifas (REQ-003) › AC-028 / TC-049: rechaza $50.001 y valores negativos; guarda $50.000 exactos
+
+    NoImplementado: No implementado: ConfiguracionServicio.registrarZona
+
+    [0m [90m 85 |[39m     tarifa[33m:[39m number[33m,[39m
+     [90m 86 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ zonaId[33m:[39m string }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 87 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.registrarZona'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 88 |[39m   }
+     [90m 89 |[39m
+     [90m 90 |[39m   [90m/** RF-011, AC-009: la nueva tarifa aplica solo a pedidos futuros. */[39m[0m
+
+      at ConfiguracionServicio.registrarZona (modulos/configuracion/configuracion.contrato.ts:87:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:174:27)
+
+  ● configuracion — horarios y festivos (REQ-003) › AC-018 / TC-041: fuera del horario del día el negocio está cerrado
+
+    NoImplementado: No implementado: ConfiguracionServicio.configurarHorarioDia
+
+    [0m [90m 105 |[39m   [90m/** RF-002: horario de un día de la semana (0 = domingo). null = cerrado. */[39m
+     [90m 106 |[39m   [36masync[39m configurarHorarioDia(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m diaSemana[33m:[39m number[33m,[39m horario[33m:[39m [33mHorario[39m [33m|[39m [36mnull[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 107 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.configurarHorarioDia'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 108 |[39m   }
+     [90m 109 |[39m
+     [90m 110 |[39m   [90m/** RF-024, AC-025: solo el dueño de la plataforma mantiene la lista de festivos. */[39m[0m
+
+      at ConfiguracionServicio.configurarHorarioDia (modulos/configuracion/configuracion.contrato.ts:107:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:184:20)
+
+  ● configuracion — horarios y festivos (REQ-003) › AC-025 / TC-046: el dueño agrega un festivo que ven los negocios; un administrador no puede
+
+    NoImplementado: No implementado: ConfiguracionServicio.agregarFestivo
+
+    [0m [90m 110 |[39m   [90m/** RF-024, AC-025: solo el dueño de la plataforma mantiene la lista de festivos. */[39m
+     [90m 111 |[39m   [36masync[39m agregarFestivo(actorTelegramId[33m:[39m string[33m,[39m fecha[33m:[39m string[33m,[39m nombre[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 112 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.agregarFestivo'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 113 |[39m   }
+     [90m 114 |[39m
+     [90m 115 |[39m   [90m/** Festivos que ve un negocio en su configuración (AC-025). */[39m[0m
+
+      at ConfiguracionServicio.agregarFestivo (modulos/configuracion/configuracion.contrato.ts:112:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:192:28)
+
+  ● configuracion — horarios y festivos (REQ-003) › AC-026 / TC-047: el festivo con horario propio 10:00 a 14:00 está cerrado a las 15:00 y muestra ese horario
+
+    NoImplementado: No implementado: ConfiguracionServicio.agregarFestivo
+
+    [0m [90m 110 |[39m   [90m/** RF-024, AC-025: solo el dueño de la plataforma mantiene la lista de festivos. */[39m
+     [90m 111 |[39m   [36masync[39m agregarFestivo(actorTelegramId[33m:[39m string[33m,[39m fecha[33m:[39m string[33m,[39m nombre[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 112 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.agregarFestivo'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 113 |[39m   }
+     [90m 114 |[39m
+     [90m 115 |[39m   [90m/** Festivos que ve un negocio en su configuración (AC-025). */[39m[0m
+
+      at ConfiguracionServicio.agregarFestivo (modulos/configuracion/configuracion.contrato.ts:112:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:201:20)
+
+  ● configuracion — horarios y festivos (REQ-003) › AC-027 / TC-048: el festivo marcado como cerrado está cerrado a cualquier hora
+
+    NoImplementado: No implementado: ConfiguracionServicio.configurarHorarioDia
+
+    [0m [90m 105 |[39m   [90m/** RF-002: horario de un día de la semana (0 = domingo). null = cerrado. */[39m
+     [90m 106 |[39m   [36masync[39m configurarHorarioDia(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m diaSemana[33m:[39m number[33m,[39m horario[33m:[39m [33mHorario[39m [33m|[39m [36mnull[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 107 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.configurarHorarioDia'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 108 |[39m   }
+     [90m 109 |[39m
+     [90m 110 |[39m   [90m/** RF-024, AC-025: solo el dueño de la plataforma mantiene la lista de festivos. */[39m[0m
+
+      at ConfiguracionServicio.configurarHorarioDia (modulos/configuracion/configuracion.contrato.ts:107:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:210:20)
+
+  ● configuracion — formas de pago y valor mínimo (REQ-003) › AC-019 / TC-042: registra la forma de pago con su tipo, marca el cobro al entregar y el cliente solo ve las activas
+
+    NoImplementado: No implementado: ConfiguracionServicio.registrarFormaPago
+
+    [0m [90m 135 |[39m     nombre[33m:[39m string[33m,[39m
+     [90m 136 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ formaPagoId[33m:[39m string[33m;[39m cobroAlEntregar[33m:[39m boolean }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 137 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.registrarFormaPago'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 138 |[39m   }
+     [90m 139 |[39m
+     [90m 140 |[39m   [90m/** AC-019: formas que puede elegir el cliente (solo activas). */[39m[0m
+
+      at ConfiguracionServicio.registrarFormaPago (modulos/configuracion/configuracion.contrato.ts:137:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:223:37)
+
+  ● configuracion — formas de pago y valor mínimo (REQ-003) › AC-020 / TC-043: guarda un valor mínimo entero mayor o igual a $0
+
+    NoImplementado: No implementado: ConfiguracionServicio.configurarValorMinimo
+
+    [0m [90m 145 |[39m   [90m/** RF-021, AC-020, AC-021. El valor llega como texto. */[39m
+     [90m 146 |[39m   [36masync[39m configurarValorMinimo(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m valor[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 147 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.configurarValorMinimo'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 148 |[39m   }
+     [90m 149 |[39m
+     [90m 150 |[39m   [90m/** Valor mínimo vigente del negocio. */[39m[0m
+
+      at ConfiguracionServicio.configurarValorMinimo (modulos/configuracion/configuracion.contrato.ts:147:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:235:28)
+
+  ● configuracion — formas de pago y valor mínimo (REQ-003) › AC-021 / TC-044: rechaza un valor mínimo negativo o texto y conserva el anterior
+
+    NoImplementado: No implementado: ConfiguracionServicio.configurarValorMinimo
+
+    [0m [90m 145 |[39m   [90m/** RF-021, AC-020, AC-021. El valor llega como texto. */[39m
+     [90m 146 |[39m   [36masync[39m configurarValorMinimo(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m valor[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 147 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.configurarValorMinimo'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 148 |[39m   }
+     [90m 149 |[39m
+     [90m 150 |[39m   [90m/** Valor mínimo vigente del negocio. */[39m[0m
+
+      at ConfiguracionServicio.configurarValorMinimo (modulos/configuracion/configuracion.contrato.ts:147:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:244:20)
+
+  ● configuracion — suscripción (REQ-004) › AC-011 / TC-034: el dueño ve nombre y estado de suscripción, sin pedidos, clientes ni repartidores
+
+    NoImplementado: No implementado: ConfiguracionServicio.listarSuscripciones
+
+    [0m [90m 155 |[39m   [90m/** RF-014, AC-011. */[39m
+     [90m 156 |[39m   [36masync[39m listarSuscripciones(actorTelegramId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mResumenSuscripcion[39m[][33m>>[39m {
+    [31m[1m>[22m[39m[90m 157 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.listarSuscripciones'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 158 |[39m   }
+     [90m 159 |[39m
+     [90m 160 |[39m   [90m/** RF-015, AC-012: cuántos pedidos no despachados se cancelarían. */[39m[0m
+
+      at ConfiguracionServicio.listarSuscripciones (modulos/configuracion/configuracion.contrato.ts:157:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:265:30)
+
+  ● configuracion — suscripción (REQ-004) › AC-012 / TC-035: antes de vencer muestra el número exacto de pedidos a cancelar
+
+    NoImplementado: No implementado: ConfiguracionServicio.prepararVencimiento
+
+    [0m [90m 160 |[39m   [90m/** RF-015, AC-012: cuántos pedidos no despachados se cancelarían. */[39m
+     [90m 161 |[39m   [36masync[39m prepararVencimiento(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ pedidosACancelar[33m:[39m number }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 162 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.prepararVencimiento'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 163 |[39m   }
+     [90m 164 |[39m
+     [90m 165 |[39m   [90m/** RF-016, RF-017, AC-013, AC-014: vencimiento atómico. */[39m[0m
+
+      at ConfiguracionServicio.prepararVencimiento (modulos/configuracion/configuracion.contrato.ts:162:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:274:27)
+
+  ● configuracion — suscripción (REQ-004) › AC-013 / TC-036: al confirmar, vence, cancela los no despachados con motivo y responsable, bloquea pedidos y notifica
+
+    NoImplementado: No implementado: ConfiguracionServicio.confirmarVencimiento
+
+    [0m [90m 165 |[39m   [90m/** RF-016, RF-017, AC-013, AC-014: vencimiento atómico. */[39m
+     [90m 166 |[39m   [36masync[39m confirmarVencimiento(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m confirmacion[33m:[39m { confirmado[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ cancelados[33m:[39m number }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 167 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.confirmarVencimiento'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 168 |[39m   }
+     [90m 169 |[39m
+     [90m 170 |[39m   [90m/** RF-018, AC-015. */[39m[0m
+
+      at ConfiguracionServicio.confirmarVencimiento (modulos/configuracion/configuracion.contrato.ts:167:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:282:27)
+
+  ● configuracion — suscripción (REQ-004) › AC-014 / TC-037: los pedidos «recogido» y «en camino» siguen su curso al vencer
+
+    NoImplementado: No implementado: ConfiguracionServicio.confirmarVencimiento
+
+    [0m [90m 165 |[39m   [90m/** RF-016, RF-017, AC-013, AC-014: vencimiento atómico. */[39m
+     [90m 166 |[39m   [36masync[39m confirmarVencimiento(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m confirmacion[33m:[39m { confirmado[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ cancelados[33m:[39m number }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 167 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.confirmarVencimiento'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 168 |[39m   }
+     [90m 169 |[39m
+     [90m 170 |[39m   [90m/** RF-018, AC-015. */[39m[0m
+
+      at ConfiguracionServicio.confirmarVencimiento (modulos/configuracion/configuracion.contrato.ts:167:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:297:20)
+
+  ● configuracion — suscripción (REQ-004) › AC-015 / TC-038: reactivar deja la suscripción al día y vuelve a admitir pedidos
+
+    NoImplementado: No implementado: ConfiguracionServicio.confirmarVencimiento
+
+    [0m [90m 165 |[39m   [90m/** RF-016, RF-017, AC-013, AC-014: vencimiento atómico. */[39m
+     [90m 166 |[39m   [36masync[39m confirmarVencimiento(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m confirmacion[33m:[39m { confirmado[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ cancelados[33m:[39m number }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 167 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.confirmarVencimiento'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 168 |[39m   }
+     [90m 169 |[39m
+     [90m 170 |[39m   [90m/** RF-018, AC-015. */[39m[0m
+
+      at ConfiguracionServicio.confirmarVencimiento (modulos/configuracion/configuracion.contrato.ts:167:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:305:20)
+
+  ● configuracion — suscripción (REQ-004) › AC-016 / TC-039: administrador y empleado no pueden cambiar la suscripción
+
+    NoImplementado: No implementado: ConfiguracionServicio.confirmarVencimiento
+
+    [0m [90m 165 |[39m   [90m/** RF-016, RF-017, AC-013, AC-014: vencimiento atómico. */[39m
+     [90m 166 |[39m   [36masync[39m confirmarVencimiento(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m confirmacion[33m:[39m { confirmado[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ cancelados[33m:[39m number }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 167 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.confirmarVencimiento'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 168 |[39m   }
+     [90m 169 |[39m
+     [90m 170 |[39m   [90m/** RF-018, AC-015. */[39m[0m
+
+      at ConfiguracionServicio.confirmarVencimiento (modulos/configuracion/configuracion.contrato.ts:167:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:315:29)
+
+  ● configuracion — reglas críticas › Reglas críticas / TC-051: ningún mensaje a terceros ni log expone teléfonos ni Telegram ID
+
+    NoImplementado: No implementado: ConfiguracionServicio.confirmarVencimiento
+
+    [0m [90m 165 |[39m   [90m/** RF-016, RF-017, AC-013, AC-014: vencimiento atómico. */[39m
+     [90m 166 |[39m   [36masync[39m confirmarVencimiento(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m confirmacion[33m:[39m { confirmado[33m:[39m boolean })[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ cancelados[33m:[39m number }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 167 |[39m     [36mthrow[39m [36mnew[39m [33mNoImplementado[39m([32m'ConfiguracionServicio.confirmarVencimiento'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 168 |[39m   }
+     [90m 169 |[39m
+     [90m 170 |[39m   [90m/** RF-018, AC-015. */[39m[0m
+
+      at ConfiguracionServicio.confirmarVencimiento (modulos/configuracion/configuracion.contrato.ts:167:11)
+      at Object.<anonymous> (modulos/configuracion/pruebas/integracion.spec.ts:326:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       28 failed, 28 total
+Snapshots:   0 total
+Time:        13.444 s
+Ran all test suites matching /src\\modulos\\configuracion\\pruebas/i.

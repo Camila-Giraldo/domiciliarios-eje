@@ -78,6 +78,7 @@ model Negocio {
   telefonoContacto   String
   correoHabeasData   String
   activo             Boolean               @default(true)
+  estadoSuscripcion  EstadoSuscripcion     @default(AL_DIA)
   creadoEn           DateTime              @default(now())
   accesos            AccesoNegocio[]
   vinculaciones      VinculacionPersonal[]
@@ -149,4 +150,158 @@ model EventoAuditoria {
   actorId     String?
   motivo      String?
   fechaHora   DateTime @default(now())
+}
+
+// ---------------- configuracion (SPEC-002) ----------------
+
+enum EstadoSuscripcion {
+  AL_DIA
+  VENCIDO
+}
+
+model ConfiguracionNegocio {
+  id                      String  @id @default(uuid())
+  negocioId               String  @unique
+  topePedidosDomiciliario Int     @default(3)
+  valorMinimoCompra       Int     @default(0)
+  consultaEstadoActiva    Boolean @default(true)
+}
+
+model HorarioAtencion {
+  id          String  @id @default(uuid())
+  negocioId   String
+  diaSemana   Int     // 0 = domingo ... 6 = sábado
+  apertura    String? // HH:MM
+  cierre      String? // HH:MM
+  cerrado     Boolean @default(false)
+
+  @@unique([negocioId, diaSemana])
+}
+
+model Festivo {
+  id      String   @id @default(uuid())
+  fecha   String   @unique // AAAA-MM-DD
+  nombre  String
+}
+
+model HorarioFestivoNegocio {
+  id         String  @id @default(uuid())
+  negocioId  String
+  fecha      String  // AAAA-MM-DD, de la lista de Festivo
+  cerrado    Boolean @default(false)
+  apertura   String?
+  cierre     String?
+
+  @@unique([negocioId, fecha])
+}
+
+model ZonaCobertura {
+  id                String  @id @default(uuid())
+  negocioId         String
+  nombreBarrio      String
+  nombreNormalizado String
+  tarifaDomicilio   Int
+  activa            Boolean @default(true)
+
+  @@unique([negocioId, nombreNormalizado])
+}
+
+enum TipoFormaPago {
+  EFECTIVO
+  TRANSFERENCIA
+  DATAFONO
+}
+
+model FormaPagoNegocio {
+  id                 String        @id @default(uuid())
+  negocioId          String
+  tipo               TipoFormaPago
+  nombre             String
+  cobroAlEntregar    Boolean
+  activa             Boolean       @default(true)
+}
+
+// ---------------- pedidos (mínimo para configuracion; SPEC-004 lo amplía) ----------------
+
+enum EstadoPedido {
+  RECIBIDO
+  EN_PREPARACION
+  LISTO_PARA_RECOGER
+  RECOGIDO
+  EN_CAMINO
+  ENTREGADO
+  CON_NOVEDAD
+  CANCELADO
+  RECHAZADO
+}
+
+model Pedido {
+  id                      String       @id @default(uuid())
+  negocioId               String
+  estado                  EstadoPedido @default(RECIBIDO)
+  clienteTelegramId       String?
+  domiciliarioTelegramId  String?
+  zonaId                  String?
+  tarifaDomicilio         Int          @default(0)
+  motivoCancelacion       String?
+  canceladoPor            String?
+  creadoEn                DateTime     @default(now())
+}
+
+// ---------------- catalogo (SPEC-003) ----------------
+
+enum EstadoProducto {
+  ACTIVO
+  AGOTADO
+  DESACTIVADO
+}
+
+model CategoriaProducto {
+  id                String     @id @default(uuid())
+  negocioId         String
+  nombre            String
+  nombreNormalizado String
+  productos         Producto[]
+
+  @@unique([negocioId, nombreNormalizado])
+}
+
+model Producto {
+  id                String            @id @default(uuid())
+  negocioId         String
+  categoriaId       String
+  categoria         CategoriaProducto @relation(fields: [categoriaId], references: [id])
+  nombre            String
+  nombreNormalizado String
+  precio            Int
+  descripcion       String?
+  imagenFileId      String?           // si se subió por el bot (DEC-E63)
+  imagenUrl         String?           // si se subió por la Mini App (ADR-007)
+  estado            EstadoProducto    @default(ACTIVO)
+  detalles          DetallePedido[]
+
+  @@unique([negocioId, nombreNormalizado])
+}
+
+model DetallePedido {
+  id              String   @id @default(uuid())
+  pedidoId        String
+  productoId      String
+  producto        Producto @relation(fields: [productoId], references: [id])
+  nombreSnapshot  String
+  precioSnapshot  Int
+  cantidad        Int
+}
+
+// ---------------- clientes por negocio (DEC-E29; SPEC-004 lo usa) ----------------
+
+model ClienteNegocio {
+  id                 String   @id @default(uuid())
+  negocioId          String
+  usuarioId          String
+  telefonoVerificado String
+  creadoEn           DateTime @default(now())
+  ultimaActividadEn  DateTime @default(now())
+
+  @@unique([negocioId, usuarioId])
 }
