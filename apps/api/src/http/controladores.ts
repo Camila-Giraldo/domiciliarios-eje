@@ -8,6 +8,7 @@ import {
 import { Bot } from 'grammy';
 import { Resultado } from '../comunes/contrato';
 import { Servicios } from '../bot/servicios';
+import { RolSesion, contextosDe } from '../comunes/perfil';
 import { Entorno } from './configuracion-entorno';
 import { firmarToken, validarInitData, verificarToken } from './seguridad';
 
@@ -74,21 +75,46 @@ export class CronControlador {
 export class AutenticacionControlador {
   constructor(@Inject(DEPENDENCIAS) private readonly d: Dependencias) {}
 
-  /** Intercambia el initData firmado por Telegram por un token de sesión de la Mini App (ADR-008). */
+  /**
+   * Intercambia el initData firmado por Telegram por un token de sesión de la Mini App (ADR-008):
+   * { usuario_id, telegram_id, negocio_id, rol }. Con varios negocios, la Mini App elige uno enviando negocioId;
+   * sin elegir, el token sale sin negocio y solo sirve para leer el perfil.
+   */
   @Post('telegram-miniapp')
   @HttpCode(200)
-  async miniApp(@Body() cuerpo: { initData?: string }) {
+  async miniApp(@Body() cuerpo: { initData?: string; negocioId?: string }) {
     const ahora = this.d.servicios.reloj.ahora();
     const usuario = validarInitData(cuerpo?.initData ?? '', this.d.entorno.tokenBot, ahora);
     if (!usuario) noAutorizado();
     const perfil = await this.d.servicios.perfil(usuario.telegramId);
-    // El token solo identifica a la persona; el papel y el negocio se validan en cada operación contra la base.
-    const token = firmarToken({ sub: usuario.telegramId }, this.d.entorno.secretoJwt, ahora);
-    return { token, perfil };
+    const contextos = contextosDe(perfil);
+    const elegido = cuerpo?.negocioId
+      ? contextos.find((c) => c.negocioId === cuerpo.negocioId)
+      : contextos.length === 1 ? contextos[0] : undefined;
+    if (cuerpo?.negocioId && !elegido) {
+      throw new HttpException({ error: 'SIN_PERMISO', mensaje: 'No perteneces a ese negocio.' }, 403);
+    }
+    const sesion: SesionMiniApp = {
+      sub: usuario.telegramId, usuario_id: perfil.usuarioId, telegram_id: usuario.telegramId,
+      negocio_id: elegido?.negocioId ?? null, rol: elegido?.rol ?? null,
+    };
+    return { token: firmarToken({ ...sesion }, this.d.entorno.secretoJwt, ahora), sesion, perfil };
   }
 }
 
-/** Exige «Authorization: Bearer <token>» de la Mini App y deja el Telegram ID verificado en la petición. */
+export interface SesionMiniApp {
+  sub: string;
+  usuario_id: string | null;
+  telegram_id: string;
+  negocio_id: string | null;
+  rol: RolSesion | null;
+}
+
+/**
+ * Exige «Authorization: Bearer <token>» de la Mini App (COMP-003) y aplica el aislamiento por negocio (COMP-004):
+ * una ruta de un negocio solo se atiende si es el negocio del token. El papel lo vuelve a validar cada servicio contra
+ * la base, así una suspensión o un cambio de papel rige de inmediato aunque el token siga vigente.
+ */
 @Injectable()
 export class GuardMiniApp implements CanActivate {
   constructor(@Inject(DEPENDENCIAS) private readonly d: Dependencias) {}
@@ -97,8 +123,13 @@ export class GuardMiniApp implements CanActivate {
     const req = contexto.switchToHttp().getRequest();
     const [tipo, token] = String(req.headers.authorization ?? '').split(' ');
     const datos = tipo === 'Bearer' && token ? verificarToken(token, this.d.entorno.secretoJwt, this.d.servicios.reloj.ahora()) : null;
-    if (!datos?.sub) noAutorizado();
+    if (!datos?.sub || datos.telegram_id !== datos.sub) noAutorizado();
+    const negocioRuta = req.params?.negocioId;
+    if (negocioRuta && negocioRuta !== datos.negocio_id) {
+      throw new HttpException({ error: 'OTRO_NEGOCIO', mensaje: 'Tu sesión es de otro negocio; ábrela de nuevo desde ese negocio.' }, 403);
+    }
     req.telegramId = String(datos.sub);
+    req.sesion = datos;
     return true;
   }
 }

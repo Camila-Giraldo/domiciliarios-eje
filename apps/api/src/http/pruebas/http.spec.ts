@@ -28,6 +28,11 @@ function initData(telegramId: string, authDate: number, token = ENTORNO_PRUEBA.t
 
 const ahoraS = () => Math.floor(sim.reloj.ahora().getTime() / 1000);
 
+/** Token como lo emite el login (ADR-008), para probar los endpoints sin repetir el initData. */
+function tokenDe(telegramId: string, negocioId: string | null, rol: string | null, momento = sim.reloj.ahora()): string {
+  return firmarToken({ sub: telegramId, usuario_id: null, telegram_id: telegramId, negocio_id: negocioId, rol }, ENTORNO_PRUEBA.secretoJwt, momento);
+}
+
 beforeAll(async () => {
   entorno = await levantarBase();
 }, 180_000);
@@ -87,12 +92,13 @@ describe('http — sesión de la Mini App (ADR-008)', () => {
 
   it('con initData válido entrega un token; sin token o con uno vencido o alterado la API responde 401', async () => {
     const r = await request(app.getHttpServer()).post('/api/auth/telegram-miniapp').send({ initData: initData(CLIENTE, ahoraS()) }).expect(200);
-    expect(r.body.perfil).toEqual({ esDueno: false, vinculos: [], clienteDe: [] });
+    expect(r.body.perfil).toEqual({ usuarioId: null, esDueno: false, vinculos: [], clienteDe: [] });
+    expect(r.body.sesion).toEqual({ sub: CLIENTE, usuario_id: null, telegram_id: CLIENTE, negocio_id: null, rol: null });
     const token = r.body.token as string;
     await request(app.getHttpServer()).get('/api/miniapp/perfil').set('Authorization', `Bearer ${token}`).expect(200);
     await request(app.getHttpServer()).get('/api/miniapp/perfil').expect(401);
     await request(app.getHttpServer()).get('/api/miniapp/perfil').set('Authorization', `Bearer ${token.slice(0, -2)}xx`).expect(401);
-    const vencido = firmarToken({ sub: CLIENTE }, ENTORNO_PRUEBA.secretoJwt, new Date(sim.reloj.ahora().getTime() - 2 * 3600_000));
+    const vencido = tokenDe(CLIENTE, null, null, new Date(sim.reloj.ahora().getTime() - 2 * 3600_000));
     await request(app.getHttpServer()).get('/api/miniapp/perfil').set('Authorization', `Bearer ${vencido}`).expect(401);
   });
 });
@@ -108,8 +114,8 @@ describe('http — catálogo y pedido desde la Mini App', () => {
     const arepa = await entorno.prisma.producto.create({ data: { negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
     const u = await entorno.prisma.usuario.create({ data: { telegramId: CLIENTE, nombreCuenta: 'Cliente Prueba' } });
     await entorno.prisma.clienteNegocio.create({ data: { negocioId, usuarioId: u.id, telefonoVerificado: '+573000000031' } });
-    const token = firmarToken({ sub: CLIENTE }, ENTORNO_PRUEBA.secretoJwt, sim.reloj.ahora());
-    return { ...n, negocioId, zona, pago, arepa, token };
+    const token = tokenDe(CLIENTE, negocioId, 'CLIENTE');
+    return { ...n, negocioId, zona, pago, arepa, token, usuarioId: u.id };
   }
 
   it('el catálogo de la Mini App es el mismo que el del chat (SPEC-003 AC-011)', async () => {
@@ -134,11 +140,38 @@ describe('http — catálogo y pedido desde la Mini App', () => {
 
   it('otra persona no ve el catálogo, los barrios ni puede gestionar productos del negocio', async () => {
     const ctx = await preparar();
-    const ajeno = { Authorization: `Bearer ${firmarToken({ sub: '900000077' }, ENTORNO_PRUEBA.secretoJwt, sim.reloj.ahora())}` };
+    // Token con el negocio en la ruta pero de alguien que no pertenece: el servicio lo rechaza contra la base.
+    const ajeno = { Authorization: `Bearer ${tokenDe('900000077', ctx.negocioId, 'ADMIN')}` };
     await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/catalogo`).set(ajeno).expect(403);
     await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/zonas`).set(ajeno).expect(403);
     const r = await request(app.getHttpServer()).patch(`/api/miniapp/negocios/${ctx.negocioId}/productos/${ctx.arepa.id}/precio`).set(ajeno).send({ precio: 1, confirmado: true }).expect(403);
     expect(r.body).toMatchObject({ error: 'SIN_PERMISO' });
     expect((await entorno.prisma.producto.findUniqueOrThrow({ where: { id: ctx.arepa.id } })).precio).toBe(6000);
+  });
+
+  it('el login entrega usuario, negocio y rol; con varios negocios la Mini App elige uno', async () => {
+    const ctx = await preparar();
+    const otro = await negocioActivo(entorno.prisma, 'Negocio B', 'Manizales', '900000003');
+    await entorno.prisma.clienteNegocio.create({ data: { negocioId: otro.negocio.id, usuarioId: ctx.usuarioId, telefonoVerificado: '+573000000031' } });
+    const sinElegir = await request(app.getHttpServer()).post('/api/auth/telegram-miniapp').send({ initData: initData(CLIENTE, ahoraS()) }).expect(200);
+    expect(sinElegir.body.sesion).toMatchObject({ usuario_id: ctx.usuarioId, negocio_id: null, rol: null });
+    const elegido = await request(app.getHttpServer()).post('/api/auth/telegram-miniapp').send({ initData: initData(CLIENTE, ahoraS()), negocioId: ctx.negocioId }).expect(200);
+    expect(elegido.body.sesion).toEqual({ sub: CLIENTE, usuario_id: ctx.usuarioId, telegram_id: CLIENTE, negocio_id: ctx.negocioId, rol: 'CLIENTE' });
+    await request(app.getHttpServer()).get(`/api/miniapp/negocios/${ctx.negocioId}/catalogo`).set('Authorization', `Bearer ${elegido.body.token}`).expect(200);
+    const ajeno = await request(app.getHttpServer()).post('/api/auth/telegram-miniapp').send({ initData: initData('900000077', ahoraS()), negocioId: ctx.negocioId }).expect(403);
+    expect(ajeno.body).toMatchObject({ error: 'SIN_PERMISO' });
+  });
+
+  it('el administrador entra con su rol de personal', async () => {
+    const ctx = await preparar();
+    const r = await request(app.getHttpServer()).post('/api/auth/telegram-miniapp').send({ initData: initData(ctx.admin, ahoraS()) }).expect(200);
+    expect(r.body.sesion).toMatchObject({ negocio_id: ctx.negocioId, rol: 'ADMIN' });
+  });
+
+  it('un token de un negocio no sirve en las rutas de otro (aislamiento por negocio)', async () => {
+    const ctx = await preparar();
+    const otro = await negocioActivo(entorno.prisma, 'Negocio B', 'Manizales', '900000003');
+    const r = await request(app.getHttpServer()).get(`/api/miniapp/negocios/${otro.negocio.id}/catalogo`).set('Authorization', `Bearer ${ctx.token}`).expect(403);
+    expect(r.body).toMatchObject({ error: 'OTRO_NEGOCIO' });
   });
 });

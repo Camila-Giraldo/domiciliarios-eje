@@ -2,6 +2,7 @@
 import { PrismaClient, Rol } from '@prisma/client';
 
 export interface Perfil {
+  usuarioId: string | null;
   esDueno: boolean;
   vinculos: { negocioId: string; nombreComercial: string; rol: Rol; disponible: boolean }[];
   clienteDe: { negocioId: string; nombreComercial: string }[];
@@ -9,13 +10,14 @@ export interface Perfil {
 
 export async function perfilDe(prisma: PrismaClient, telegramId: string): Promise<Perfil> {
   const usuario = await prisma.usuario.findUnique({ where: { telegramId } });
-  if (!usuario) return { esDueno: false, vinculos: [], clienteDe: [] };
+  if (!usuario) return { usuarioId: null, esDueno: false, vinculos: [], clienteDe: [] };
   const vinculos = await prisma.vinculacionPersonal.findMany({
     where: { usuarioId: usuario.id, estado: 'ACTIVA' }, include: { negocio: true }, orderBy: { negocio: { nombreComercial: 'asc' } },
   });
   const clientes = await prisma.clienteNegocio.findMany({ where: { usuarioId: usuario.id } });
   const negocios = await prisma.negocio.findMany({ where: { id: { in: clientes.map((c) => c.negocioId) } }, orderBy: { nombreComercial: 'asc' } });
   return {
+    usuarioId: usuario.id,
     esDueno: usuario.esDuenoPlataforma,
     vinculos: vinculos.map((v) => ({ negocioId: v.negocioId, nombreComercial: v.negocio.nombreComercial, rol: v.rol, disponible: v.disponible })),
     clienteDe: negocios.map((n) => ({ negocioId: n.id, nombreComercial: n.nombreComercial })),
@@ -32,4 +34,21 @@ export async function asegurarDueno(prisma: PrismaClient, telegramId: string, no
   await prisma.usuario.upsert({
     where: { telegramId }, update: { esDuenoPlataforma: true }, create: { telegramId, nombreCuenta, esDuenoPlataforma: true },
   });
+}
+
+export type RolSesion = 'ADMIN' | 'EMPLEADO' | 'DOMICILIARIO' | 'CLIENTE';
+
+/** Negocios y papeles con los que la persona puede abrir la Mini App (el papel de personal va antes que el de cliente). */
+export function contextosDe(perfil: Perfil): { negocioId: string; rol: RolSesion }[] {
+  const vistos = new Set<string>();
+  const contextos: { negocioId: string; rol: RolSesion }[] = [];
+  for (const v of perfil.vinculos) {
+    if (!vistos.has(v.negocioId)) contextos.push({ negocioId: v.negocioId, rol: v.rol });
+    vistos.add(v.negocioId);
+  }
+  for (const c of perfil.clienteDe) {
+    if (!vistos.has(c.negocioId)) contextos.push({ negocioId: c.negocioId, rol: 'CLIENTE' });
+    vistos.add(c.negocioId);
+  }
+  return contextos;
 }
