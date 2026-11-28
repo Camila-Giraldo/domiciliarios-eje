@@ -53,3 +53,12 @@
 - 2026-11-27 20:42 | SPEC-008 | versión 1.1 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-008_v1.1.md | El equipo aprueba la SPEC-008
 - 2026-11-27 20:42 | SPEC-009 | versión 1.1 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-009_v1.1.md | El equipo aprueba la SPEC-009
 - 2026-11-27 20:56 | - | versión - | Sin encabezado de SPEC | gemini-3.7-flash | sin-clasificar\20261127-2056_sin-clasificar.md | priorizar MVP. Arma la sección Requisitos de docs/mvp.md a partir de las 9 SPEC aprobadas adjuntas. Regla del proyecto (
+- 2026-11-27 21:39 | SPEC-001 | versión 1.3 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-001_v1.3.md | El equipo aprueba la SPEC-001
+- 2026-11-27 21:39 | SPEC-002 | versión 1.6 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-002_v1.6.md | El equipo aprueba la SPEC-002
+- 2026-11-27 21:39 | SPEC-003 | versión 1.2 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-003_v1.2.md | El equipo aprueba la SPEC-003
+- 2026-11-27 21:39 | SPEC-004 | versión 1.3 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-004_v1.3.md | El equipo aprueba la SPEC-004
+- 2026-11-27 21:39 | SPEC-005 | versión 2.2 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-005_v2.2.md | El equipo aprueba la SPEC-005
+- 2026-11-27 21:39 | SPEC-006 | versión 1.4 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-006_v1.4.md | El equipo aprueba la SPEC-006
+- 2026-11-27 21:39 | SPEC-007 | versión 1.3 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-007_v1.3.md | El equipo aprueba la SPEC-007
+- 2026-11-27 21:39 | SPEC-008 | versión 1.2 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-008_v1.2.md | El equipo aprueba la SPEC-008
+- 2026-11-27 21:39 | SPEC-009 | versión 1.2 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-009_v1.2.md | El equipo aprueba la SPEC-009

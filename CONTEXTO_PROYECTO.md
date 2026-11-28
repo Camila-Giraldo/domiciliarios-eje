@@ -244,7 +244,7 @@ Respuestas del profesor (reunión 2026-11-24, registradas 2026-11-27):
 - DEC-E76. El catálogo se mantiene completo (categorías, precios, agotados e imágenes, por chat y Mini App).
 - DEC-E77. Cada autorización de datos se puede leer completa antes de aceptarla: el bot ofrece «Leer autorización» antes de «Acepto», y el texto también se puede abrir en la Mini App.
 - DEC-E78. La solución se despliega públicamente, toda en el plan gratuito de Vercel: la API, el webhook del bot y la Mini App. Sin pg-boss ni procesos de fondo; el mapa de la Mini App se actualiza con consultas periódicas en lugar de SSE; las imágenes subidas por la Mini App no van a disco local. La base de datos y el almacenamiento de imágenes los propone ARQ-001 entre servicios gratuitos.
-- DEC-E79. Las revisiones frecuentes (asignación vencida a los 3 minutos y ubicación interrumpida) las dispara cada minuto un servicio externo gratuito de cron que llama un endpoint protegido; las diarias (7 y 30 días) usan el cron de Vercel. El retraso máximo de un aviso es de un minuto aproximadamente.
+- DEC-E79. (modificada 2026-11-27, ver DEC-E98) Las revisiones frecuentes (asignación vencida a los 3 minutos y ubicación interrumpida) las dispara cada minuto un servicio externo gratuito de cron que llama un endpoint protegido; las diarias (7 y 30 días) usan el cron de Vercel. El retraso máximo de un aviso es de un minuto aproximadamente.
 - DEC-E80. Todo lo especificado debe quedar construido. No hay fecha de entrega exacta.
 - DEC-E82. En un pedido a domicilio registrado por el negocio, la tarifa sale de la zona elegida de la lista (DEC-E07) y el empleado marca el punto de entrega en el mapa de la Mini App; ese punto es el destino de la ruta.
 - DEC-E83. No se puede suspender ni eliminar a un domiciliario que tiene un pedido «recogido» o «en camino» (amplía DEC-E70).
@@ -262,6 +262,18 @@ Respuestas del profesor (reunión 2026-11-24, registradas 2026-11-27):
 - DEC-E95. La señal de ubicación se considera interrumpida tras 2 minutos sin recibir la ubicación del domiciliario en «en camino»; el umbral se ajusta tras probar con un celular real.
 - DEC-E96. El MVP es el primer incremento que se construye y prueba de punta a punta; los demás requisitos se construyen después en incrementos ordenados y ninguno queda fuera (DEC-E80). Incremento 1: registro del negocio y del personal, configuración y catálogo, pedido del cliente, asignación, «recogido», «en camino» con ubicación y entrega, con las autorizaciones básicas. Mapa y ruta, seguimiento por chat, reportes, privacidad completa y pedidos registrados por el negocio van en incrementos siguientes.
 - DEC-E97. La privacidad completa (SPEC-008) se construye en el incremento 2, antes de cualquier uso con datos reales; luego van mapa y seguimiento (3), pedidos del negocio y suspensión de personal (4) e historial y reportes (5). La propuesta tecnológica (stack de ARQ-001 v2.1 y pruebas con Jest, Testcontainers, grammY simulado y Playwright) queda aprobada.
+- DEC-E98. La expiración de solicitudes a los 7 días la revisa el cron externo de cada minuto (retraso de 1 minuto como máximo), no el cron diario (modifica DEC-E79).
+- DEC-E99. Una categoría del catálogo solo se puede eliminar si no tiene productos; si tiene, el sistema avisa que primero hay que moverlos.
+- DEC-E100. Si el cliente tiene varios pedidos activos en el negocio, «ver estado» los lista todos con su estado.
+- DEC-E101. El pin de entrega obligatorio (SPEC-004 RF-018) pasa al incremento 1 del MVP; el enlace al mapa de la notificación «en camino» (SPEC-006 RF-053) se agrega en el incremento 3.
+- DEC-E102. El domiciliario solo puede marcar «recogido» si ya aceptó la asignación; si no, se le avisa.
+- DEC-E103. En el historial y la trazabilidad, el administrador y el empleado ven el nombre del cliente y la zona, sin teléfono ni dirección.
+- DEC-E104. Los días hábiles de los plazos legales son de lunes a viernes, sin los festivos de la lista de la plataforma (DEC-E41).
+- DEC-E105. La relación termina, para el cliente, en la fecha de su último pedido en el negocio y, para el personal, en la fecha de eliminación o desvinculación; desde ahí se cuenta el año de conservación (DEC-E87).
+- DEC-E106. Si el Responsable niega un reclamo, responde con un motivo obligatorio que el bot envía al titular; el trámite se cierra como negado, se quita la marca «reclamo en trámite» y se informa que puede acudir a la SIC.
+- DEC-E107. Un negocio con la suscripción vencida no puede registrar pedidos de otros canales; el vencimiento los bloquea igual que los del bot.
+- DEC-E108. La fecha de un pedido registrado por el negocio es la del momento del registro, automática y no editable.
+- DEC-E109. Un cliente sin Telegram ejerce sus derechos por el correo de atención del negocio (DEC-E39); el administrador registra el trámite en el sistema con los mismos plazos.
 - DEC-E81. El servicio es solo para mayores de 18 años, en todos los roles. Cada autorización incluye la declaración «soy mayor de 18 años»; quien no la acepta no puede continuar (Ley 1581 art. 7).
 
 Cambios a decisiones anteriores (2026-11-19, revisión de conflictos):
@@ -325,7 +337,7 @@ Cambios a decisiones anteriores (2026-11-27, respuestas del profesor):
 
 El enunciado no los define. Cualquier agente que los necesite crea una pregunta (`OPEN-Q` en la SPEC o `docs/preguntas/PREG-xxx.md`) y no los resuelve solo.
 
-Resueltos el 2026-11-21 y el 2026-11-27 (ver 3.11, DEC-E01 a DEC-E97): acceso e identidad, vinculación, uso del bot por el cliente, multi-negocio, ciclo de vida y responsables de cada estado, asignación y rechazo, tope de carga, ubicación, quién ve el mapa, notificaciones, cobertura y horario, pago, duplicados, suscripción, reportes y plazo.
+Resueltos el 2026-11-21 y el 2026-11-27 (ver 3.11, DEC-E01 a DEC-E109): acceso e identidad, vinculación, uso del bot por el cliente, multi-negocio, ciclo de vida y responsables de cada estado, asignación y rechazo, tope de carga, ubicación, quién ve el mapa, notificaciones, cobertura y horario, pago, duplicados, suscripción, reportes y plazo.
 
 Siguen abiertos (los resuelve el agente de especificación con preguntas en cada SPEC):
 

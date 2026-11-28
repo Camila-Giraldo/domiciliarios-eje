@@ -2,7 +2,7 @@
 
 estado: aprobado
 aprobado_por: Camila (2026-11-27)
-hash_specs: 03e5b6084ed1
+hash_specs: 8313ba027cae
 rondas_de_negociacion: 0
 
 > Documento compartido. Cada sección tiene un solo dueño.
@@ -22,7 +22,7 @@ rondas_de_negociacion: 0
 | SPEC-002/REQ-003 | SPEC-002 | Debe (incremento 1) | telegram | AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010, AC-017, AC-018, AC-019, AC-020, AC-021, AC-022 (cubre RF-001 a RF-013, RF-020, RF-021) | SPEC-001/REQ-001 | CONFIRMADO (DEC-E96, DEC-E40, DEC-E41, DEC-E43, DEC-E51, DEC-E53, DEC-E57) |
 | SPEC-002/REQ-004 | SPEC-002 | Debe (incremento 1) | telegram | AC-011, AC-012, AC-013, AC-014, AC-015, AC-016 (cubre RF-014 a RF-019) | SPEC-001/REQ-001 | CONFIRMADO (DEC-E96, DEC-E26) |
 | SPEC-003/REQ-005 | SPEC-003 | Debe (incremento 1) | telegram | AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010, AC-011, AC-012 (cubre RF-001 a RF-010) | SPEC-001/REQ-001, SPEC-002/REQ-003 | CONFIRMADO (DEC-E96, DEC-E06, DEC-E27, DEC-E28, DEC-E45, DEC-E46, DEC-E48, DEC-E49) |
-| SPEC-004/REQ-006 | SPEC-004 | Debe (incremento 1) | telegram | AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010, AC-011, AC-012, AC-013, AC-019, AC-020 (cubre RF-001 a RF-010, RF-016, RF-017) | SPEC-002/REQ-003, SPEC-003/REQ-005 | CONFIRMADO (DEC-E96, DEC-E04, DEC-E07, DEC-E08, DEC-E10, DEC-E20, DEC-E29, DEC-E50, DEC-E52) |
+| SPEC-004/REQ-006 | SPEC-004 | Debe (incremento 1) | telegram | AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010, AC-011, AC-012, AC-013, AC-019, AC-020 (cubre RF-001 a RF-010, RF-016 a RF-018) | SPEC-002/REQ-003, SPEC-003/REQ-005 | CONFIRMADO (DEC-E96, DEC-E04, DEC-E07, DEC-E08, DEC-E10, DEC-E20, DEC-E29, DEC-E50, DEC-E52) |
 | SPEC-004/REQ-007 | SPEC-004 | Debe (incremento 1) | telegram | AC-014, AC-015, AC-016, AC-017, AC-018 (cubre RF-011 a RF-015) | SPEC-004/REQ-006 | CONFIRMADO (DEC-E96, DEC-E13, DEC-E21, DEC-E22, DEC-E69) |
 | SPEC-005/REQ-008 | SPEC-005 | Debe (incremento 1) | telegram | AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009 (cubre RF-001 a RF-006) | SPEC-001/REQ-002, SPEC-004/REQ-007 | CONFIRMADO (DEC-E96, DEC-E11, DEC-E12, DEC-E23, DEC-E30, DEC-E54, DEC-E79) |
 | SPEC-005/REQ-009 | SPEC-005 | Debe (incremento 1) | telegram | AC-010, AC-011, AC-012, AC-013, AC-014 (cubre RF-007 a RF-012) | SPEC-005/REQ-008 | CONFIRMADO (DEC-E96, DEC-E31, DEC-E32, DEC-E69) |
@@ -32,7 +32,7 @@ rondas_de_negociacion: 0
 | SPEC-008/REQ-023 | SPEC-008 | Incremento 2 | telegram | AC-014 (cubre RF-015) | SPEC-008/REQ-022 (los pedidos registrados por el negocio se anonimizan igual cuando llegue SPEC-009/REQ-015) | CONFIRMADO (DEC-E87, Decreto 1377 art. 11) |
 | SPEC-006/REQ-011 | SPEC-006 | Incremento 3 | telegram | AC-059, AC-060, AC-061, AC-062, AC-063, AC-068 (cubre RF-057, RF-058, RF-061) | SPEC-006/REQ-010 | CONFIRMADO (DEC-E16, DEC-E73, DEC-E74) |
 | SPEC-006/REQ-012 | SPEC-006 | Incremento 3 | telegram | AC-057, AC-058, AC-069, AC-070, AC-071, AC-072 (cubre RF-056, RF-062) | SPEC-006/REQ-010 | CONFIRMADO (DEC-E24, DEC-E67, DEC-E73, DEC-E79, DEC-E93) |
-| SPEC-004/REQ-013 | SPEC-004 | Incremento 3 | telegram | AC-021, AC-022, AC-023 (cubre RF-018, RF-019) | SPEC-004/REQ-006 | CONFIRMADO (DEC-E68, DEC-E74) |
+| SPEC-004/REQ-013 | SPEC-004 | Incremento 3 | telegram | AC-022, AC-023 (cubre RF-019) | SPEC-004/REQ-006 | CONFIRMADO (DEC-E68, DEC-E74) |
 | SPEC-002/REQ-014 | SPEC-002 | Incremento 3 | telegram | AC-023, AC-024 (cubre RF-022, RF-023) | SPEC-002/REQ-003 | CONFIRMADO (DEC-E68) |
 | SPEC-009/REQ-015 | SPEC-009 | Incremento 4 | telegram | AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010 (cubre RF-001 a RF-012) | SPEC-002/REQ-003, SPEC-003/REQ-005, SPEC-005/REQ-009, SPEC-006/REQ-011 | CONFIRMADO (DEC-E66, DEC-E67, DEC-E82, DEC-E86, DEC-E90, DEC-E91, DEC-E92, DEC-E93, DEC-E94) |
 | SPEC-001/REQ-016 | SPEC-001 | Incremento 4 | telegram | AC-021, AC-022, AC-023, AC-024 (cubre RF-021 a RF-024) | SPEC-001/REQ-002, SPEC-005/REQ-009 | CONFIRMADO (DEC-E70, DEC-E83) |
@@ -63,7 +63,7 @@ rondas_de_negociacion: 0
 | SPEC-002/REQ-003 | configuracion | B2 | M (Configuración de horarios, festivos, zonas, tarifas, formas de pago y tope 1-7) | Ninguno | real | 1.3 |
 | SPEC-002/REQ-004 | configuracion | B1 | S (Marcación suscripción vencida y cancelación atómica no despachados) | Cuotas Vercel por ejecuciones de notificación | real | 1.4 |
 | SPEC-003/REQ-005 | catalogo | B3 | L (Catálogo por chat y Mini App, categorías, activo/agotado/desactivado, imágenes Supabase Storage) | Cuotas Vercel y almacenamiento Supabase | real | 1.5 |
-| SPEC-004/REQ-006 | pedidos | B2 | L (Toma pedido bot cliente, zonas, revalidación catálogo, duplicados 5 min) | Cuotas Vercel en webhooks conversacionales | real | 1.6 |
+| SPEC-004/REQ-006 | pedidos | B2 | L (Toma pedido bot cliente, zonas, pin obligatorio, revalidación catálogo, duplicados 5 min) | Cuotas Vercel en webhooks conversacionales | real | 1.6 |
 | SPEC-004/REQ-007 | pedidos | B2 | M (Transiciones de estado recibido -> preparación, confirmación/rechazo y cancelaciones) | Ninguno | real | 1.7 |
 | SPEC-005/REQ-008 | despacho | B2 | L (Consola despacho y asignación atómica domiciliario con UPDATE condicional SQL) | Pausa Supabase / Concurrencia atómica SQL | real | 1.8 |
 | SPEC-005/REQ-009 | despacho | B2 | M (Respuesta 3 min domiciliario via cron 1 min, disponibilidad y marcación recogido) | Pausa Supabase si falla el cron externo de 1 min | real | 1.9 |
@@ -73,7 +73,7 @@ rondas_de_negociacion: 0
 | SPEC-008/REQ-023 | privacidad | B1 | S (Anonimización irreversible de pedidos tras 1 año via Vercel Cron diario) | Pausa Supabase / Falla Vercel Cron | real | 2.3 |
 | SPEC-006/REQ-011 | seguimiento | B3 | L (Mapa interactivo Mini App en React + Vite, Mapbox GL JS y trazado ruta Directions API) | Licencia de Mapbox ("vehicle usage") / Cuotas Mapbox | real | 3.1 |
 | SPEC-006/REQ-012 | seguimiento | B2 | M (Actualización `editMessageLiveLocation` en chat Telegram y alerta GPS 2 min via cron) | Celular quieto en Telegram / Rate limit Bot API | real | 3.2 |
-| SPEC-004/REQ-013 | pedidos | B2 | S (Pin de entrega obligatorio y consulta manual "ver estado" para el cliente en el bot) | Ninguno | real | 3.3 |
+| SPEC-004/REQ-013 | pedidos | B2 | S (Consulta manual "ver estado" para el cliente en el bot) | Ninguno | real | 3.3 |
 | SPEC-002/REQ-014 | configuracion | B2 | S (Parámetro para activar/desactivar la consulta de estado al cliente) | Ninguno | real | 3.4 |
 | SPEC-009/REQ-015 | pedidos_negocio | B3 | L (Pedidos creados por negocio en mapa Mini App, catálogo/libre, certificación datos) | Licencia Mapbox / Cuotas Vercel en Mini App | real | 4.1 |
 | SPEC-001/REQ-016 | identidad | B2 | M (Suspensión y eliminación de personal con motivo obligatorio) | Ninguno | real | 4.2 |
@@ -109,3 +109,4 @@ rondas_de_negociacion: 0
 - Ronda 0, ajuste (2026-11-27): la privacidad (SPEC-008/REQ-021 a REQ-023) pasa del incremento 5 al 2 y los demás se corren uno (DEC-E97). Pidió y aprobó: Camila. Aplicó: el asistente Claude Code, sin modelo.
 - Ronda 0, corte técnico (2026-11-27): Corte técnico del Agente de Arquitectura sin recortes. El asistente Claude Code corrigió dos detalles sin modelo: el pin obligatorio estaba en REQ-006 (incremento 1) y pertenece a REQ-013 (incremento 3, RF-018); las carpetas de módulos se ajustaron a la plantilla de rutas del proyecto (apps/api/src/modulos/{carpeta}).
 - Aprobación (2026-11-27): Camila aprobó el MVP con los 5 incrementos y el corte técnico; la puerta humana queda abierta para QA y construcción.
+- Revisión S1 (2026-11-27): el pin obligatorio (SPEC-004 RF-018, AC-021) pasa del incremento 3 al 1; el enlace al mapa de RF-053 se construye en el 3 (PREG-004, DEC-E101). Pidió y aprobó: Camila. Aplicó: el asistente Claude Code, sin modelo.

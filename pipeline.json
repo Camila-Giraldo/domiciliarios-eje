@@ -5,99 +5,99 @@
     "estado": "aprobado",
     "ronda": 0,
     "aprobado_por": "Camila (2026-11-27)",
-    "hash_specs": "03e5b6084ed1",
+    "hash_specs": "8313ba027cae",
     "archivo": "docs/mvp.md"
   },
   "modulos": {
     "identidad": {
       "spec": "aprobada",
-      "revision": "pendiente",
+      "revision": "APTA_CON_RESERVAS",
       "oraculos": "pendiente",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
       "spec_id": "SPEC-001",
-      "spec_hash": "ac8f1e14d90f"
+      "spec_hash": "10b141ac9c76"
     },
     "configuracion": {
       "spec": "aprobada",
-      "revision": "pendiente",
+      "revision": "APTA",
       "oraculos": "pendiente",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
       "spec_id": "SPEC-002",
-      "spec_hash": "c2443a22d5ab"
+      "spec_hash": "f7f4d84c81a1"
     },
     "catalogo": {
       "spec": "aprobada",
-      "revision": "pendiente",
+      "revision": "APTA_CON_RESERVAS",
       "oraculos": "pendiente",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
       "spec_id": "SPEC-003",
-      "spec_hash": "1e4582f0fffa"
+      "spec_hash": "42cf1d99baa6"
     },
     "pedidos": {
       "spec": "aprobada",
-      "revision": "pendiente",
+      "revision": "APTA",
       "oraculos": "pendiente",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
       "spec_id": "SPEC-004",
-      "spec_hash": "b12987690c86"
+      "spec_hash": "80e4a9b6b9b2"
     },
     "despacho": {
       "spec": "aprobada",
-      "revision": "pendiente",
+      "revision": "APTA_CON_RESERVAS",
       "oraculos": "pendiente",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
       "spec_id": "SPEC-005",
-      "spec_hash": "515fd1769dcd"
+      "spec_hash": "cfeb76f62de1"
     },
     "seguimiento": {
       "spec": "aprobada",
-      "revision": "pendiente",
+      "revision": "APTA_CON_RESERVAS",
       "oraculos": "pendiente",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
       "spec_id": "SPEC-006",
-      "spec_hash": "e63d5f0bed5a"
+      "spec_hash": "6740df39dcc7"
     },
     "privacidad": {
       "spec": "aprobada",
-      "revision": "pendiente",
+      "revision": "APTA_CON_RESERVAS",
       "oraculos": "pendiente",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
       "spec_id": "SPEC-008",
-      "spec_hash": "20efe4c8face"
+      "spec_hash": "00e2b51d43db"
     },
     "pedidos_negocio": {
       "spec": "aprobada",
-      "revision": "pendiente",
+      "revision": "APTA_CON_RESERVAS",
       "oraculos": "pendiente",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
       "spec_id": "SPEC-009",
-      "spec_hash": "bbd0ae10e149"
+      "spec_hash": "b16b4860588d"
     },
     "reportes": {
       "spec": "aprobada",
-      "revision": "pendiente",
+      "revision": "APTA",
       "oraculos": "pendiente",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
       "spec_id": "SPEC-007",
-      "spec_hash": "9abb9e7cbfbd"
+      "spec_hash": "a633387e31c1"
     }
   },
   "iteraciones": {},

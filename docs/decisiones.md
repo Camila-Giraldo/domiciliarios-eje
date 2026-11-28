@@ -111,3 +111,15 @@ Nunca reutilices un id.
 | DEC-E95 | 2026-11-27 | Señal perdida a los 2 minutos sin ubicación; se ajusta tras prueba real | ARCH-Q-005 de ARQ-001 v2.0 | ARQ-001, SPEC-006 | Camila (estudiante) |
 | DEC-E96 | 2026-11-27 | MVP = primer incremento de punta a punta (pedido completo); nada queda fuera | Conflicto entre el flujo MoSCoW del kit y DEC-E80 | docs/mvp.md | Camila (estudiante) |
 | DEC-E97 | 2026-11-27 | Privacidad en el incremento 2; propuesta tecnológica aprobada | Revisión del orden del MVP | docs/mvp.md, propuesta-tecnologica.md, proyecto.json | Camila (estudiante) |
+| DEC-E98 | 2026-11-27 | La expiración de solicitudes a los 7 días la revisa el cron externo de cada minuto | PREG-001 (revisión S1) | ver docs/preguntas/PREG-001.md | Camila (estudiante) |
+| DEC-E99 | 2026-11-27 | Una categoría del catálogo solo se puede eliminar si no tiene productos | PREG-002 (revisión S1) | ver docs/preguntas/PREG-002.md | Camila (estudiante) |
+| DEC-E100 | 2026-11-27 | Si el cliente tiene varios pedidos activos en el negocio, «ver estado» los lista todos con su estado | PREG-003 (revisión S1) | ver docs/preguntas/PREG-003.md | Camila (estudiante) |
+| DEC-E101 | 2026-11-27 | El pin de entrega obligatorio | PREG-004 (revisión S1) | ver docs/preguntas/PREG-004.md | Camila (estudiante) |
+| DEC-E102 | 2026-11-27 | El domiciliario solo puede marcar «recogido» si ya aceptó la asignación | PREG-005 (revisión S1) | ver docs/preguntas/PREG-005.md | Camila (estudiante) |
+| DEC-E103 | 2026-11-27 | En el historial y la trazabilidad, el administrador y el empleado ven el nombre del cliente y la zona, sin teléfono ni dirección | PREG-006 (revisión S1) | ver docs/preguntas/PREG-006.md | Camila (estudiante) |
+| DEC-E104 | 2026-11-27 | Los días hábiles de los plazos legales son de lunes a viernes, sin los festivos de la lista de la plataforma | PREG-007 (revisión S1) | ver docs/preguntas/PREG-007.md | Camila (estudiante) |
+| DEC-E105 | 2026-11-27 | La relación termina, para el cliente, en la fecha de su último pedido en el negocio y, para el personal, en la fecha de eliminación o desvinculación | PREG-008 (revisión S1) | ver docs/preguntas/PREG-008.md | Camila (estudiante) |
+| DEC-E106 | 2026-11-27 | Si el Responsable niega un reclamo, responde con un motivo obligatorio que el bot envía al titular | PREG-009 (revisión S1) | ver docs/preguntas/PREG-009.md | Camila (estudiante) |
+| DEC-E107 | 2026-11-27 | Un negocio con la suscripción vencida no puede registrar pedidos de otros canales | PREG-010 (revisión S1) | ver docs/preguntas/PREG-010.md | Camila (estudiante) |
+| DEC-E108 | 2026-11-27 | La fecha de un pedido registrado por el negocio es la del momento del registro, automática y no editable | PREG-011 (revisión S1) | ver docs/preguntas/PREG-011.md | Camila (estudiante) |
+| DEC-E109 | 2026-11-27 | Un cliente sin Telegram ejerce sus derechos por el correo de atención del negocio | PREG-012 (revisión S1) | ver docs/preguntas/PREG-012.md | Camila (estudiante) |
