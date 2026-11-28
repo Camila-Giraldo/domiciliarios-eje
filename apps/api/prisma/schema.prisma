@@ -3,7 +3,9 @@
 // módulos agregan sus modelos al llegar a su S3. Toda tabla de un negocio lleva negocioId.
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  // rhel-openssl-3.0.x: motor para las funciones de Vercel (Node 22 sobre Amazon Linux 2023).
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {

@@ -28,3 +28,7 @@ Thumbs.db
 dist/
 test-results/
 playwright-report/
+
+# Vercel
+.vercel/
+apps/api/public/
