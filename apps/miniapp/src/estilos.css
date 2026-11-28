@@ -1,0 +1,80 @@
+/* Colores del tema de Telegram (variables que inyecta el SDK), con valores por defecto fuera de Telegram. */
+:root {
+  --fondo: var(--tg-theme-bg-color, #ffffff);
+  --fondo-2: var(--tg-theme-secondary-bg-color, #f1f3f5);
+  --texto: var(--tg-theme-text-color, #1c1c1e);
+  --tenue: var(--tg-theme-hint-color, #6b7280);
+  --acento: var(--tg-theme-button-color, #2481cc);
+  --acento-texto: var(--tg-theme-button-text-color, #ffffff);
+  --peligro: var(--tg-theme-destructive-text-color, #d92d20);
+  color-scheme: light dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 16px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.pantalla { padding: 16px; max-width: 640px; margin: 0 auto; }
+.pantalla.con-barra { padding-bottom: 96px; }
+.centro { min-height: 60vh; display: grid; place-items: center; text-align: center; color: var(--tenue); }
+
+h1 { font-size: 1.3rem; margin: 0 0 12px; }
+h2 { font-size: 1rem; margin: 20px 0 8px; color: var(--tenue); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.producto {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px; margin-bottom: 8px; border-radius: 12px; background: var(--fondo-2);
+}
+.producto > div:first-child { display: grid; gap: 2px; }
+.producto small { color: var(--tenue); }
+.producto.agotado { opacity: 0.55; }
+.producto.gestion { display: grid; }
+
+.cantidad { display: flex; align-items: center; gap: 10px; }
+.cantidad button {
+  width: 36px; height: 36px; border-radius: 50%; border: 0; font-size: 1.2rem;
+  background: var(--acento); color: var(--acento-texto);
+}
+.cantidad button:disabled { opacity: 0.35; }
+
+.barra {
+  position: fixed; inset: auto 0 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--fondo); border-top: 1px solid var(--fondo-2);
+}
+
+.boton {
+  border: 0; border-radius: 10px; padding: 12px 16px; font-size: 1rem; cursor: pointer;
+  background: var(--acento); color: var(--acento-texto);
+}
+.boton.secundario { background: var(--fondo-2); color: var(--texto); padding: 8px 12px; }
+.boton:disabled { opacity: 0.5; cursor: default; }
+.boton.bloque { display: block; width: 100%; margin-top: 8px; }
+.enlace { background: none; border: 0; color: var(--acento); padding: 0; margin-bottom: 8px; font-size: 1rem; }
+
+.formulario { display: grid; gap: 12px; }
+.formulario.compacto { padding: 12px; border-radius: 12px; background: var(--fondo-2); margin-bottom: 12px; }
+.formulario.compacto h2 { margin-top: 0; }
+label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--tenue); }
+input, select {
+  font: inherit; color: var(--texto); background: var(--fondo); padding: 10px;
+  border: 1px solid var(--fondo-2); border-radius: 8px; width: 100%;
+}
+
+.fila { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.fila input { flex: 1; min-width: 120px; }
+
+.totales { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; padding: 12px; border-radius: 12px; background: var(--fondo-2); }
+.totales dd { margin: 0; text-align: right; }
+.nota { color: var(--tenue); font-size: 0.85rem; margin: 0; }
+.error { color: var(--peligro); margin: 8px 0; }
+.exito { color: var(--acento); margin: 8px 0; }
+.aviso-cerrado { padding: 12px; border-radius: 12px; background: var(--fondo-2); color: var(--peligro); }
+
+.fondo { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); display: grid; place-items: center; padding: 16px; }
+.dialogo { background: var(--fondo); border-radius: 14px; padding: 16px; max-width: 420px; width: 100%; }
+.dialogo .fila { justify-content: flex-end; }

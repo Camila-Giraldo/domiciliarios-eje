@@ -1,0 +1,117 @@
+/**
+ * Cliente tipado de la API (apps/api/src/http/controladores.ts). Todas las pantallas usan estas funciones;
+ * el token de sesión vive solo en memoria (ADR-008) y no se guarda ningún dato personal en el navegador.
+ */
+
+const BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+
+export type Rol = 'ADMIN' | 'EMPLEADO' | 'DOMICILIARIO' | 'CLIENTE';
+export type EstadoProducto = 'ACTIVO' | 'AGOTADO' | 'DESACTIVADO';
+
+export interface Sesion {
+  sub: string;
+  usuario_id: string | null;
+  telegram_id: string;
+  negocio_id: string | null;
+  rol: Rol | null;
+}
+
+export interface Perfil {
+  usuarioId: string | null;
+  esDueno: boolean;
+  vinculos: { negocioId: string; nombreComercial: string; rol: Rol; disponible: boolean }[];
+  clienteDe: { negocioId: string; nombreComercial: string }[];
+}
+
+export interface Producto {
+  productoId: string;
+  categoria: string;
+  nombre: string;
+  precio: number;
+  descripcion?: string;
+  disponible: boolean;
+}
+
+export type ProductoPersonal = Producto & { estado: EstadoProducto };
+
+export interface Zona {
+  zonaId: string;
+  nombreBarrio: string;
+  tarifa: number;
+}
+
+export interface FormaPago {
+  formaPagoId: string;
+  nombre: string;
+  tipo: string;
+}
+
+export interface Categoria {
+  categoriaId: string;
+  nombre: string;
+  productos: number;
+}
+
+export interface Cotizacion {
+  subtotal: number;
+  tarifa: number;
+  total: number;
+}
+
+export type Paso<T> = { requiereConfirmacion: true; resumen: T } | { requiereConfirmacion: false; aplicado: true };
+
+/** Rechazo de la API con el mensaje redactado por el backend para la persona. */
+export class ErrorApi extends Error {
+  constructor(readonly codigo: string, mensaje: string, readonly estado: number) {
+    super(mensaje);
+  }
+}
+
+let token: string | null = null;
+
+async function llamar<T>(metodo: string, ruta: string, cuerpo?: unknown): Promise<T> {
+  const respuesta = await fetch(`${BASE}${ruta}`, {
+    method: metodo,
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
+  });
+  const datos = await respuesta.json().catch(() => ({}));
+  if (!respuesta.ok) {
+    throw new ErrorApi(datos.error ?? 'ERROR', datos.mensaje ?? 'No se pudo completar la operación. Intenta de nuevo.', respuesta.status);
+  }
+  return (datos.valor ?? datos) as T;
+}
+
+export async function iniciarSesion(initData: string, negocioId?: string): Promise<{ sesion: Sesion; perfil: Perfil }> {
+  const r = await llamar<{ token: string; sesion: Sesion; perfil: Perfil }>('POST', '/api/auth/telegram-miniapp', { initData, negocioId });
+  token = r.token;
+  return { sesion: r.sesion, perfil: r.perfil };
+}
+
+const n = (negocioId: string) => `/api/miniapp/negocios/${encodeURIComponent(negocioId)}`;
+
+export const api = {
+  catalogoCliente: (negocioId: string) => llamar<Producto[]>('GET', `${n(negocioId)}/catalogo`),
+  catalogoPersonal: (negocioId: string) => llamar<ProductoPersonal[]>('GET', `${n(negocioId)}/catalogo?vista=personal`),
+  categorias: (negocioId: string) => llamar<Categoria[]>('GET', `${n(negocioId)}/categorias`),
+  crearCategoria: (negocioId: string, nombre: string) => llamar<{ categoriaId: string }>('POST', `${n(negocioId)}/categorias`, { nombre }),
+  crearProducto: (negocioId: string, p: { categoriaId: string; nombre: string; precio: number; descripcion?: string }) =>
+    llamar<{ productoId: string }>('POST', `${n(negocioId)}/productos`, p),
+  cambiarPrecio: (negocioId: string, productoId: string, precio: number, confirmado: boolean) =>
+    llamar<Paso<{ precioActual: number; precioNuevo: number }>>('PATCH', `${n(negocioId)}/productos/${productoId}/precio`, { precio, confirmado }),
+  cambiarEstado: (negocioId: string, productoId: string, estado: EstadoProducto, confirmado: boolean) =>
+    llamar<Paso<{ estadoActual: EstadoProducto; estadoNuevo: EstadoProducto }>>('PATCH', `${n(negocioId)}/productos/${productoId}/estado`, { estado, confirmado }),
+  zonas: (negocioId: string) => llamar<Zona[]>('GET', `${n(negocioId)}/zonas`),
+  formasPago: (negocioId: string) => llamar<FormaPago[]>('GET', `${n(negocioId)}/formas-pago`),
+  iniciarPedido: (negocioId: string) => llamar<void>('POST', `${n(negocioId)}/pedidos/inicio`),
+  cotizar: (negocioId: string, items: { productoId: string; cantidad: number }[], zonaId: string) =>
+    llamar<Cotizacion>('POST', `${n(negocioId)}/cotizacion`, { items, zonaId }),
+  continuarEnChat: (
+    negocioId: string,
+    pedido: { items: { productoId: string; cantidad: number }[]; zonaId: string; direccion: string; referencias?: string; formaPagoId: string },
+  ) => llamar<Cotizacion>('POST', `${n(negocioId)}/pedidos/continuar-en-chat`, pedido),
+};
+
+export function pesos(valor: number): string {
+  return '$' + valor.toLocaleString('es-CO').replace(/,/g, '.');
+}

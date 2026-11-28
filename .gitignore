@@ -26,3 +26,5 @@ Thumbs.db
 
 # Compilados
 dist/
+test-results/
+playwright-report/
