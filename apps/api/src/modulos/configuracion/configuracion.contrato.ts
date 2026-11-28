@@ -3,7 +3,7 @@
  * El contrato se escribió en S3; la implementación la hizo el asistente sin cambiar firmas ni códigos.
  */
 import { EstadoPedido, PrismaClient, TipoFormaPago } from '@prisma/client';
-import { NoImplementado, Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
+import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { esDueno, esPersonal, personalDe, rolEn } from '../../comunes/acceso';
 import { numeroPedido } from '../../comunes/pedido-estado';
 import { enColombia, fallo, minutosDe, normalizar, ok, okVacio, vacio } from '../../comunes/util';
@@ -356,6 +356,13 @@ export class ConfiguracionServicio {
 
   /** SPEC-002 RF-022, AC-023 (incremento 3): activa o desactiva «ver estado» para los clientes, con confirmación. */
   async configurarConsultaEstado(actorTelegramId: string, negocioId: string, activa: boolean, confirmacion: { confirmado: boolean }): Promise<Resultado> {
-    throw new NoImplementado('ConfiguracionServicio.configurarConsultaEstado');
+    const sinPermiso = await this.soloAdmin(actorTelegramId, negocioId);
+    if (sinPermiso) return sinPermiso;
+    if (!confirmacion.confirmado) {
+      return fallo(ErrorConfiguracion.CONFIRMACION_REQUERIDA, `¿Confirmas ${activa ? 'activar' : 'desactivar'} la consulta de estado («ver estado») para tus clientes?`);
+    }
+    await this.configuracion(negocioId);
+    await this.prisma.configuracionNegocio.update({ where: { negocioId }, data: { consultaEstadoActiva: activa } });
+    return okVacio();
   }
 }

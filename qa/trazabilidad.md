@@ -151,22 +151,22 @@ Formato del skill `matriz-de-trazabilidad`. S2 agrega AC y TC; S3 la ruta de la 
 | SPEC-008/REQ-022 | SPEC-008 | AC-011 | TC-145 | apps/api/src/modulos/privacidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-008/REQ-022 | SPEC-008 | AC-008 | TC-146 | apps/api/src/modulos/privacidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-008/REQ-022 | SPEC-008 | reglas críticas | TC-147 | apps/api/src/modulos/privacidad/pruebas/integracion.spec.ts |  | verde (2026-11-28) |  |
-| SPEC-006/REQ-011 | SPEC-006 | AC-051 | TC-148 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | roja (No implementado) |  |
+| SPEC-006/REQ-011 | SPEC-006 | AC-051 | TC-148 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-006/REQ-011 | SPEC-006 | AC-059 | TC-149 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts y apps/miniapp/e2e/seguimiento.spec.ts |  | roja (No implementado) |  |
 | SPEC-006/REQ-011 | SPEC-006 | AC-060 | TC-150 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts y apps/miniapp/e2e/seguimiento.spec.ts |  | roja (No implementado) |  |
-| SPEC-006/REQ-011 | SPEC-006 | AC-061 | TC-151 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | roja (No implementado) |  |
+| SPEC-006/REQ-011 | SPEC-006 | AC-061 | TC-151 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-006/REQ-011 | SPEC-006 | AC-062 | TC-152 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts y apps/miniapp/e2e/seguimiento.spec.ts |  | roja (No implementado) |  |
-| SPEC-006/REQ-011 | SPEC-006 | AC-063 | TC-153 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | roja (No implementado) |  |
+| SPEC-006/REQ-011 | SPEC-006 | AC-063 | TC-153 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-006/REQ-011 | SPEC-006 | AC-068 | TC-154 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts y apps/miniapp/e2e/seguimiento.spec.ts |  | roja (No implementado) |  |
-| SPEC-006/REQ-012 | SPEC-006 | AC-057 | TC-155 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | roja (No implementado) |  |
-| SPEC-006/REQ-012 | SPEC-006 | AC-058 | TC-156 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | roja (No implementado) |  |
-| SPEC-006/REQ-012 | SPEC-006 | AC-069 | TC-157 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | roja (No implementado) |  |
-| SPEC-006/REQ-012 | SPEC-006 | AC-070 | TC-158 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | roja (No implementado) |  |
-| SPEC-006/REQ-012 | SPEC-006 | AC-071 | TC-159 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | roja (No implementado) |  |
-| SPEC-006/REQ-012 | SPEC-006 | AC-072 | TC-160 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | roja (No implementado) |  |
-| SPEC-006/REQ-012 | SPEC-006 | reglas críticas | TC-161 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | roja (No implementado) |  |
-| SPEC-004/REQ-013 | SPEC-004 | AC-022 | TC-162 | apps/api/src/modulos/pedidos/pruebas/ver-estado.spec.ts |  | roja (No implementado) |  |
-| SPEC-004/REQ-013 | SPEC-004 | AC-023 | TC-163 | apps/api/src/modulos/pedidos/pruebas/ver-estado.spec.ts |  | roja (No implementado) |  |
-| SPEC-004/REQ-013 | SPEC-004 | AC-025 | TC-164 | apps/api/src/modulos/pedidos/pruebas/ver-estado.spec.ts |  | roja (No implementado) |  |
-| SPEC-002/REQ-014 | SPEC-002 | AC-023 | TC-165 | apps/api/src/modulos/pedidos/pruebas/ver-estado.spec.ts |  | roja (No implementado) |  |
-| SPEC-002/REQ-014 | SPEC-002 | AC-024 | TC-166 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | roja (No implementado) |  |
+| SPEC-006/REQ-012 | SPEC-006 | AC-057 | TC-155 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-006/REQ-012 | SPEC-006 | AC-058 | TC-156 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-006/REQ-012 | SPEC-006 | AC-069 | TC-157 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-006/REQ-012 | SPEC-006 | AC-070 | TC-158 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-006/REQ-012 | SPEC-006 | AC-071 | TC-159 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-006/REQ-012 | SPEC-006 | AC-072 | TC-160 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-006/REQ-012 | SPEC-006 | reglas críticas | TC-161 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-004/REQ-013 | SPEC-004 | AC-022 | TC-162 | apps/api/src/modulos/pedidos/pruebas/ver-estado.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-004/REQ-013 | SPEC-004 | AC-023 | TC-163 | apps/api/src/modulos/pedidos/pruebas/ver-estado.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-004/REQ-013 | SPEC-004 | AC-025 | TC-164 | apps/api/src/modulos/pedidos/pruebas/ver-estado.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-002/REQ-014 | SPEC-002 | AC-023 | TC-165 | apps/api/src/modulos/pedidos/pruebas/ver-estado.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-002/REQ-014 | SPEC-002 | AC-024 | TC-166 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |

@@ -1,13 +1,14 @@
 /**
  * Contrato del módulo seguimiento (SPEC-006 v1.4, incremento 1: REQ-010).
- * El mapa, la ruta, la ubicación en los chats y la señal perdida son del incremento 3 y se agregan en su S3.
+ * Incremento 3 (REQ-011, REQ-012): mapa, ruta, ubicación en vivo en los chats y señal interrumpida.
  * El contrato se escribió en S3; la implementación la hizo el asistente sin cambiar firmas ni códigos.
  */
-import { PrismaClient } from '@prisma/client';
-import { NoImplementado, Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
-import { personalDe } from '../../comunes/acceso';
+import { Pedido, PrismaClient } from '@prisma/client';
+import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
+import { esPersonal, personalDe } from '../../comunes/acceso';
 import { ESTADOS_FINALES, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
-import { MINUTO_MS, fallo, formatoPesos, ok, vacio } from '../../comunes/util';
+import { TEXTO_UBICACION_DOMICILIARIO, VERSION_TEXTOS } from '../../comunes/textos-legales';
+import { MINUTO_MS, enColombia, fallo, formatoPesos, ok, okVacio, vacio } from '../../comunes/util';
 
 export const ErrorSeguimiento = {
   SIN_PERMISO: 'SIN_PERMISO',
@@ -27,6 +28,9 @@ export type Paso = { requiereConfirmacion: true } | { requiereConfirmacion: fals
 
 /** Sin una actualización en este tiempo la ubicación en vivo se considera interrumpida (DEC-E95, BR-030). */
 const UMBRAL_SENAL_MS = 2 * MINUTO_MS;
+
+/** La versión v1 del texto de ubicación ya incluye la difusión en chats y el envío al servicio de mapas (AC-070, TC-158). */
+const VERSION_MINIMA_UBICACION = 'v1';
 
 const NOMBRES_NOVEDAD: Record<TipoNovedad, string> = {
   CLIENTE_AUSENTE: 'cliente ausente',
@@ -89,24 +93,87 @@ export class SeguimientoServicio {
     protected readonly ubicaciones: UbicacionesChat = SIN_UBICACIONES_CHAT,
   ) {}
 
+  /**
+   * Cliente del pedido: el que lo hizo por el bot o, si lo registró el negocio, el cliente de ese negocio cuyo teléfono
+   * coincide con el del pedido (DEC-E93, BR-029); si no hay, nadie.
+   */
+  private async clienteDelPedido(p: Pedido): Promise<string | null> {
+    if (p.clienteTelegramId) return p.clienteTelegramId;
+    if (!p.telefonoContacto) return null;
+    const cliente = await this.prisma.clienteNegocio.findFirst({ where: { negocioId: p.negocioId, telefonoVerificado: p.telefonoContacto } });
+    if (!cliente) return null;
+    return (await this.prisma.usuario.findUnique({ where: { id: cliente.usuarioId } }))?.telegramId ?? null;
+  }
+
   /** RF-057, AC-059 a AC-061: seguimiento de un pedido para su cliente (o el personal de su negocio). */
   async seguimientoPedido(actorTelegramId: string, pedidoId: string): Promise<Resultado<VistaSeguimiento>> {
-    throw new NoImplementado('SeguimientoServicio.seguimientoPedido');
+    const p = await this.prisma.pedido.findUnique({ where: { id: pedidoId } });
+    const sinPermiso = fallo(ErrorSeguimiento.SIN_PERMISO, 'Ese pedido no es tuyo.');
+    if (!p) return sinPermiso;
+    const esSuCliente = (await this.clienteDelPedido(p)) === actorTelegramId;
+    if (!esSuCliente && !(await esPersonal(this.prisma, actorTelegramId, p.negocioId))) return sinPermiso;
+    const vista: VistaSeguimiento = { pedidoId: p.id, numero: numeroPedido(p.id), estado: p.estado, finalizado: ESTADOS_FINALES.includes(p.estado) };
+    // BR-023: la posición solo se muestra mientras el pedido va «en camino».
+    if (p.estado === 'EN_CAMINO') {
+      const u = p.domiciliarioTelegramId ? await this.prisma.ubicacionDomiciliario.findUnique({ where: { domiciliarioTelegramId: p.domiciliarioTelegramId } }) : null;
+      if (u) vista.domiciliario = { lat: u.lat, lng: u.lng, recibidaEn: u.recibidaEn, senalInterrumpida: !!p.senalPerdidaEn };
+      if (p.puntoEntregaLat !== null && p.puntoEntregaLng !== null) vista.entrega = { lat: p.puntoEntregaLat, lng: p.puntoEntregaLng };
+    }
+    return ok(vista);
   }
 
   /** RF-058, AC-062, AC-063: domiciliarios del negocio con pedidos «en camino». */
   async monitoreo(actorTelegramId: string, negocioId: string): Promise<Resultado<DomiciliarioEnRuta[]>> {
-    throw new NoImplementado('SeguimientoServicio.monitoreo');
+    if (!(await esPersonal(this.prisma, actorTelegramId, negocioId))) {
+      return fallo(ErrorSeguimiento.SIN_PERMISO, 'Solo el administrador y los empleados del negocio ven el monitoreo.');
+    }
+    const pedidos = await this.prisma.pedido.findMany({ where: { negocioId, estado: 'EN_CAMINO', domiciliarioTelegramId: { not: null } } });
+    const ids = pedidos.map((p) => p.domiciliarioTelegramId!);
+    const nombres = new Map((await this.prisma.usuario.findMany({ where: { telegramId: { in: ids } } })).map((u) => [u.telegramId, u.nombreCuenta]));
+    const posiciones = new Map((await this.prisma.ubicacionDomiciliario.findMany({ where: { domiciliarioTelegramId: { in: ids } } })).map((u) => [u.domiciliarioTelegramId, u]));
+    const lista = pedidos.map((p) => {
+      const u = posiciones.get(p.domiciliarioTelegramId!);
+      return {
+        nombreCuenta: nombres.get(p.domiciliarioTelegramId!) ?? 'Domiciliario', pedidoId: p.id, numero: numeroPedido(p.id),
+        posicion: u ? { lat: u.lat, lng: u.lng, recibidaEn: u.recibidaEn } : null, senalInterrumpida: !!p.senalPerdidaEn,
+      };
+    });
+    return ok(lista.sort((a, b) => a.nombreCuenta.localeCompare(b.nombreCuenta)));
   }
 
   /** RF-061, AC-068: origen (su posición en vivo) y destino (punto de entrega) para dibujar la ruta. */
   async rutaDomiciliario(domiciliarioTelegramId: string, pedidoId: string): Promise<Resultado<{ origen: Punto & { recibidaEn: Date }; destino: Punto }>> {
-    throw new NoImplementado('SeguimientoServicio.rutaDomiciliario');
+    const p = await this.prisma.pedido.findUnique({ where: { id: pedidoId } });
+    const asignado = p && (await this.prisma.asignacion.findFirst({ where: { pedidoId, domiciliarioTelegramId, estado: 'ACEPTADA' } }));
+    if (!p || !asignado || p.domiciliarioTelegramId !== domiciliarioTelegramId) return fallo(ErrorSeguimiento.SIN_PERMISO, 'Ese pedido no está a tu cargo.');
+    if (p.estado !== 'EN_CAMINO') return fallo(ErrorSeguimiento.ESTADO_NO_PERMITE, 'La ruta se muestra mientras el pedido va «en camino».');
+    const u = await this.prisma.ubicacionDomiciliario.findUnique({ where: { domiciliarioTelegramId } });
+    if (!u) return fallo(ErrorSeguimiento.UBICACION_REQUERIDA, 'Comparte tu ubicación en tiempo real para ver la ruta.');
+    if (p.puntoEntregaLat === null || p.puntoEntregaLng === null) return fallo(ErrorSeguimiento.NO_ENCONTRADO, 'El pedido no tiene punto de entrega.');
+    return ok({ origen: { lat: u.lat, lng: u.lng, recibidaEn: u.recibidaEn }, destino: { lat: p.puntoEntregaLat, lng: p.puntoEntregaLng } });
   }
 
   /** RF-056, AC-057, AC-073: la llama el cron de cada minuto. Devuelve cuántas interrupciones nuevas registró. */
   async revisarSenal(): Promise<number> {
-    throw new NoImplementado('SeguimientoServicio.revisarSenal');
+    const ahora = this.reloj.ahora();
+    const pedidos = await this.prisma.pedido.findMany({ where: { estado: 'EN_CAMINO', senalPerdidaEn: null, domiciliarioTelegramId: { not: null } } });
+    let nuevas = 0;
+    for (const p of pedidos) {
+      const u = await this.prisma.ubicacionDomiciliario.findUnique({ where: { domiciliarioTelegramId: p.domiciliarioTelegramId! } });
+      if (u && ahora.getTime() - u.recibidaEn.getTime() < UMBRAL_SENAL_MS) continue;
+      // Una alerta por interrupción (TC-155): solo si el pedido aún no la tenía registrada.
+      const r = await this.prisma.pedido.updateMany({
+        where: { id: p.id, estado: 'EN_CAMINO', senalPerdidaEn: null },
+        data: { senalPerdidaEn: ahora, senalUltimaLat: u?.lat ?? null, senalUltimaLng: u?.lng ?? null, senalUltimaEn: u?.recibidaEn ?? null },
+      });
+      if (!r.count) continue;
+      nuevas++;
+      const datos = { pedido: numeroPedido(p.id), hora: u ? enColombia(u.recibidaEn).hora : 'sin registro' };
+      await this.avisarPersonal(p.negocioId, 'senal_perdida', datos);
+      await this.notificador.enviar(p.domiciliarioTelegramId!, 'reactivar_ubicacion', { pedido: datos.pedido });
+    }
+    if (nuevas) this.registro.info('señal de ubicación interrumpida', { pedidos: nuevas });
+    return nuevas;
   }
 
   /** AC-070: el domiciliario acepta el texto vigente del uso de su ubicación. */
@@ -114,7 +181,21 @@ export class SeguimientoServicio {
     domiciliarioTelegramId: string,
     aceptacion: { leyoTextoCompleto: boolean; mayorDeEdad: boolean; aceptaTratamiento: boolean; versionTexto: string },
   ): Promise<Resultado> {
-    throw new NoImplementado('SeguimientoServicio.aceptarConsentimientoUbicacion');
+    const vinculo = await this.prisma.vinculacionPersonal.findFirst({
+      where: { rol: 'DOMICILIARIO', estado: 'ACTIVA', usuario: { telegramId: domiciliarioTelegramId } }, include: { usuario: true },
+    });
+    if (!vinculo) return fallo(ErrorSeguimiento.SIN_PERMISO, 'Solo un domiciliario vinculado acepta el uso de su ubicación.');
+    if (!aceptacion.leyoTextoCompleto || !aceptacion.mayorDeEdad || !aceptacion.aceptaTratamiento || aceptacion.versionTexto !== VERSION_TEXTOS) {
+      return fallo(ErrorSeguimiento.CONSENTIMIENTO_REQUERIDO, `Para llevar pedidos debes aceptar el texto vigente:\n\n${TEXTO_UBICACION_DOMICILIARIO}`);
+    }
+    await this.prisma.autorizacionDatos.create({
+      data: {
+        usuarioId: vinculo.usuarioId, negocioId: vinculo.negocioId, tipo: 'UBICACION_DOMICILIARIO', version: VERSION_TEXTOS,
+        lecturaPreviaConfirmada: true, mayorEdadConfirmada: true, fechaAceptacion: this.reloj.ahora(), textoAceptado: TEXTO_UBICACION_DOMICILIARIO,
+      },
+    });
+    this.registro.info('consentimiento de ubicación aceptado', { version: VERSION_TEXTOS });
+    return okVacio();
   }
 
   /** Entrada del webhook: una ubicación del domiciliario. enVivo = mensaje con live_period de Telegram. */
@@ -125,11 +206,46 @@ export class SeguimientoServicio {
     await this.prisma.ubicacionDomiciliario.upsert({
       where: { domiciliarioTelegramId }, update: datos, create: { domiciliarioTelegramId, ...datos },
     });
-    // BR-025: el recorrido se guarda solo mientras hay un pedido «en camino».
     const enCamino = await this.prisma.pedido.findFirst({ where: { domiciliarioTelegramId, estado: 'EN_CAMINO' } });
-    if (enCamino && ubicacion.enVivo) {
-      await this.prisma.recorridoUbicacion.create({ data: { pedidoId: enCamino.id, lat: ubicacion.lat, lng: ubicacion.lng, fechaHora: ahora } });
+    if (!enCamino || !ubicacion.enVivo) return;
+    // BR-025: el recorrido se guarda solo mientras hay un pedido «en camino».
+    await this.prisma.recorridoUbicacion.create({ data: { pedidoId: enCamino.id, lat: ubicacion.lat, lng: ubicacion.lng, fechaHora: ahora } });
+    // RF-062: se mueve el pin de los mensajes de ubicación en vivo de los chats autorizados.
+    for (const m of await this.prisma.mensajeUbicacionChat.findMany({ where: { pedidoId: enCamino.id, activo: true } })) {
+      await this.ubicaciones.actualizar(m.chatTelegramId, m.messageId, ubicacion.lat, ubicacion.lng).catch((e) => this.fallaDeChat('actualizar', e));
     }
+    // AC-058: la señal volvió.
+    if (enCamino.senalPerdidaEn) {
+      const r = await this.prisma.pedido.updateMany({
+        where: { id: enCamino.id, senalPerdidaEn: { not: null } },
+        data: { senalPerdidaEn: null, senalUltimaLat: null, senalUltimaLng: null, senalUltimaEn: null },
+      });
+      if (r.count) await this.avisarPersonal(enCamino.negocioId, 'senal_recuperada', { pedido: numeroPedido(enCamino.id) });
+    }
+  }
+
+  private fallaDeChat(accion: string, e: unknown) {
+    this.registro.error('no se pudo actualizar una ubicación en el chat', { accion, causa: (e as Error)?.message });
+  }
+
+  /** RF-062, BR-029: mensajes de ubicación en vivo para el personal del negocio y el cliente del pedido (si lo hay). */
+  private async iniciarMensajesDeUbicacion(p: Pedido, cliente: string | null, lat: number, lng: number) {
+    const destinos = new Set(await personalDe(this.prisma, p.negocioId, ['ADMIN', 'EMPLEADO']));
+    if (cliente) destinos.add(cliente);
+    for (const chat of destinos) {
+      const messageId = await this.ubicaciones.iniciar(chat, lat, lng).catch((e) => {
+        this.fallaDeChat('iniciar', e);
+        return null;
+      });
+      if (messageId !== null) await this.prisma.mensajeUbicacionChat.create({ data: { pedidoId: p.id, chatTelegramId: chat, messageId } });
+    }
+  }
+
+  /** RF-054, RF-055: al terminar el pedido se detiene la transmisión en los chats. */
+  private async detenerMensajesDeUbicacion(pedidoId: string) {
+    const mensajes = await this.prisma.mensajeUbicacionChat.findMany({ where: { pedidoId, activo: true } });
+    await this.prisma.mensajeUbicacionChat.updateMany({ where: { pedidoId, activo: true }, data: { activo: false } });
+    for (const m of mensajes) await this.ubicaciones.detener(m.chatTelegramId, m.messageId).catch((e) => this.fallaDeChat('detener', e));
   }
 
   /** Pedido a cargo del domiciliario (BR-021) y no finalizado (BR-022). */
@@ -152,14 +268,20 @@ export class SeguimientoServicio {
     }
   }
 
-  /** RF-050 a RF-052, AC-050 a AC-053, AC-067: de «recogido» a «en camino». */
+  /** AC-070: consentimiento de ubicación vigente (no revocado) en la versión mínima que incluye la difusión en chats. */
+  private async tieneConsentimientoVigente(usuarioId: string): Promise<boolean> {
+    const aceptadas = await this.prisma.autorizacionDatos.findMany({ where: { usuarioId, tipo: 'UBICACION_DOMICILIARIO', revocadaEn: null } });
+    return aceptadas.some((a) => numeroDeVersion(a.version) >= numeroDeVersion(VERSION_MINIMA_UBICACION));
+  }
+
+  /** RF-050 a RF-052, AC-050 a AC-053, AC-067, AC-070: de «recogido» a «en camino». */
   async iniciarRecorrido(domiciliarioTelegramId: string, pedidoId: string, confirmado: boolean): Promise<Resultado<Paso>> {
     const { pedido, error } = await this.pedidoPropio(domiciliarioTelegramId, pedidoId);
     if (error) return error;
     if (pedido!.estado !== 'RECOGIDO') return fallo(ErrorSeguimiento.ESTADO_NO_PERMITE, 'Solo un pedido «recogido» puede salir «en camino».');
     const usuario = await this.prisma.usuario.findUniqueOrThrow({ where: { telegramId: domiciliarioTelegramId } });
-    if (!(await this.prisma.autorizacionDatos.findFirst({ where: { usuarioId: usuario.id, tipo: 'UBICACION_DOMICILIARIO', revocadaEn: null } }))) {
-      return fallo(ErrorSeguimiento.CONSENTIMIENTO_REQUERIDO, 'Antes de salir debes aceptar el uso de tu ubicación.');
+    if (!(await this.tieneConsentimientoVigente(usuario.id))) {
+      return fallo(ErrorSeguimiento.CONSENTIMIENTO_REQUERIDO, `Antes de salir debes aceptar el uso de tu ubicación:\n\n${TEXTO_UBICACION_DOMICILIARIO}`);
     }
     const ahora = this.reloj.ahora();
     const ubicacion = await this.prisma.ubicacionDomiciliario.findUnique({ where: { domiciliarioTelegramId } });
@@ -174,9 +296,12 @@ export class SeguimientoServicio {
       return fallo(ErrorSeguimiento.ESTADO_NO_PERMITE, 'Solo un pedido «recogido» puede salir «en camino».');
     }
     await this.prisma.recorridoUbicacion.create({ data: { pedidoId, lat: ubicacion.lat, lng: ubicacion.lng, fechaHora: ahora } });
+    const cliente = await this.clienteDelPedido(pedido!);
     const datos = { pedido: numeroPedido(pedidoId) };
-    if (pedido!.clienteTelegramId) await this.notificador.enviar(pedido!.clienteTelegramId, 'pedido_en_camino', datos);
+    // RF-053: el aviso al cliente lleva el pedido para abrir su mapa en la Mini App (DEC-E101).
+    if (cliente) await this.notificador.enviar(cliente, 'pedido_en_camino', { ...datos, pedidoId });
     await this.avisarPersonal(pedido!.negocioId, 'pedido_en_camino_personal', datos);
+    await this.iniciarMensajesDeUbicacion(pedido!, cliente, ubicacion.lat, ubicacion.lng);
     this.registro.info('pedido en camino', { pedidoId });
     return ok({ requiereConfirmacion: false as const, aplicado: true as const });
   }
@@ -196,8 +321,10 @@ export class SeguimientoServicio {
     if (!(await cambiarEstadoPedido(this.prisma, pedidoId, ['EN_CAMINO'], 'ENTREGADO', domiciliarioTelegramId, ahora, { cobradoConfirmado: exigeCobro }))) {
       return fallo(ErrorSeguimiento.ESTADO_NO_PERMITE, 'Solo un pedido «en camino» se marca entregado.');
     }
+    await this.detenerMensajesDeUbicacion(pedidoId);
     const datos = { pedido: numeroPedido(pedidoId) };
-    if (pedido!.clienteTelegramId) await this.notificador.enviar(pedido!.clienteTelegramId, 'pedido_entregado', datos);
+    const cliente = await this.clienteDelPedido(pedido!);
+    if (cliente) await this.notificador.enviar(cliente, 'pedido_entregado', datos);
     await this.avisarPersonal(pedido!.negocioId, 'pedido_entregado_personal', { ...datos, cobrado: exigeCobro ? 'sí' : 'no aplica' });
     this.registro.info('pedido entregado', { pedidoId });
     return ok({ requiereConfirmacion: false as const, aplicado: true as const });
@@ -220,10 +347,18 @@ export class SeguimientoServicio {
     if (!(await cambiarEstadoPedido(this.prisma, pedidoId, ['EN_CAMINO'], 'CON_NOVEDAD', domiciliarioTelegramId, this.reloj.ahora(), { motivo }))) {
       return fallo(ErrorSeguimiento.ESTADO_NO_PERMITE, 'Solo se registra una novedad en un pedido «en camino».');
     }
+    await this.detenerMensajesDeUbicacion(pedidoId);
     const datos = { pedido: numeroPedido(pedidoId), novedad: motivo };
     await this.avisarPersonal(pedido!.negocioId, 'pedido_con_novedad', datos);
-    if (pedido!.clienteTelegramId) await this.notificador.enviar(pedido!.clienteTelegramId, 'pedido_con_novedad_cliente', { pedido: datos.pedido });
+    const cliente = await this.clienteDelPedido(pedido!);
+    if (cliente) await this.notificador.enviar(cliente, 'pedido_con_novedad_cliente', { pedido: datos.pedido });
     this.registro.info('pedido con novedad', { pedidoId, tipo: novedad.tipo });
     return ok({ requiereConfirmacion: false as const, aplicado: true as const });
   }
+}
+
+/** «v2» → 2; una versión sin número cuenta como 0. */
+function numeroDeVersion(version: string): number {
+  const m = version.match(/(\d+)/);
+  return m ? Number(m[1]) : 0;
 }

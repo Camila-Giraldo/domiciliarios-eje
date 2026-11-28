@@ -3,7 +3,7 @@
  * El contrato se escribió en S3; la implementación la hizo el asistente sin cambiar firmas ni códigos.
  */
 import { EstadoPedido, PrismaClient } from '@prisma/client';
-import { NoImplementado, Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
+import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { esClienteDe, esPersonal, personalDe } from '../../comunes/acceso';
 import { ESTADOS_FINALES, bloquear, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
 import { VERSION_TEXTOS, textoClienteNegocio } from '../../comunes/textos-legales';
@@ -400,6 +400,28 @@ export class PedidosServicio {
    * activos: si el negocio tiene activa la consulta, sus pedidos con estado y resumen; si no, solo el aviso (DEC-E68, DEC-E100).
    */
   async verEstado(clienteTelegramId: string): Promise<Resultado<EstadoPorNegocio[]>> {
-    throw new NoImplementado('PedidosServicio.verEstado');
+    const pedidos = await this.prisma.pedido.findMany({
+      where: { clienteTelegramId, estado: { notIn: ESTADOS_FINALES } }, orderBy: { creadoEn: 'asc' },
+    });
+    if (!pedidos.length) return ok([]);
+    const negocioIds = [...new Set(pedidos.map((p) => p.negocioId))];
+    const negocios = await this.prisma.negocio.findMany({ where: { id: { in: negocioIds } } });
+    const config = new Map((await this.prisma.configuracionNegocio.findMany({ where: { negocioId: { in: negocioIds } } })).map((c) => [c.negocioId, c.consultaEstadoActiva]));
+    const detalles = await this.prisma.detallePedido.findMany({ where: { pedidoId: { in: pedidos.map((p) => p.id) } } });
+    const resultado: EstadoPorNegocio[] = negocios
+      .sort((a, b) => a.nombreComercial.localeCompare(b.nombreComercial))
+      .map((n) => {
+        const consultaActiva = config.get(n.id) ?? true; // DEC-E68: activa por defecto
+        return {
+          negocioId: n.id, nombreComercial: n.nombreComercial, consultaActiva,
+          pedidos: consultaActiva
+            ? pedidos.filter((p) => p.negocioId === n.id).map((p) => ({
+              pedidoId: p.id, numero: numeroPedido(p.id), estado: p.estado, total: p.total,
+              productos: detalles.filter((d) => d.pedidoId === p.id).map((d) => ({ nombre: d.nombreSnapshot, cantidad: d.cantidad })),
+            }))
+            : [],
+        };
+      });
+    return ok(resultado);
   }
 }
