@@ -7,6 +7,8 @@
 export interface Boton {
   texto: string;
   accion: string;
+  /** Si se indica, el botón abre la Mini App en esta dirección (HTTPS) en vez de enviar «accion». */
+  miniApp?: string;
 }
 
 export interface MensajeBot {
@@ -128,6 +130,8 @@ export const T = {
   pedirReferencias: 'Escribe referencias para encontrar el lugar (por ejemplo, «casa azul»), o toca Omitir.',
   omitir: 'Omitir',
   pedirPin: 'Toca «Enviar punto de entrega» para compartir la ubicación exacta con Telegram.',
+  pedirPinMiniApp: 'Tu pedido está casi listo. Toca «Enviar punto de entrega» para compartir la ubicación exacta; después verás el resumen para confirmar.',
+  abrirMiniApp: 'Abrir catálogo',
   elegirPago: '¿Cómo vas a pagar?',
   enviarPedido: 'Enviar pedido',
   posibleDuplicado: 'Hace menos de 5 minutos enviaste un pedido igual. ¿Quieres enviar este también?',

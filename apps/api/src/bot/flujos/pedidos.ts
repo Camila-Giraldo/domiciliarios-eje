@@ -3,7 +3,8 @@
  * confirmar, rechazar, cancelar (REQ-007), marcar listo, consola de despacho y asignación (SPEC-005 REQ-008).
  * El carrito vive en la sesión solo mientras se arma; totales, mínimos, cobertura y duplicados los decide el servicio.
  */
-import { Bot } from 'grammy';
+import { Api, Bot } from 'grammy';
+import { Resultado } from '../../comunes/contrato';
 import { formatoPesos } from '../../comunes/util';
 import {
   Ctx, ESTADOS, SIN_TECLADO, idDe, informar, negocioDelPersonal, pedirConfirmacion, responder, tecladoUbicacion,
@@ -13,6 +14,52 @@ import { Pasos } from '../pasos';
 import { Servicios } from '../servicios';
 
 const SIN_NEGOCIO = 'No tienes un negocio a cargo. Usa /menu para ver tus opciones.';
+
+const items = (carrito: Record<string, number>) => Object.entries(carrito).map(([productoId, cantidad]) => ({ productoId, cantidad }));
+
+const borradorDe = (datos: Record<string, any>) => ({
+  items: items(datos.carrito ?? {}), zonaId: datos.zonaId, direccion: datos.direccion ?? '', referencias: datos.referencias,
+  pin: datos.pin, formaPagoId: datos.formaPagoId,
+});
+
+export interface PedidoDesdeMiniApp {
+  items: { productoId: string; cantidad: number }[];
+  zonaId: string;
+  direccion: string;
+  referencias?: string;
+  formaPagoId: string;
+}
+
+/**
+ * DEC-E110: el cliente armó el pedido en la Mini App; se valida con los servicios, se deja el borrador en su sesión del bot
+ * y el bot le pide en el chat el pin de ubicación nativo. Al recibirlo, el chat muestra el resumen y la confirmación.
+ */
+export async function continuarPedidoEnChat(
+  s: Servicios,
+  api: Api,
+  clienteTelegramId: string,
+  negocioId: string,
+  pedido: PedidoDesdeMiniApp,
+): Promise<Resultado<{ subtotal: number; tarifa: number; total: number }>> {
+  const inicio = await s.pedidos.iniciarPedido(clienteTelegramId, negocioId);
+  if (!inicio.ok) return inicio;
+  const lista = (pedido?.items ?? []).filter((i) => i && Number.isInteger(i.cantidad) && i.cantidad > 0);
+  const cotizacion = await s.pedidos.cotizar(clienteTelegramId, negocioId, lista, pedido?.zonaId ?? '');
+  if (!cotizacion.ok) return cotizacion;
+  if (!pedido.direccion?.trim()) return { ok: false, error: 'DATO_OBLIGATORIO', mensaje: 'Escribe la dirección de entrega.' };
+  const formas = await s.configuracion.formasPagoParaCliente(negocioId);
+  if (!formas.some((f) => f.formaPagoId === pedido.formaPagoId)) {
+    return { ok: false, error: 'FORMA_PAGO_INVALIDA', mensaje: 'Elige una de las formas de pago del negocio.' };
+  }
+  const carrito: Record<string, number> = {};
+  for (const i of lista) carrito[i.productoId] = (carrito[i.productoId] ?? 0) + i.cantidad;
+  await s.sesiones.guardar(clienteTelegramId, {
+    negocioId, flujo: 'pedido', paso: 'pin',
+    datos: { carrito, zonaId: pedido.zonaId, direccion: pedido.direccion.trim(), referencias: pedido.referencias?.trim() || undefined, formaPagoId: pedido.formaPagoId },
+  });
+  await api.sendMessage(clienteTelegramId, T.pedirPinMiniApp, { reply_markup: tecladoUbicacion() });
+  return cotizacion;
+}
 
 export function registrarPedidos(bot: Bot, s: Servicios, pasos: Pasos): void {
   const negocioPersonal = (id: string) => negocioDelPersonal(s, id, ['ADMIN', 'EMPLEADO']);
@@ -129,7 +176,6 @@ export function registrarPedidos(bot: Bot, s: Servicios, pasos: Pasos): void {
     await responder(ctx, { texto: T.elegirZona, botones: zonas.map((z) => [{ texto: `${z.nombreBarrio} (domicilio ${formatoPesos(z.tarifa)})`, accion: `cz:${z.zonaId}` }]) });
   });
 
-  const items = (carrito: Record<string, number>) => Object.entries(carrito).map(([productoId, cantidad]) => ({ productoId, cantidad }));
 
   bot.callbackQuery(/^cz:(.+)$/, async (ctx) => {
     const sesion = await s.sesiones.leer(idDe(ctx));
@@ -162,23 +208,19 @@ export function registrarPedidos(bot: Bot, s: Servicios, pasos: Pasos): void {
 
   pasos.ubicacion.set('pedido', async (ctx, s2, sesion, u) => {
     if (sesion.paso !== 'pin' || !sesion.negocioId) return responder(ctx, T.generico);
-    await s2.sesiones.guardar(idDe(ctx), { paso: 'pago', datos: { ...sesion.datos, pin: { lat: u.lat, lng: u.lng } } });
+    const datos: Record<string, any> = { ...sesion.datos, pin: { lat: u.lat, lng: u.lng } };
+    await s2.sesiones.guardar(idDe(ctx), { paso: 'pago', datos });
     await ctx.reply('Recibí el punto de entrega.', SIN_TECLADO);
+    // Si el pedido viene de la Mini App ya trae la forma de pago (DEC-E110): se pasa directo al resumen.
+    if (datos.formaPagoId) return mostrarResumen(ctx, sesion.negocioId, datos);
     const formas = await s2.configuracion.formasPagoParaCliente(sesion.negocioId);
     if (!formas.length) return responder(ctx, 'El negocio aún no tiene formas de pago configuradas.');
     await responder(ctx, { texto: T.elegirPago, botones: formas.map((f) => [{ texto: f.nombre, accion: `cf:${f.formaPagoId}` }]) });
   });
 
-  const borrador = (datos: Record<string, any>) => ({
-    items: items(datos.carrito ?? {}), zonaId: datos.zonaId, direccion: datos.direccion ?? '', referencias: datos.referencias,
-    pin: datos.pin, formaPagoId: datos.formaPagoId,
-  });
-
-  bot.callbackQuery(/^cf:(.+)$/, async (ctx) => {
-    const sesion = await s.sesiones.leer(idDe(ctx));
-    if (sesion.flujo !== 'pedido' || !sesion.negocioId) return responder(ctx, 'Empieza un pedido con /pedir.');
-    const datos: Record<string, any> = { ...sesion.datos, formaPagoId: ctx.match[1] };
-    const r = await s.pedidos.enviarPedido(idDe(ctx), sesion.negocioId, borrador(datos), { confirmado: false });
+  /** Resumen con total y confirmación (AC-010); el servicio valida todo de nuevo antes de mostrarlo. */
+  async function mostrarResumen(ctx: Ctx, negocioId: string, datos: Record<string, any>) {
+    const r = await s.pedidos.enviarPedido(idDe(ctx), negocioId, borradorDe(datos), { confirmado: false });
     if (!r.ok) return responder(ctx, r.mensaje);
     await s.sesiones.guardar(idDe(ctx), { paso: 'confirmar', datos });
     if (r.valor.tipo !== 'REQUIERE_CONFIRMACION') return responder(ctx, T.error);
@@ -187,12 +229,18 @@ export function registrarPedidos(bot: Bot, s: Servicios, pasos: Pasos): void {
       texto: `Resumen del pedido:\nProductos: ${formatoPesos(subtotal)}\nDomicilio: ${formatoPesos(tarifa)}\nTotal: ${formatoPesos(total)}\nEntrega: ${datos.direccion}${datos.referencias ? ` (${datos.referencias})` : ''}`,
       botones: [[{ texto: T.enviarPedido, accion: 'cE' }, { texto: 'Cancelar', accion: 'x' }]],
     });
+  }
+
+  bot.callbackQuery(/^cf:(.+)$/, async (ctx) => {
+    const sesion = await s.sesiones.leer(idDe(ctx));
+    if (sesion.flujo !== 'pedido' || !sesion.negocioId) return responder(ctx, 'Empieza un pedido con /pedir.');
+    await mostrarResumen(ctx, sesion.negocioId, { ...sesion.datos, formaPagoId: ctx.match[1] });
   });
 
   async function enviar(ctx: Ctx, confirmaDuplicado?: boolean) {
     const sesion = await s.sesiones.leer(idDe(ctx));
     if (sesion.flujo !== 'pedido' || !sesion.negocioId) return responder(ctx, 'Empieza un pedido con /pedir.');
-    const r = await s.pedidos.enviarPedido(idDe(ctx), sesion.negocioId, borrador(sesion.datos), { confirmado: true, confirmaDuplicado });
+    const r = await s.pedidos.enviarPedido(idDe(ctx), sesion.negocioId, borradorDe(sesion.datos), { confirmado: true, confirmaDuplicado });
     if (!r.ok) return responder(ctx, r.mensaje);
     if (r.valor.tipo === 'POSIBLE_DUPLICADO') {
       return responder(ctx, { texto: T.posibleDuplicado, botones: [[{ texto: T.siEnviarOtro, accion: 'cD1' }, { texto: T.noDescartar, accion: 'cD0' }]] });

@@ -5,7 +5,7 @@
 import { Bot } from 'grammy';
 import { formatoPesos } from '../../comunes/util';
 import {
-  NOMBRES_DIAS, argumento, idDe, leerDias, informar, leerHorario, negocioDelPersonal, pedirConfirmacion, responder,
+  NOMBRES_DIAS, argumento, botonMiniApp, idDe, leerDias, informar, leerHorario, negocioDelPersonal, pedirConfirmacion, responder,
 } from '../ayudantes';
 import { T } from '../plantillas';
 import { Pasos } from '../pasos';
@@ -287,6 +287,8 @@ export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): v
     if (!negocioId) return responder(ctx, SIN_NEGOCIO);
     const r = await s.catalogo.catalogoParaPersonal(idDe(ctx), negocioId, 'CHAT');
     if (!r.ok) return responder(ctx, r.mensaje);
+    const miniApp = botonMiniApp(negocioId);
+    if (miniApp.length) await responder(ctx, { texto: 'También puedes gestionar el catálogo en la Mini App.', botones: [miniApp] });
     if (!r.valor.length) return responder(ctx, 'El catálogo está vacío. Agrega productos con /producto_nuevo');
     for (const p of r.valor) {
       const estado = { ACTIVO: 'activo', AGOTADO: 'agotado', DESACTIVADO: 'desactivado' }[p.estado];

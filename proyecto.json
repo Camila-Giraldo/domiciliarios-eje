@@ -29,7 +29,7 @@
     "modulo": "apps/api/src/modulos/{carpeta}",
     "pruebas_modulo": "apps/api/src/modulos/{carpeta}/pruebas",
     "e2e": "apps/miniapp/e2e",
-    "canal_conversacional": "apps/api/src/entradas/telegram",
+    "canal_conversacional": "apps/api/src/bot",
     "interfaz": "apps/miniapp",
     "extensiones_codigo": [
       ".ts",

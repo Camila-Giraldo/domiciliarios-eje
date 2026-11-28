@@ -8,6 +8,7 @@ import {
 import { Bot } from 'grammy';
 import { Resultado } from '../comunes/contrato';
 import { Servicios } from '../bot/servicios';
+import { PedidoDesdeMiniApp, continuarPedidoEnChat } from '../bot/flujos/pedidos';
 import { RolSesion, contextosDe } from '../comunes/perfil';
 import { Entorno } from './configuracion-entorno';
 import { firmarToken, validarInitData, verificarToken } from './seguridad';
@@ -213,14 +214,14 @@ export class MiniAppControlador {
     return responder(await this.s.pedidos.cotizar(req.telegramId, negocioId, b?.items ?? [], b?.zonaId ?? ''));
   }
 
-  @Post('negocios/:negocioId/pedidos')
+  /**
+   * DEC-E110: la Mini App entrega el pedido armado (sin ubicación); el bot pide el pin nativo en el chat y allí se confirma.
+   * La Mini App no crea pedidos directamente: el punto de entrega solo entra por el pin de Telegram (SPEC-004 RF-018).
+   */
+  @Post('negocios/:negocioId/pedidos/continuar-en-chat')
   @HttpCode(200)
-  async enviar(
-    @Req() req: PeticionAutenticada,
-    @Param('negocioId') negocioId: string,
-    @Body() b: { borrador: Parameters<Servicios['pedidos']['enviarPedido']>[2]; confirmado?: boolean; confirmaDuplicado?: boolean },
-  ) {
-    return responder(await this.s.pedidos.enviarPedido(req.telegramId, negocioId, b?.borrador, { confirmado: !!b?.confirmado, confirmaDuplicado: b?.confirmaDuplicado }));
+  async continuarEnChat(@Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string, @Body() b: PedidoDesdeMiniApp) {
+    return responder(await continuarPedidoEnChat(this.s, this.d.bot.api, req.telegramId, negocioId, b));
   }
 
   @Get('mis-pedidos')

@@ -7,7 +7,7 @@ export function teclado(mensaje: MensajeBot): InlineKeyboard | undefined {
   if (!mensaje.botones?.length) return undefined;
   const k = new InlineKeyboard();
   mensaje.botones.forEach((fila, i) => {
-    fila.forEach((b) => k.text(b.texto, b.accion));
+    fila.forEach((b) => (b.miniApp ? k.webApp(b.texto, b.miniApp) : k.text(b.texto, b.accion)));
     if (i < mensaje.botones!.length - 1) k.row();
   });
   return k;

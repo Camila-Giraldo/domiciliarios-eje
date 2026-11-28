@@ -123,3 +123,4 @@ Nunca reutilices un id.
 | DEC-E107 | 2026-11-27 | Un negocio con la suscripción vencida no puede registrar pedidos de otros canales | PREG-010 (revisión S1) | ver docs/preguntas/PREG-010.md | Camila (estudiante) |
 | DEC-E108 | 2026-11-27 | La fecha de un pedido registrado por el negocio es la del momento del registro, automática y no editable | PREG-011 (revisión S1) | ver docs/preguntas/PREG-011.md | Camila (estudiante) |
 | DEC-E109 | 2026-11-27 | Un cliente sin Telegram ejerce sus derechos por el correo de atención del negocio | PREG-012 (revisión S1) | ver docs/preguntas/PREG-012.md | Camila (estudiante) |
+| DEC-E110 | 2026-11-28 | El pedido armado en la Mini App pide el pin de ubicación nativo en el chat del bot | Vacío detectado por el asistente al construir la Mini App: el pin nativo solo existe en el chat | SPEC-004 RF-004 y RF-018 (sin cambiar la SPEC); Mini App del incremento 1 | Camila (estudiante) |

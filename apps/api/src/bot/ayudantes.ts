@@ -72,6 +72,18 @@ export async function negocioDelPersonal(s: Servicios, telegramId: string, roles
   return (vinculos.find((v) => v.negocioId === sesion.negocioId) ?? vinculos[0])?.negocioId ?? null;
 }
 
+/**
+ * Botón que abre la Mini App en el negocio indicado (MINIAPP_URL, HTTPS). Sin la variable configurada no se ofrece,
+ * así el bot sigue funcionando solo por chat.
+ */
+export function botonMiniApp(negocioId: string): Boton[] {
+  const base = process.env.MINIAPP_URL?.trim();
+  if (!base || !base.startsWith('https://')) return [];
+  const url = new URL(base);
+  url.searchParams.set('negocio', negocioId);
+  return [{ texto: T.abrirMiniApp, accion: 'miniapp', miniApp: url.toString() }];
+}
+
 /** Texto que sigue al comando: «/tope 3» → «3». */
 export function argumento(ctx: Ctx): string {
   return typeof ctx.match === 'string' ? ctx.match.trim() : '';

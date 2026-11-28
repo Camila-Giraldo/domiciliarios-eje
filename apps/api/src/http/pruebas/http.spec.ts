@@ -125,17 +125,34 @@ describe('http — catálogo y pedido desde la Mini App', () => {
     expect(chat.ok && r.body.valor).toEqual(chat.ok && chat.valor);
   });
 
-  it('cotiza, pide confirmación y crea el pedido con el pin', async () => {
+  it('DEC-E110: la Mini App cotiza y entrega el pedido al chat, donde llega el pin nativo, el resumen y la confirmación', async () => {
     const ctx = await preparar();
-    const borrador = { items: [{ productoId: ctx.arepa.id, cantidad: 2 }], zonaId: ctx.zona.id, direccion: 'Calle Prueba 12-34', pin: { lat: 5.07, lng: -75.51 }, formaPagoId: ctx.pago.id };
+    const pedido = { items: [{ productoId: ctx.arepa.id, cantidad: 2 }], zonaId: ctx.zona.id, direccion: 'Calle Prueba 12-34', referencias: 'Casa azul', formaPagoId: ctx.pago.id };
     const auth = { Authorization: `Bearer ${ctx.token}` };
-    const cot = await request(app.getHttpServer()).post(`/api/miniapp/negocios/${ctx.negocioId}/cotizacion`).set(auth).send({ items: borrador.items, zonaId: ctx.zona.id }).expect(200);
+    const cot = await request(app.getHttpServer()).post(`/api/miniapp/negocios/${ctx.negocioId}/cotizacion`).set(auth).send({ items: pedido.items, zonaId: ctx.zona.id }).expect(200);
     expect(cot.body.valor).toEqual({ subtotal: 12000, tarifa: 5000, total: 17000 });
-    const paso1 = await request(app.getHttpServer()).post(`/api/miniapp/negocios/${ctx.negocioId}/pedidos`).set(auth).send({ borrador }).expect(200);
-    expect(paso1.body.valor.tipo).toBe('REQUIERE_CONFIRMACION');
-    const paso2 = await request(app.getHttpServer()).post(`/api/miniapp/negocios/${ctx.negocioId}/pedidos`).set(auth).send({ borrador, confirmado: true }).expect(200);
-    expect(paso2.body.valor.tipo).toBe('CREADO');
-    expect(await entorno.prisma.pedido.findFirstOrThrow()).toMatchObject({ estado: 'RECIBIDO', puntoEntregaLat: 5.07, total: 17000 });
+    const r = await request(app.getHttpServer()).post(`/api/miniapp/negocios/${ctx.negocioId}/pedidos/continuar-en-chat`).set(auth).send(pedido).expect(200);
+    expect(r.body.valor).toEqual({ subtotal: 12000, tarifa: 5000, total: 17000 });
+    expect(await entorno.prisma.pedido.count()).toBe(0);
+    // El bot pide el pin en el chat con el botón nativo de ubicación.
+    const llamada = sim.llamadas.filter((l) => l.metodo === 'sendMessage' && String(l.datos.chat_id) === CLIENTE).pop();
+    expect(llamada?.datos.reply_markup.keyboard.flat()[0]).toMatchObject({ request_location: true });
+    await sim.ubicacion(CLIENTE, 5.07, -75.51);
+    expect(sim.ultimo(CLIENTE).texto).toMatch(/Total: \$17\.000/);
+    await sim.boton(CLIENTE, 'cE');
+    expect(await entorno.prisma.pedido.findFirstOrThrow()).toMatchObject({ estado: 'RECIBIDO', puntoEntregaLat: 5.07, total: 17000, referencias: 'Casa azul' });
+  });
+
+  it('la Mini App no puede crear el pedido sin pasar por el pin del chat, ni con datos inválidos', async () => {
+    const ctx = await preparar();
+    const auth = { Authorization: `Bearer ${ctx.token}` };
+    await request(app.getHttpServer()).post(`/api/miniapp/negocios/${ctx.negocioId}/pedidos`).set(auth).send({}).expect(404);
+    const base = { items: [{ productoId: ctx.arepa.id, cantidad: 1 }], zonaId: ctx.zona.id, direccion: 'Calle Prueba 12-34', formaPagoId: ctx.pago.id };
+    const url = `/api/miniapp/negocios/${ctx.negocioId}/pedidos/continuar-en-chat`;
+    expect((await request(app.getHttpServer()).post(url).set(auth).send({ ...base, direccion: '  ' }).expect(422)).body.error).toBe('DATO_OBLIGATORIO');
+    expect((await request(app.getHttpServer()).post(url).set(auth).send({ ...base, formaPagoId: 'otra' }).expect(422)).body.error).toBe('FORMA_PAGO_INVALIDA');
+    expect((await request(app.getHttpServer()).post(url).set(auth).send({ ...base, items: [] }).expect(422)).body.error).toBe('PRODUCTO_NO_DISPONIBLE');
+    expect(sim.enviados(CLIENTE)).toHaveLength(0);
   });
 
   it('otra persona no ve el catálogo, los barrios ni puede gestionar productos del negocio', async () => {

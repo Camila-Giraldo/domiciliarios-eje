@@ -4,7 +4,7 @@
  * así el teléfono personal pasa directo al servicio y nunca queda en la sesión.
  */
 import { Bot } from 'grammy';
-import { Ctx, SIN_TECLADO, idDe, mostrarTextoLegal, nombreCuentaDe, responder, tecladoContacto } from '../ayudantes';
+import { Ctx, SIN_TECLADO, botonMiniApp, idDe, mostrarTextoLegal, nombreCuentaDe, responder, tecladoContacto } from '../ayudantes';
 import { T } from '../plantillas';
 import { Pasos } from '../pasos';
 import { Servicios } from '../servicios';
@@ -27,7 +27,10 @@ export async function entrarConCodigo(ctx: Ctx, s: Servicios, codigo: string): P
     await s.sesiones.guardar(id, { negocioId: r.valor.negocioId });
     if (!r.valor.requiereRegistro) {
       await s.sesiones.terminar(id);
-      return responder(ctx, { texto: 'Bienvenido de nuevo. ¿Hacemos un pedido?', botones: [[{ texto: 'Hacer un pedido', accion: 'cP' }]] });
+      return responder(ctx, {
+        texto: 'Bienvenido de nuevo. ¿Hacemos un pedido?',
+        botones: [[{ texto: 'Hacer un pedido', accion: 'cP' }, ...botonMiniApp(r.valor.negocioId)]],
+      });
     }
     const texto = await s.pedidos.textoAutorizacionCliente(r.valor.negocioId);
     await s.sesiones.guardar(id, { flujo: 'registro_cliente', paso: 'autorizacion', datos: { codigo: limpio, version: texto.version } });
@@ -153,7 +156,7 @@ export function registrarFlujosDeRegistro(bot: Bot, s: Servicios, pasos: Pasos):
     await s2.sesiones.terminar(idDe(ctx));
     if (!r.ok) return void (await ctx.reply(r.mensaje, SIN_TECLADO));
     await ctx.reply('Quedaste registrado como cliente del negocio.', SIN_TECLADO);
-    await responder(ctx, { texto: '¿Hacemos un pedido?', botones: [[{ texto: 'Hacer un pedido', accion: 'cP' }]] });
+    await responder(ctx, { texto: '¿Hacemos un pedido?', botones: [[{ texto: 'Hacer un pedido', accion: 'cP' }, ...botonMiniApp(r.valor.negocioId)]] });
   });
 
   // Texto escrito cuando se espera el botón de contacto: el servicio rechaza el número escrito a mano (AC-003).
