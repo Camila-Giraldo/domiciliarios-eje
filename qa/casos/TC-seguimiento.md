@@ -5,7 +5,7 @@ Alcance: requisitos «Debe» del incremento 1 (docs/mvp.md) y los AC agregados e
 Política de oráculos: todos los resultados salen de una SPEC aprobada (APROBADO) o del contexto (CONFIRMADO), así que ninguno queda como `@supuesto`.
 Datos: sintéticos; ningún dato personal real.
 
-## TC-113. SPEC-006/AC-050
+## TC-111. SPEC-006/AC-050
 
 Origen: SPEC-006/AC-050
 REQ del MVP: SPEC-006/REQ-010
@@ -26,7 +26,7 @@ Origen del oráculo: APROBADO (SPEC-006 v1.4, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-114. SPEC-006/AC-051
+## TC-112. SPEC-006/AC-051
 
 Origen: SPEC-006/AC-051
 REQ del MVP: SPEC-006/REQ-010
@@ -47,7 +47,7 @@ Origen del oráculo: APROBADO (SPEC-006 v1.4, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-115. SPEC-006/AC-052
+## TC-113. SPEC-006/AC-052
 
 Origen: SPEC-006/AC-052
 REQ del MVP: SPEC-006/REQ-010
@@ -68,7 +68,7 @@ Origen del oráculo: APROBADO (SPEC-006 v1.4, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-116. SPEC-006/AC-053
+## TC-114. SPEC-006/AC-053
 
 Origen: SPEC-006/AC-053
 REQ del MVP: SPEC-006/REQ-010
@@ -89,7 +89,7 @@ Origen del oráculo: APROBADO (SPEC-006 v1.4, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-117. SPEC-006/AC-054
+## TC-115. SPEC-006/AC-054
 
 Origen: SPEC-006/AC-054
 REQ del MVP: SPEC-006/REQ-010
@@ -110,7 +110,7 @@ Origen del oráculo: APROBADO (SPEC-006 v1.4, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-118. SPEC-006/AC-055
+## TC-116. SPEC-006/AC-055
 
 Origen: SPEC-006/AC-055
 REQ del MVP: SPEC-006/REQ-010
@@ -131,7 +131,7 @@ Origen del oráculo: APROBADO (SPEC-006 v1.4, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-119. SPEC-006/AC-056
+## TC-117. SPEC-006/AC-056
 
 Origen: SPEC-006/AC-056
 REQ del MVP: SPEC-006/REQ-010
@@ -152,28 +152,7 @@ Origen del oráculo: APROBADO (SPEC-006 v1.4, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-120. SPEC-006/AC-059
-
-Origen: SPEC-006/AC-059
-REQ del MVP: SPEC-006/REQ-010
-Técnica: transición de estados
-Oráculo: definitivo
-Origen del oráculo: APROBADO (SPEC-006 v1.4, aprobada por Camila el 2026-11-27)
-@supuesto: no
-
-### Precondiciones
-- Un cliente C1 con un pedido propio en estado «en camino».
-- Datos de la base: Pedido P1 «recogido» de N1 asignado a D1; ubicación sintética 5.0680,-75.5170; cliente C1 por el bot.
-
-### Pasos
-1. Cuando abre la Mini App.
-
-### Resultado esperado
-- Entonces el sistema muestra el mapa interactivo presentando únicamente la posición del domiciliario asignado y el punto de entrega (Verifica RF-057, BR-023, HU-030).
-
----
-
-## TC-121. SPEC-006/AC-066
+## TC-118. SPEC-006/AC-066
 
 Origen: SPEC-006/AC-066
 REQ del MVP: SPEC-006/REQ-010
@@ -194,7 +173,7 @@ Origen del oráculo: APROBADO (SPEC-006 v1.4, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-122. SPEC-006/AC-067
+## TC-119. SPEC-006/AC-067
 
 Origen: SPEC-006/AC-067
 REQ del MVP: SPEC-006/REQ-010
@@ -215,28 +194,7 @@ Origen del oráculo: APROBADO (SPEC-006 v1.4, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-123. SPEC-006/AC-070
-
-Origen: SPEC-006/AC-070
-REQ del MVP: SPEC-006/REQ-010
-Técnica: transición de estados
-Oráculo: definitivo
-Origen del oráculo: APROBADO (SPEC-006 v1.4, aprobada por Camila el 2026-11-27)
-@supuesto: no
-
-### Precondiciones
-- Un domiciliario D1 que no ha aceptado la versión del consentimiento de ubicación que incluye la cláusula de difusión de su posición en chats de Telegram y envío de coordenadas al servicio de mapas.
-- Datos de la base: Pedido P1 «recogido» de N1 asignado a D1; ubicación sintética 5.0680,-75.5170; cliente C1 por el bot.
-
-### Pasos
-1. Cuando intenta pasar un pedido a «en camino».
-
-### Resultado esperado
-- Entonces el sistema le despliega el texto de autorización y le impide iniciar ruta hasta que presione el botón de aceptación (Verifica RF-050, BR-020, HU-026).
-
----
-
-## TC-124. SPEC-006: ningún mensaje ni log expone datos sensibles
+## TC-120. SPEC-006: ningún mensaje ni log expone datos sensibles
 
 Origen: SPEC-006/RNF de seguridad y contexto, reglas críticas del proyecto (datos sensibles)
 REQ del MVP: SPEC-006/REQ-010

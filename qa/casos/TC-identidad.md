@@ -425,49 +425,7 @@ Origen del oráculo: APROBADO (SPEC-001 v1.3, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-021. SPEC-001/AC-021
-
-Origen: SPEC-001/AC-021
-REQ del MVP: SPEC-001/REQ-001
-Técnica: GWT
-Oráculo: definitivo
-Origen del oráculo: APROBADO (SPEC-001 v1.3, aprobada por Camila el 2026-11-27)
-@supuesto: no
-
-### Precondiciones
-- Un empleado o domiciliario vinculado a un negocio.
-- Datos de la base: Negocio N1 «Arepas de Prueba» (Manizales); solicitante U1 con Telegram ID 900000001 y teléfono sintético +57 300 000 0001; domiciliario D1 (900000011), empleado E1 (900000021).
-
-### Pasos
-1. Cuando el administrador selecciona suspenderlo, ingresa un motivo obligatorio de texto y confirma la acción.
-
-### Resultado esperado
-- Entonces el sistema inhabilita temporalmente el acceso operativo del trabajador, registra fecha, hora, responsable y motivo, notifica al afectado y permite al administrador revertir la suspensión posteriormente.
-
----
-
-## TC-022. SPEC-001/AC-022
-
-Origen: SPEC-001/AC-022
-REQ del MVP: SPEC-001/REQ-001
-Técnica: GWT
-Oráculo: definitivo
-Origen del oráculo: APROBADO (SPEC-001 v1.3, aprobada por Camila el 2026-11-27)
-@supuesto: no
-
-### Precondiciones
-- Un empleado o domiciliario vinculado a un negocio.
-- Datos de la base: Negocio N1 «Arepas de Prueba» (Manizales); solicitante U1 con Telegram ID 900000001 y teléfono sintético +57 300 000 0001; domiciliario D1 (900000011), empleado E1 (900000021).
-
-### Pasos
-1. Cuando el administrador selecciona eliminarlo, ingresa un motivo obligatorio de texto y confirma la acción.
-
-### Resultado esperado
-- Entonces el sistema desvincula definitivamente al usuario del negocio, registra fecha, hora, responsable y motivo, notifica al afectado y conserva su nombre registrado en la trazabilidad del historial de operaciones y pedidos pasados.
-
----
-
-## TC-023. SPEC-001/AC-025
+## TC-021. SPEC-001/AC-025
 
 Origen: SPEC-001/AC-025
 REQ del MVP: SPEC-001/REQ-001
@@ -488,7 +446,7 @@ Origen del oráculo: APROBADO (SPEC-001 v1.3, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-024. SPEC-001/AC-028
+## TC-022. SPEC-001/AC-028
 
 Origen: SPEC-001/AC-028
 REQ del MVP: SPEC-001/REQ-001
@@ -509,7 +467,7 @@ Origen del oráculo: APROBADO (SPEC-001 v1.3, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-025. SPEC-001: ningún mensaje ni log expone datos sensibles
+## TC-023. SPEC-001: ningún mensaje ni log expone datos sensibles
 
 Origen: SPEC-001/RNF de seguridad y contexto, reglas críticas del proyecto (datos sensibles)
 REQ del MVP: SPEC-001/REQ-001

@@ -5,7 +5,7 @@ Alcance: requisitos «Debe» del incremento 1 (docs/mvp.md) y los AC agregados e
 Política de oráculos: todos los resultados salen de una SPEC aprobada (APROBADO) o del contexto (CONFIRMADO), así que ninguno queda como `@supuesto`.
 Datos: sintéticos; ningún dato personal real.
 
-## TC-026. SPEC-002/AC-001
+## TC-024. SPEC-002/AC-001
 
 Origen: SPEC-002/AC-001
 REQ del MVP: SPEC-002/REQ-003
@@ -26,7 +26,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-027. SPEC-002/AC-002
+## TC-025. SPEC-002/AC-002
 
 Origen: SPEC-002/AC-002
 REQ del MVP: SPEC-002/REQ-003
@@ -47,7 +47,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-028. SPEC-002/AC-003
+## TC-026. SPEC-002/AC-003
 
 Origen: SPEC-002/AC-003
 REQ del MVP: SPEC-002/REQ-003
@@ -68,7 +68,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-029. SPEC-002/AC-004
+## TC-027. SPEC-002/AC-004
 
 Origen: SPEC-002/AC-004
 REQ del MVP: SPEC-002/REQ-003
@@ -89,7 +89,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-030. SPEC-002/AC-005
+## TC-028. SPEC-002/AC-005
 
 Origen: SPEC-002/AC-005
 REQ del MVP: SPEC-002/REQ-003
@@ -110,7 +110,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-031. SPEC-002/AC-006
+## TC-029. SPEC-002/AC-006
 
 Origen: SPEC-002/AC-006
 REQ del MVP: SPEC-002/REQ-003
@@ -131,7 +131,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-032. SPEC-002/AC-007
+## TC-030. SPEC-002/AC-007
 
 Origen: SPEC-002/AC-007
 REQ del MVP: SPEC-002/REQ-003
@@ -152,7 +152,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-033. SPEC-002/AC-008
+## TC-031. SPEC-002/AC-008
 
 Origen: SPEC-002/AC-008
 REQ del MVP: SPEC-002/REQ-003
@@ -173,7 +173,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-034. SPEC-002/AC-009
+## TC-032. SPEC-002/AC-009
 
 Origen: SPEC-002/AC-009
 REQ del MVP: SPEC-002/REQ-003
@@ -194,7 +194,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-035. SPEC-002/AC-010
+## TC-033. SPEC-002/AC-010
 
 Origen: SPEC-002/AC-010
 REQ del MVP: SPEC-002/REQ-003
@@ -215,7 +215,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-036. SPEC-002/AC-011
+## TC-034. SPEC-002/AC-011
 
 Origen: SPEC-002/AC-011
 REQ del MVP: SPEC-002/REQ-004
@@ -236,7 +236,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-037. SPEC-002/AC-012
+## TC-035. SPEC-002/AC-012
 
 Origen: SPEC-002/AC-012
 REQ del MVP: SPEC-002/REQ-004
@@ -257,7 +257,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-038. SPEC-002/AC-013
+## TC-036. SPEC-002/AC-013
 
 Origen: SPEC-002/AC-013
 REQ del MVP: SPEC-002/REQ-004
@@ -278,7 +278,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-039. SPEC-002/AC-014
+## TC-037. SPEC-002/AC-014
 
 Origen: SPEC-002/AC-014
 REQ del MVP: SPEC-002/REQ-004
@@ -299,7 +299,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-040. SPEC-002/AC-015
+## TC-038. SPEC-002/AC-015
 
 Origen: SPEC-002/AC-015
 REQ del MVP: SPEC-002/REQ-004
@@ -320,7 +320,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-041. SPEC-002/AC-016
+## TC-039. SPEC-002/AC-016
 
 Origen: SPEC-002/AC-016
 REQ del MVP: SPEC-002/REQ-004
@@ -341,7 +341,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-042. SPEC-002/AC-017
+## TC-040. SPEC-002/AC-017
 
 Origen: SPEC-002/AC-017
 REQ del MVP: SPEC-002/REQ-003
@@ -362,7 +362,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-043. SPEC-002/AC-018
+## TC-041. SPEC-002/AC-018
 
 Origen: SPEC-002/AC-018
 REQ del MVP: SPEC-002/REQ-003
@@ -383,7 +383,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-044. SPEC-002/AC-019
+## TC-042. SPEC-002/AC-019
 
 Origen: SPEC-002/AC-019
 REQ del MVP: SPEC-002/REQ-003
@@ -404,7 +404,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-045. SPEC-002/AC-020
+## TC-043. SPEC-002/AC-020
 
 Origen: SPEC-002/AC-020
 REQ del MVP: SPEC-002/REQ-003
@@ -425,7 +425,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-046. SPEC-002/AC-021
+## TC-044. SPEC-002/AC-021
 
 Origen: SPEC-002/AC-021
 REQ del MVP: SPEC-002/REQ-003
@@ -446,7 +446,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-047. SPEC-002/AC-022
+## TC-045. SPEC-002/AC-022
 
 Origen: SPEC-002/AC-022
 REQ del MVP: SPEC-002/REQ-003
@@ -467,7 +467,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-048. SPEC-002/AC-025
+## TC-046. SPEC-002/AC-025
 
 Origen: SPEC-002/AC-025
 REQ del MVP: SPEC-002/REQ-003
@@ -488,7 +488,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-049. SPEC-002/AC-026
+## TC-047. SPEC-002/AC-026
 
 Origen: SPEC-002/AC-026
 REQ del MVP: SPEC-002/REQ-003
@@ -509,7 +509,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-050. SPEC-002/AC-027
+## TC-048. SPEC-002/AC-027
 
 Origen: SPEC-002/AC-027
 REQ del MVP: SPEC-002/REQ-003
@@ -530,7 +530,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-051. SPEC-002/AC-028
+## TC-049. SPEC-002/AC-028
 
 Origen: SPEC-002/AC-028
 REQ del MVP: SPEC-002/REQ-003
@@ -551,7 +551,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-052. SPEC-002/AC-029
+## TC-050. SPEC-002/AC-029
 
 Origen: SPEC-002/AC-029
 REQ del MVP: SPEC-002/REQ-003
@@ -572,7 +572,7 @@ Origen del oráculo: APROBADO (SPEC-002 v1.6, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-053. SPEC-002: ningún mensaje ni log expone datos sensibles
+## TC-051. SPEC-002: ningún mensaje ni log expone datos sensibles
 
 Origen: SPEC-002/RNF de seguridad y contexto, reglas críticas del proyecto (datos sensibles)
 REQ del MVP: SPEC-002/REQ-003

@@ -5,7 +5,7 @@ Alcance: requisitos «Debe» del incremento 1 (docs/mvp.md) y los AC agregados e
 Política de oráculos: todos los resultados salen de una SPEC aprobada (APROBADO) o del contexto (CONFIRMADO), así que ninguno queda como `@supuesto`.
 Datos: sintéticos; ningún dato personal real.
 
-## TC-096. SPEC-005/AC-001
+## TC-094. SPEC-005/AC-001
 
 Origen: SPEC-005/AC-001
 REQ del MVP: SPEC-005/REQ-008
@@ -26,7 +26,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-097. SPEC-005/AC-002
+## TC-095. SPEC-005/AC-002
 
 Origen: SPEC-005/AC-002
 REQ del MVP: SPEC-005/REQ-008
@@ -47,7 +47,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-098. SPEC-005/AC-003
+## TC-096. SPEC-005/AC-003
 
 Origen: SPEC-005/AC-003
 REQ del MVP: SPEC-005/REQ-008
@@ -68,7 +68,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-099. SPEC-005/AC-004
+## TC-097. SPEC-005/AC-004
 
 Origen: SPEC-005/AC-004
 REQ del MVP: SPEC-005/REQ-008
@@ -89,7 +89,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-100. SPEC-005/AC-005
+## TC-098. SPEC-005/AC-005
 
 Origen: SPEC-005/AC-005
 REQ del MVP: SPEC-005/REQ-008
@@ -110,7 +110,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-101. SPEC-005/AC-006
+## TC-099. SPEC-005/AC-006
 
 Origen: SPEC-005/AC-006
 REQ del MVP: SPEC-005/REQ-008
@@ -131,7 +131,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-102. SPEC-005/AC-007
+## TC-100. SPEC-005/AC-007
 
 Origen: SPEC-005/AC-007
 REQ del MVP: SPEC-005/REQ-008
@@ -152,7 +152,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-103. SPEC-005/AC-008
+## TC-101. SPEC-005/AC-008
 
 Origen: SPEC-005/AC-008
 REQ del MVP: SPEC-005/REQ-008
@@ -173,7 +173,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-104. SPEC-005/AC-009
+## TC-102. SPEC-005/AC-009
 
 Origen: SPEC-005/AC-009
 REQ del MVP: SPEC-005/REQ-008
@@ -194,7 +194,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-105. SPEC-005/AC-010
+## TC-103. SPEC-005/AC-010
 
 Origen: SPEC-005/AC-010
 REQ del MVP: SPEC-005/REQ-009
@@ -215,7 +215,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-106. SPEC-005/AC-011
+## TC-104. SPEC-005/AC-011
 
 Origen: SPEC-005/AC-011
 REQ del MVP: SPEC-005/REQ-009
@@ -236,7 +236,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-107. SPEC-005/AC-012
+## TC-105. SPEC-005/AC-012
 
 Origen: SPEC-005/AC-012
 REQ del MVP: SPEC-005/REQ-009
@@ -257,7 +257,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-108. SPEC-005/AC-013
+## TC-106. SPEC-005/AC-013
 
 Origen: SPEC-005/AC-013
 REQ del MVP: SPEC-005/REQ-009
@@ -278,7 +278,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-109. SPEC-005/AC-014
+## TC-107. SPEC-005/AC-014
 
 Origen: SPEC-005/AC-014
 REQ del MVP: SPEC-005/REQ-009
@@ -299,7 +299,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-110. SPEC-005/AC-017
+## TC-108. SPEC-005/AC-017
 
 Origen: SPEC-005/AC-017
 REQ del MVP: SPEC-005/REQ-009
@@ -320,7 +320,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-111. SPEC-005/AC-018
+## TC-109. SPEC-005/AC-018
 
 Origen: SPEC-005/AC-018
 REQ del MVP: SPEC-005/REQ-008
@@ -341,7 +341,7 @@ Origen del oráculo: APROBADO (SPEC-005 v2.2, aprobada por Camila el 2026-11-27)
 
 ---
 
-## TC-112. SPEC-005: ningún mensaje ni log expone datos sensibles
+## TC-110. SPEC-005: ningún mensaje ni log expone datos sensibles
 
 Origen: SPEC-005/RNF de seguridad y contexto, reglas críticas del proyecto (datos sensibles)
 REQ del MVP: SPEC-005/REQ-008

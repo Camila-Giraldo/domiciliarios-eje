@@ -1,0 +1,31 @@
+{
+  "name": "domiciliarios-eje-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API, webhook del bot y tareas programadas de Domiciliarios Eje (NestJS + Prisma + grammY).",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "jest",
+    "prisma:generate": "prisma generate",
+    "prisma:validate": "prisma validate"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@prisma/client": "^6.0.0",
+    "grammy": "^1.30.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.0.0",
+    "@testcontainers/postgresql": "^10.13.0",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^22.0.0",
+    "jest": "^29.7.0",
+    "prisma": "^6.0.0",
+    "testcontainers": "^10.13.0",
+    "ts-jest": "^29.2.0",
+    "typescript": "^5.6.0"
+  }
+}

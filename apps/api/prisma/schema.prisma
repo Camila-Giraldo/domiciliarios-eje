@@ -1,0 +1,152 @@
+// Esquema de datos de Domiciliarios Eje (ARQ-001 v2.1, modelo de datos conceptual).
+// Contrato inicial escrito en S3 para el módulo identidad (incremento 1); los demás
+// módulos agregan sus modelos al llegar a su S3. Toda tabla de un negocio lleva negocioId.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id                  String               @id @default(uuid())
+  telegramId          String               @unique
+  nombreCuenta        String
+  telefonoVerificado  String?
+  esDuenoPlataforma   Boolean              @default(false)
+  creadoEn            DateTime             @default(now())
+  autorizaciones      AutorizacionDatos[]
+  vinculaciones       VinculacionPersonal[]
+  solicitudesNegocio  SolicitudRegistroNegocio[]
+  solicitudesVinculo  SolicitudVinculacion[]
+}
+
+enum TipoAutorizacion {
+  GENERAL_PLATAFORMA
+  TERMINOS_Y_TRANSMISION
+  UBICACION_DOMICILIARIO
+  CLIENTE_NEGOCIO
+}
+
+model AutorizacionDatos {
+  id                       String           @id @default(uuid())
+  usuarioId                String
+  usuario                  Usuario          @relation(fields: [usuarioId], references: [id])
+  negocioId                String?
+  tipo                     TipoAutorizacion
+  version                  String
+  lecturaPreviaConfirmada  Boolean          @default(false)
+  mayorEdadConfirmada      Boolean
+  fechaAceptacion          DateTime         @default(now())
+}
+
+enum EstadoSolicitud {
+  PENDIENTE
+  APROBADA
+  RECHAZADA
+  CANCELADA
+  EXPIRADA
+}
+
+model SolicitudRegistroNegocio {
+  id                      String          @id @default(uuid())
+  usuarioSolicitanteId    String
+  usuarioSolicitante      Usuario         @relation(fields: [usuarioSolicitanteId], references: [id])
+  nombreComercial         String
+  nombreNormalizado       String
+  ciudad                  String
+  direccionFisica         String
+  telefonoContacto        String
+  correoHabeasData        String
+  terminosVersionAceptada String
+  estado                  EstadoSolicitud @default(PENDIENTE)
+  motivoRechazo           String?
+  creadaEn                DateTime        @default(now())
+  resueltaEn              DateTime?
+  negocioId               String?
+}
+
+model Negocio {
+  id                 String                @id @default(uuid())
+  nombreComercial    String
+  nombreNormalizado  String
+  ciudad             String
+  direccionFisica    String
+  telefonoContacto   String
+  correoHabeasData   String
+  activo             Boolean               @default(true)
+  creadoEn           DateTime              @default(now())
+  accesos            AccesoNegocio[]
+  vinculaciones      VinculacionPersonal[]
+  solicitudesVinculo SolicitudVinculacion[]
+
+  @@unique([nombreNormalizado, ciudad])
+}
+
+enum TipoAcceso {
+  CLIENTE
+  PERSONAL
+}
+
+model AccesoNegocio {
+  id         String     @id @default(uuid())
+  negocioId  String
+  negocio    Negocio    @relation(fields: [negocioId], references: [id])
+  tipo       TipoAcceso
+  codigo     String     @unique
+  enlace     String
+
+  @@unique([negocioId, tipo])
+}
+
+enum Rol {
+  ADMIN
+  EMPLEADO
+  DOMICILIARIO
+}
+
+enum EstadoVinculacion {
+  ACTIVA
+  SUSPENDIDA
+  ELIMINADA
+}
+
+model VinculacionPersonal {
+  id           String            @id @default(uuid())
+  negocioId    String
+  negocio      Negocio           @relation(fields: [negocioId], references: [id])
+  usuarioId    String
+  usuario      Usuario           @relation(fields: [usuarioId], references: [id])
+  rol          Rol
+  estado       EstadoVinculacion @default(ACTIVA)
+  disponible   Boolean           @default(false)
+  creadaEn     DateTime          @default(now())
+  terminadaEn  DateTime?
+}
+
+model SolicitudVinculacion {
+  id             String          @id @default(uuid())
+  negocioId      String
+  negocio        Negocio         @relation(fields: [negocioId], references: [id])
+  usuarioId      String
+  usuario        Usuario         @relation(fields: [usuarioId], references: [id])
+  rolSolicitado  Rol
+  estado         EstadoSolicitud @default(PENDIENTE)
+  motivoRechazo  String?
+  creadaEn       DateTime        @default(now())
+  resueltaEn     DateTime?
+}
+
+model EventoAuditoria {
+  id          String   @id @default(uuid())
+  negocioId   String?
+  entidad     String
+  entidadId   String
+  accion      String
+  actorId     String?
+  motivo      String?
+  fechaHora   DateTime @default(now())
+}

@@ -13,7 +13,7 @@
       "spec": "aprobada",
       "revision": "APTA_CON_RESERVAS",
       "oraculos": "aprobados",
-      "pruebas": "pendiente",
+      "pruebas": "rojas",
       "implementacion": "pendiente",
       "humo": "pendiente",
       "spec_id": "SPEC-001",
