@@ -12,7 +12,7 @@
     "identidad": {
       "spec": "aprobada",
       "revision": "APTA_CON_RESERVAS",
-      "oraculos": "pendiente",
+      "oraculos": "aprobados",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
@@ -22,7 +22,7 @@
     "configuracion": {
       "spec": "aprobada",
       "revision": "APTA",
-      "oraculos": "pendiente",
+      "oraculos": "aprobados",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
@@ -32,7 +32,7 @@
     "catalogo": {
       "spec": "aprobada",
       "revision": "APTA_CON_RESERVAS",
-      "oraculos": "pendiente",
+      "oraculos": "aprobados",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
@@ -42,7 +42,7 @@
     "pedidos": {
       "spec": "aprobada",
       "revision": "APTA",
-      "oraculos": "pendiente",
+      "oraculos": "aprobados",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
@@ -52,7 +52,7 @@
     "despacho": {
       "spec": "aprobada",
       "revision": "APTA_CON_RESERVAS",
-      "oraculos": "pendiente",
+      "oraculos": "aprobados",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
@@ -62,7 +62,7 @@
     "seguimiento": {
       "spec": "aprobada",
       "revision": "APTA_CON_RESERVAS",
-      "oraculos": "pendiente",
+      "oraculos": "aprobados",
       "pruebas": "pendiente",
       "implementacion": "pendiente",
       "humo": "pendiente",
