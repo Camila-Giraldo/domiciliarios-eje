@@ -96,6 +96,19 @@ describe('bot — seguimiento en vivo (SPEC-006 REQ-011, REQ-012)', () => {
     const mapa = sim.llamadas.find((l) => l.metodo === 'sendMessage' && String(l.datos.chat_id) === E1 && webApps(l.datos).length);
     expect(webApps(mapa!.datos)).toEqual([`${URL_MINIAPP}/?negocio=${negocioId}&modo=personal&vista=monitoreo`]);
   });
+
+  // Quien también es personal del negocio debe poder abrir la Mini App como cliente desde el catálogo del chat.
+  it('/pedir ofrece abrir el catálogo con fotos en la Mini App como cliente', async () => {
+    const { negocioId } = await escenario();
+    const p = entorno.prisma;
+    for (let dia = 0; dia < 7; dia++) await p.horarioAtencion.create({ data: { negocioId, diaSemana: dia, apertura: '06:00', cierre: '23:00' } });
+    const categoria = await p.categoriaProducto.create({ data: { negocioId, nombre: 'Comidas', nombreNormalizado: 'comidas' } });
+    await p.producto.create({ data: { negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
+    const sim = new Simulador(entorno.prisma);
+    await sim.texto(C1, '/pedir');
+    const catalogo = sim.llamadas.find((l) => l.metodo === 'sendMessage' && String(l.datos.chat_id) === C1 && webApps(l.datos).length);
+    expect(webApps(catalogo!.datos)).toEqual([`${URL_MINIAPP}/?negocio=${negocioId}&modo=cliente`]);
+  });
 });
 
 describe('bot — «ver estado» y su opción (SPEC-004 REQ-013, SPEC-002 REQ-014)', () => {

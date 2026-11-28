@@ -102,6 +102,9 @@ export function registrarPedidos(bot: Bot, s: Servicios, pasos: Pasos): void {
         : { texto: `${p.nombre} (agotado)`, accion: 'c~' },
     ]);
     filas.push([{ texto: 'Ver carrito', accion: 'cV' }]);
+    // Siempre como cliente: quien también es personal del negocio no cae en la gestión del catálogo.
+    const miniApp = botonMiniApp(negocioId, 'cliente', {}, 'Ver catálogo con fotos');
+    if (miniApp.length) filas.push(miniApp);
     await responder(ctx, { texto: 'Toca un producto para agregarlo al carrito.', botones: filas });
   }
 
