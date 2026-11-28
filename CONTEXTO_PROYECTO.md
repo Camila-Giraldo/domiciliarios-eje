@@ -280,6 +280,7 @@ Respuestas del profesor (reunión 2026-11-24, registradas 2026-11-27):
 - DEC-E113. Al aprobarse la supresión de datos o la revocación de un cliente en un negocio, se borran su cuenta de cliente y su autorización en ese negocio, y sus pedidos de ese negocio se anonimizan de inmediato (nombre, teléfono, dirección, referencias y punto de entrega); los pedidos quedan para historial y reportes. Para volver a pedir debe registrarse y aceptar de nuevo. Responde H-005 de la revisión S1 de SPEC-008.
 - DEC-E114. Al aprobarse la supresión de datos de un administrador, empleado o domiciliario, termina su vinculación con el negocio y se borran sus datos personales; sus acciones pasadas quedan anónimas en la trazabilidad. Si es el único administrador activo de un negocio, el sistema no permite aprobarla: el dueño de la plataforma debe negarla con motivo.
 - DEC-E115. Un reclamo de corrección permite corregir el nombre o el teléfono: el nombre se escribe en el reclamo y el teléfono nuevo se comparte con el botón nativo de contacto de Telegram; al aprobarse el reclamo se aplica el valor nuevo.
+- DEC-E116. Se mantiene Mapbox (DEC-E74). Los Términos de Servicio de Mapbox (actualizados el 31 de marzo de 2024, leídos el 2026-11-28) exigen licencia aparte para aplicaciones «relacionadas con el uso de vehículos», que definen como aplicaciones hechas principalmente para usarse dentro de vehículos o en sistemas de un vehículo. La estudiante interpreta que esa regla aplica a sistemas para vehículos (por ejemplo, un GPS de un carro) y no a esta aplicación de domicilios, y acepta el riesgo documentado. Obligación que sí aplica: como se usa la API de rutas (Directions) con usuarios, se les muestra el aviso de Mapbox: las indicaciones no reemplazan la información de la vía y se deben cumplir las normas de tránsito. Los Product Terms (PDF aparte) no se leyeron. Cierra el vacío 1 de la sección 7.
 - DEC-E81. El servicio es solo para mayores de 18 años, en todos los roles. Cada autorización incluye la declaración «soy mayor de 18 años»; quien no la acepta no puede continuar (Ley 1581 art. 7).
 
 Cambios a decisiones anteriores (2026-11-19, revisión de conflictos):
@@ -347,4 +348,4 @@ Resueltos el 2026-11-21 y el 2026-11-27 (ver 3.11, DEC-E01 a DEC-E109): acceso e
 
 Siguen abiertos (los resuelve el agente de especificación con preguntas en cada SPEC):
 
-1. Si la licencia de Mapbox exige un permiso aparte para una aplicación de domicilios («vehicle usage» en sus términos); los términos de producto no se pudieron leer (DEC-E74).
+1. (resuelto 2026-11-28, ver DEC-E116) Si la licencia de Mapbox exige un permiso aparte para una aplicación de domicilios («vehicle usage» en sus términos).
