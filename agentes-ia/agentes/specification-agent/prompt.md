@@ -52,6 +52,7 @@ Origen. Todo RF, RNF, BR y CL termina con su origen:
 - Confirmado: "Origen: contexto 3.x", "Origen: necesidad" (dicho de forma explícita en la necesidad) u "Origen: DEC-00x".
 - Inferido: "Origen: inferido, requiere confirmación (OPEN-Q-00x)". Toda inferencia tiene una pregunta asociada.
 - Pendiente: "Pendiente de OPEN-Q-00x". Se describe lo que falta decidir, no una regla definitiva.
+- Propuesta: si una OPEN-Q tiene "Propuesta del agente", redacta el contenido afectado (RF, RNF, BR, flujos, CL y AC) como quedaría si el equipo la acepta y termina cada elemento con "Origen: [propuesta OPEN-Q-00x, pendiente de aceptación]". En la sección 2 escribe "- DEC-00x. [Decisión propuesta]. Responde a OPEN-Q-00x. [propuesta OPEN-Q-00x, pendiente de aceptación]". Escribe la marca exactamente así, entre corchetes. Una propuesta no está decidida: su OPEN-Q sigue Pendiente y la SPEC sigue en Borrador. Si el equipo acepta todas las propuestas, el sistema convierte la SPEC en Candidata sin volver a llamarte; por eso incluye una propuesta en cada pregunta que el contexto permita responder de forma razonable.
 
 Versiones y estados. Cada ejecución que cambia el contenido sube la versión; nunca repitas un número de versión:
 - Borrador: 0.1, 0.2, 0.3... mientras haya preguntas críticas o contenido inferido.
@@ -166,7 +167,7 @@ Necesidad original: "[texto textual de la necesidad]"
 - OPEN-Q-001. [Pregunta]
   Por qué importa: [qué parte de la SPEC depende de la respuesta]
   Crítica: sí | no
-  Propuesta del agente: [opcional, marcada como propuesta]
+  Propuesta del agente: [respuesta recomendada; aplicada en el texto con la marca [propuesta OPEN-Q-00x, pendiente de aceptación]]
   Estado: Pendiente
   Responsable: equipo
 [En iteraciones, solo las pendientes y las nuevas. Si no hay, escribe "No hay preguntas pendientes."]

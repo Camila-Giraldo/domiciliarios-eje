@@ -59,6 +59,7 @@ Especificaciones y Arquitectura (preguntas una a una en la terminal, resumen y a
 ```text
 python agentes-ia/agente.py specification-agent "Necesidad de una funcionalidad"
 python agentes-ia/agente.py specification-agent "Respuestas o correcciones" --continuar SPEC-001
+python agentes-ia/agente.py specification-agent "El equipo acepta las propuestas de la SPEC-001"
 python agentes-ia/agente.py specification-agent "El equipo aprueba la SPEC-001" --continuar SPEC-001
 python agentes-ia/agente.py architecture-agent "Propón la arquitectura" --aprobada SPEC-001 SPEC-002
 python agentes-ia/agente.py specification-agent "priorizar MVP" --aprobada SPEC-001 --adjuntar docs/mvp.md
@@ -66,6 +67,7 @@ python agentes-ia/agente.py architecture-agent "cortar MVP" --adjuntar docs/mvp.
 ```
 
 - «El equipo aprueba la X» no usa el modelo: congela la última Candidata tal cual. Se niega si quedan preguntas pendientes.
+- «El equipo acepta las propuestas de la X» tampoco usa el modelo: el agente ya redactó cada propuesta con la marca `[propuesta OPEN-Q-00x, pendiente de aceptación]`; el comando la marca como aceptada, responde las preguntas y sube la versión (Borrador 0.x pasa a Candidata 1.0). Se niega, sin cambiar nada, si una pregunta pendiente no trae propuesta o no la tiene aplicada en el texto. Si rechazas o cambias alguna propuesta, responde con `--continuar` como siempre.
 - Una respuesta cortada se guarda como `_INCOMPLETA` y nunca se reutiliza; una versión aprobada nunca se duplica.
 - `--epica EPIC-001` adjunta todas las SPEC aprobadas de una épica.
 

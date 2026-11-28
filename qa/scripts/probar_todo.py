@@ -149,6 +149,39 @@ def main() -> int:
         texto = ruta.read_text(encoding="utf-8")
         caso("evidencia registrada", "| specification-agent | modelo-x | tarea de prueba |" in texto)
 
+        # 7. aceptar propuestas sin modelo
+        borradores = raiz / "agentes-ia" / "salidas" / "specification-agent" / "borradores" / "SPEC-001"
+        borradores.mkdir(parents=True, exist_ok=True)
+        marca = "[propuesta OPEN-Q-001, pendiente de aceptación]"
+        borrador = (
+            "# SPEC-001. Prueba - Versión 0.1\nEstado: Borrador\nModo: Inicial\n\n"
+            "## Preguntas de aclaración\n- OPEN-Q-001. ¿Plazo?\n  Por qué importa: x\n  Crítica: sí\n"
+            "  Propuesta del agente: 7 días\n  Estado: Pendiente\n  Responsable: equipo\n\n"
+            "## Especificación\n### 2. Contexto\n- DEC-001. Plazo de 7 días. Responde a OPEN-Q-001. " + marca + "\n"
+            "### 5. Requisitos funcionales\n- RF-001. El sistema debe vencer a los 7 días. Origen: " + marca + "\n"
+            "### 15. Preguntas abiertas\n- OPEN-Q-001: Pendiente.\n### 17. Historial de cambios\n- Versión 0.1: creación.\n\n"
+            "## Siguiente paso\nResponder OPEN-Q-001.\n"
+        )
+        (borradores / "SPEC-001_v0.1.md").write_text(borrador, encoding="utf-8")
+        env = dict(os.environ, SDD_PROYECTO=str(raiz), PYTHONIOENCODING="utf-8")
+        r = subprocess.run([sys.executable, "agentes-ia/agente.py", "specification-agent",
+                            "El equipo acepta las propuestas de la SPEC-001"], cwd=raiz, env=env,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        salida = borradores / "SPEC-001_v1.0.md"
+        texto = salida.read_text(encoding="utf-8") if salida.exists() else ""
+        caso("aceptar propuestas sin modelo deja Candidata 1.0",
+             r.returncode == 0 and "Estado: Candidata" in texto and "pendiente de aceptación" not in texto
+             and "- OPEN-Q-001: Respondida (DEC-001)." in texto and "aceptación de propuestas sin modelo" in texto,
+             (r.stdout + r.stderr).strip()[-300:])
+        sin_propuesta = borrador.replace("  Propuesta del agente: 7 días\n", "")
+        (borradores / "SPEC-001_v1.0.md").unlink(missing_ok=True)
+        (borradores / "SPEC-001_v0.1.md").write_text(sin_propuesta, encoding="utf-8")
+        r = subprocess.run([sys.executable, "agentes-ia/agente.py", "specification-agent",
+                            "El equipo acepta las propuestas de la SPEC-001"], cwd=raiz, env=env,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        caso("aceptar propuestas se niega si una pregunta no trae propuesta",
+             r.returncode != 0 and not salida.exists() and "no tiene propuesta" in (r.stdout + r.stderr))
+
     # 7. independencia
     prohibidos = re.compile(r"pharma|disfarma|\.claude|claude code|claude -p|opencode", re.I)
     hallazgos = []

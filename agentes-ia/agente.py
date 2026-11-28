@@ -146,6 +146,13 @@ MARCA_INCOMPLETA = "_INCOMPLETA"
 # «El equipo aprueba la SPEC-003» o «El equipo aprueba la ARQ-005»: se resuelve sin modelo.
 PATRON_APROBACION = re.compile(r"^\s*el\s+equipo\s+aprueba\s+(?:la|el)\s+([A-Z]+-\d{3})\b", re.I)
 MODELO_APROBACION = "ninguno (aprobación sin modelo)"
+# «El equipo acepta las propuestas de la SPEC-008»: aplica las propuestas del agente sin modelo.
+PATRON_ACEPTACION = re.compile(
+    r"^\s*el\s+equipo\s+acepta\s+(?:todas\s+)?las\s+propuestas\s+de\s+(?:la|el)\s+([A-Z]+-\d{3})\b", re.I
+)
+MODELO_ACEPTACION = "ninguno (aceptación de propuestas sin modelo)"
+MARCA_PROPUESTA = "[propuesta {id}, pendiente de aceptación]"
+MARCA_ACEPTADA = "[propuesta {id}, aceptada por el equipo]"
 
 
 def leer_encabezado_spec(texto, prefijo="SPEC"):
@@ -327,6 +334,112 @@ def preparar_aprobacion(config, prefijo, id_doc):
             + (f"\n{cola}" if cola else "")
         )
     return anterior, texto.rstrip("\n")
+
+
+def preparar_aceptacion(config, prefijo, id_doc):
+    """Acepta todas las propuestas del agente de la última versión sin pasar por el modelo.
+
+    El agente ya redactó el texto con cada propuesta aplicada y marcada
+    «[propuesta OPEN-Q-00x, pendiente de aceptación]». Aquí solo se cambian las marcas,
+    el estado de cada pregunta, la versión, el historial y el «Siguiente paso». Si una
+    pregunta pendiente no trae propuesta o su propuesta no está aplicada en el texto,
+    no se hace nada: esa pregunta necesita una respuesta del equipo y una llamada normal.
+    """
+    anterior = ultima_version_spec(config, id_doc)
+    if "aprobadas" in anterior.parts:
+        sys.exit(f"{relativa(anterior)} está aprobada y congelada: no tiene propuestas pendientes.")
+    texto = anterior.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if texto.startswith("<!--") and "-->" in texto:
+        texto = texto[texto.index("-->") + 3:].lstrip("\n")
+    datos = leer_encabezado_spec(texto, prefijo)
+    if datos is None:
+        sys.exit(f"{relativa(anterior)} no tiene encabezado de {prefijo}.")
+    _, nombre, version, estado = datos
+
+    bloque = re.search(r"^## Preguntas de aclaración[^\n]*\n(.*?)(?=^## |\Z)", texto, re.M | re.S)
+    if not bloque:
+        sys.exit(f"{relativa(anterior)} no tiene bloque «## Preguntas de aclaración».")
+    pendientes = [
+        p for p in parsear_preguntas(texto) if p["estado"].lower().startswith("pendiente")
+    ]
+    if not pendientes:
+        sys.exit(f"{relativa(anterior)} no tiene preguntas pendientes que aceptar.")
+
+    # Cada pregunta pendiente debe traer propuesta y tenerla aplicada en el texto.
+    problemas = []
+    for p in pendientes:
+        inicio = bloque.group(1).find(f"- {p['id']}.")
+        siguiente = re.search(r"^- (?:OPEN|ARCH)-Q-\d{3}\.", bloque.group(1)[inicio + 1:], re.M)
+        fin = inicio + 1 + siguiente.start() if siguiente else len(bloque.group(1))
+        p["bloque"] = bloque.group(1)[inicio:fin]
+        if "Propuesta del agente:" not in p["bloque"]:
+            problemas.append(f"{p['id']}: no tiene propuesta del agente")
+        elif MARCA_PROPUESTA.format(id=p["id"]) not in texto:
+            problemas.append(f"{p['id']}: la propuesta no está aplicada en el texto")
+    if problemas:
+        sys.exit(
+            "No se aceptó nada. Estas preguntas necesitan respuesta del equipo y una llamada "
+            "normal con --continuar:\n  - " + "\n  - ".join(problemas)
+        )
+
+    ids = [p["id"] for p in pendientes]
+    nuevo_bloque = bloque.group(1)
+    for p in pendientes:
+        respondida = re.sub(
+            r"Estado:\s*Pendiente",
+            "Estado: Respondida (propuesta del agente aceptada por el equipo, sin modelo)",
+            p["bloque"], count=1,
+        )
+        nuevo_bloque = nuevo_bloque.replace(p["bloque"], respondida, 1)
+    texto = texto[:bloque.start(1)] + nuevo_bloque + texto[bloque.end(1):]
+    for id_q in ids:
+        texto = texto.replace(MARCA_PROPUESTA.format(id=id_q), MARCA_ACEPTADA.format(id=id_q))
+        dec = re.search(rf"^- (DEC-\d{{3}})\..*{re.escape(MARCA_ACEPTADA.format(id=id_q))}", texto, re.M)
+        texto = re.sub(
+            rf"^- {id_q}: Pendiente\.?.*$",
+            f"- {id_q}: Respondida ({dec.group(1) if dec else 'propuesta aceptada'}).",
+            texto, count=1, flags=re.M,
+        )
+
+    # Versión: queda Candidata si no hay nada pendiente ni inferido; si no, sigue en Borrador.
+    mayor, menor = (int(x) for x in version.split("."))
+    queda_algo = contar_pendientes(texto) or "Origen: inferido" in texto or "Pendiente de OPEN-Q" in texto
+    if queda_algo:
+        nuevo_estado, nueva = "Borrador", f"{mayor}.{menor + 1}"
+    elif "borrador" in estado.lower():
+        nuevo_estado, nueva = "Candidata", f"{max(mayor, 1)}.0" if mayor == 0 else f"{mayor}.{menor + 1}"
+    else:
+        nuevo_estado, nueva = "Candidata", f"{mayor}.{menor + 1}"
+    texto = re.sub(
+        rf"^#\s*{re.escape(id_doc)}\.\s*(.+?)\s*-\s*Versi[oó]n\s*\d+\.\d+\s*$",
+        f"# {id_doc}. {nombre} - Versión {nueva}", texto, count=1, flags=re.M,
+    )
+    texto = PATRON_ESTADO.sub(f"Estado: {nuevo_estado}", texto, count=1)
+    texto = re.sub(r"^Modo:\s*.*$", "Modo: Iteración (aceptación de propuestas sin modelo)", texto, count=1, flags=re.M)
+
+    nota = (
+        f"- Versión {nueva}: el equipo aceptó las propuestas del agente en {', '.join(ids)}; "
+        f"se aplicaron sin modelo y sin cambios de redacción."
+    )
+    lineas = texto.split("\n")
+    entradas = [i for i, linea in enumerate(lineas) if re.match(r"^- Versión \d+\.\d+", linea)]
+    if entradas:
+        lineas.insert(entradas[-1] + 1, nota)
+    else:
+        lineas.append(nota)
+    texto = "\n".join(lineas)
+
+    siguiente = re.search(r"^## Siguiente paso\s*$", texto, re.M)
+    if siguiente:
+        fin = re.search(r"^## ", texto[siguiente.end():], re.M)
+        cola = texto[siguiente.end() + fin.start():] if fin else ""
+        paso = (
+            f"Revisen la Candidata y apruébenla con «El equipo aprueba la {id_doc}»."
+            if nuevo_estado == "Candidata"
+            else f"Queda contenido pendiente o inferido: respondan y ejecuten con --continuar {id_doc}."
+        )
+        texto = texto[:siguiente.end()] + f"\n{paso}\n" + (f"\n{cola}" if cola else "")
+    return anterior, texto.rstrip("\n"), ids
 
 
 def organizar_existentes(nombre_agente):
@@ -638,7 +751,11 @@ def sugerencia_siguiente(estado, id_doc, nombre_agente):
         )
     if "análisis" in texto or "analisis" in texto:
         return f"Responde las preguntas de análisis y ejecuta de nuevo con --continuar {id_doc}."
-    return f"Responde las preguntas abiertas y ejecuta de nuevo con --continuar {id_doc}."
+    return (
+        f"Responde las preguntas abiertas y ejecuta de nuevo con --continuar {id_doc}. "
+        f'Si aceptas todas las propuestas del agente, sin gastar modelo: python agente.py {nombre_agente} '
+        f'"El equipo acepta las propuestas de la {id_doc}"'
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -797,6 +914,30 @@ def main():
         if args.adjuntar:
             peticion += "\n\nArchivos de referencia (léelos con leer_archivo): " + ", ".join(args.adjuntar)
         sys.exit(herramientas.ejecutar_paso(paso, args.modulo, peticion))
+
+    # Aceptar todas las propuestas del agente tampoco pasa por el modelo: ya están redactadas.
+    aceptacion = PATRON_ACEPTACION.match(peticion) if por_spec else None
+    if aceptacion:
+        id_doc = normalizar_id(
+            aceptacion.group(1), rf"{re.escape(prefijo)}-\d{{3}}", f"{prefijo}-001", "la petición"
+        )
+        if args.continuar and args.continuar.upper() != id_doc:
+            sys.exit(f"--continuar {args.continuar} no coincide con {id_doc} de la petición.")
+        anterior, respuesta, ids = preparar_aceptacion(config, prefijo, id_doc)
+        print(f"Aceptando sin modelo las propuestas de {', '.join(ids)}, a partir de: {relativa(anterior)}")
+        datos = imprimir_resumen(respuesta, prefijo)
+        if args.no_guardar:
+            print("\n--no-guardar: no se guardó nada.")
+            return
+        archivo = guardar_spec(config, args.agente, peticion, respuesta, MODELO_ACEPTACION, False)
+        print(f"Guardada: {relativa(archivo)}")
+        PROYECTO_PY.registrar_evidencia(
+            PROYECTO, args.agente, MODELO_ACEPTACION, peticion, f"{relativa(anterior)}",
+            f"{relativa(archivo)} (propuestas {', '.join(ids)} aceptadas por una persona)",
+        )
+        if datos:
+            print(f"Siguiente: {sugerencia_siguiente(datos[3], datos[0], args.agente)}")
+        return
 
     # Aprobar no pasa por el modelo: un modelo puede reescribir el texto revisado o fallar.
     aprobacion = PATRON_APROBACION.match(peticion) if por_spec else None
