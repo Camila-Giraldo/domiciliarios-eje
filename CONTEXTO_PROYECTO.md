@@ -286,6 +286,12 @@ Respuestas del profesor (reunión 2026-11-24, registradas 2026-11-27):
 - DEC-E119. La fecha y hora de la autorización de datos en un pedido del negocio las pone el sistema al guardar el pedido con la casilla marcada, junto con la versión vigente del aviso; no se pueden editar.
 - DEC-E120. Si el teléfono de un pedido del negocio coincide con un cliente del bot en ese negocio, ese cliente solo recibe los avisos de cada estado y el mapa en camino (DEC-E93); no lo ve en «mis pedidos» ni lo puede cancelar; el pedido lo maneja el negocio.
 - DEC-E121. Plan del incremento 4: REQ-015 incluye los AC-011 y AC-012 de SPEC-009 creados en la revisión S1; la parte de AC-007 sobre el borrado del recorrido a 30 días se prueba en el incremento 5 con ese borrado (REQ-020); en el incremento 4 se prueba la conservación de 1 año.
+- DEC-E122. Cada producto lleva la cantidad de unidades disponibles para vender, obligatoria al registrarlo y al modificarlo; el personal escribe las disponibles y las apartadas por pedidos en curso se muestran aparte.
+- DEC-E123. Las unidades se apartan del inventario cuando el cliente envía el pedido confirmado; si no alcanzan, el pedido no se crea y se le informa cuántas quedan.
+- DEC-E124. Las unidades apartadas se descuentan definitivamente al entregar el pedido (domiciliario o, en el local, el empleado o el administrador); si el pedido se cancela o se rechaza vuelven a disponibles; si termina con novedad se descuentan y el negocio ajusta la cantidad a mano si el producto regresó.
+- DEC-E125. Un producto con 0 unidades disponibles se muestra agotado automáticamente y vuelve a estar disponible al subir su cantidad; el agotado manual (DEC-E46) se mantiene y prevalece aunque haya unidades.
+- DEC-E126. Los pedidos que registra el negocio apartan y descuentan unidades igual que los del bot; los valores libres no afectan el inventario.
+- DEC-E127. Al activar el inventario, los productos existentes quedan con 0 unidades disponibles hasta que el personal registre su cantidad; la gestión del catálogo le recuerda cuáles faltan.
 - DEC-E81. El servicio es solo para mayores de 18 años, en todos los roles. Cada autorización incluye la declaración «soy mayor de 18 años»; quien no la acepta no puede continuar (Ley 1581 art. 7).
 
 Cambios a decisiones anteriores (2026-11-19, revisión de conflictos):
