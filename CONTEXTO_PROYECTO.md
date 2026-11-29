@@ -292,6 +292,10 @@ Respuestas del profesor (reunión 2026-11-24, registradas 2026-11-27):
 - DEC-E125. Un producto con 0 unidades disponibles se muestra agotado automáticamente y vuelve a estar disponible al subir su cantidad; el agotado manual (DEC-E46) se mantiene y prevalece aunque haya unidades.
 - DEC-E126. Los pedidos que registra el negocio apartan y descuentan unidades igual que los del bot; los valores libres no afectan el inventario.
 - DEC-E127. Al activar el inventario, los productos existentes quedan con 0 unidades disponibles hasta que el personal registre su cantidad; la gestión del catálogo le recuerda cuáles faltan.
+- DEC-E128. Al marcar el domiciliario un pedido «entregado», el cliente recibe un aviso para confirmar que lo recibió («Sí, lo recibí» o «No lo recibí»); el pedido queda «entregado» de una vez y la respuesta se guarda en la trazabilidad, sin cambiar estado, ventas ni inventario.
+- DEC-E129. Si el cliente responde que no recibió el pedido, se registra el reclamo en la trazabilidad y se avisa de inmediato al administrador y al empleado para que lo resuelvan por fuera del bot; el pedido no cambia de estado.
+- DEC-E130. Si el cliente no responde, el pedido queda «sin confirmar por el cliente»; los botones sirven 24 horas desde la entrega y solo vale la primera respuesta.
+- DEC-E131. La confirmación se pide a todo cliente con Telegram del negocio (también al de un pedido del negocio cuyo teléfono coincide, DEC-E93); si la forma de pago se cobra al entregar, el aviso dice cuánto cobró el domiciliario. No aplica a pedidos en el local.
 - DEC-E81. El servicio es solo para mayores de 18 años, en todos los roles. Cada autorización incluye la declaración «soy mayor de 18 años»; quien no la acepta no puede continuar (Ley 1581 art. 7).
 
 Cambios a decisiones anteriores (2026-11-19, revisión de conflictos):
