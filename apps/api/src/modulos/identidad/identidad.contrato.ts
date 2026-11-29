@@ -481,6 +481,13 @@ export class IdentidadServicio {
     return total;
   }
 
+  /** Consulta para el bot (B2): a qué negocio activo lleva un código o enlace, para decirle a la persona a dónde se une. */
+  async negocioDeAcceso(codigo: string): Promise<{ negocioId: string; nombreComercial: string; ciudad: string; tipo: 'CLIENTE' | 'PERSONAL' } | null> {
+    const acceso = await this.prisma.accesoNegocio.findUnique({ where: { codigo: (codigo ?? '').trim() }, include: { negocio: true } });
+    if (!acceso || !acceso.negocio.activo) return null;
+    return { negocioId: acceso.negocioId, nombreComercial: acceso.negocio.nombreComercial, ciudad: acceso.negocio.ciudad, tipo: acceso.tipo };
+  }
+
   /** RF-020, AC-020: solo el administrador del negocio ve el acceso de personal. */
   async consultarAccesoPersonal(actorTelegramId: string, negocioId: string): Promise<Resultado<AccesoPublico>> {
     if ((await rolEn(this.prisma, actorTelegramId, negocioId)) !== 'ADMIN') {

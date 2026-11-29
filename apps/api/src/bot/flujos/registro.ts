@@ -21,6 +21,9 @@ const aceptacion = (version: string) => ({ leyoTextoCompleto: true, mayorDeEdad:
 export async function entrarConCodigo(ctx: Ctx, s: Servicios, codigo: string): Promise<void> {
   const id = idDe(ctx);
   const limpio = codigo.trim().toUpperCase();
+  // Se dice a qué negocio lleva el código antes de cualquier paso, para que la persona sepa a dónde se une.
+  const negocio = await s.identidad.negocioDeAcceso(limpio);
+  const nombre = negocio ? `«${negocio.nombreComercial}» (${negocio.ciudad})` : 'el negocio';
   if (limpio.startsWith('CLI-')) {
     const r = await s.pedidos.ingresarComoCliente(id, limpio);
     if (!r.ok) return responder(ctx, r.mensaje);
@@ -28,10 +31,11 @@ export async function entrarConCodigo(ctx: Ctx, s: Servicios, codigo: string): P
     if (!r.valor.requiereRegistro) {
       await s.sesiones.terminar(id);
       return responder(ctx, {
-        texto: 'Bienvenido de nuevo. ¿Hacemos un pedido?',
+        texto: `Bienvenido de nuevo a ${nombre}. ¿Hacemos un pedido?`,
         botones: [[{ texto: 'Hacer un pedido', accion: 'cP' }, ...botonMiniApp(r.valor.negocioId, 'cliente')]],
       });
     }
+    await responder(ctx, `Vas a registrarte como cliente de ${nombre}.`);
     const texto = await s.pedidos.textoAutorizacionCliente(r.valor.negocioId);
     await s.sesiones.guardar(id, { flujo: 'registro_cliente', paso: 'autorizacion', datos: { codigo: limpio, version: texto.version } });
     return mostrarTextoLegal(ctx, texto.texto, 'cl:g');
@@ -39,7 +43,7 @@ export async function entrarConCodigo(ctx: Ctx, s: Servicios, codigo: string): P
   if (limpio.startsWith('PER-')) {
     await s.sesiones.guardar(id, { flujo: 'vinculacion', paso: 'rol', datos: { codigo: limpio } });
     return responder(ctx, {
-      texto: T.elegirRol,
+      texto: negocio ? `Vas a unirte al personal de ${nombre}. ¿Cuál será tu papel?` : T.elegirRol,
       botones: [[{ texto: T.rolEmpleado, accion: 'vi:E' }, { texto: T.rolDomiciliario, accion: 'vi:D' }]],
     });
   }

@@ -9,6 +9,16 @@ import { Boton, NOVEDADES, T } from '../plantillas';
 import { Pasos } from '../pasos';
 import { Servicios } from '../servicios';
 
+/** Productos y datos del cliente para el domiciliario: nombre, dirección (con referencias) y teléfono. */
+function datosDelCliente(v: { productos: { nombre: string; cantidad: number }[]; nombreCliente: string; direccion: string; referencias?: string; telefono: string }): string {
+  return [
+    v.productos.map((p) => `${p.cantidad} × ${p.nombre}`).join('\n'),
+    `Cliente: ${v.nombreCliente}`,
+    `Dirección: ${v.direccion}${v.referencias ? ` (${v.referencias})` : ''}`,
+    `Teléfono: ${v.telefono}`,
+  ].join('\n');
+}
+
 export function registrarDomiciliario(bot: Bot, s: Servicios, pasos: Pasos): void {
   bot.callbackQuery(/^a([AR]):(.+)$/, async (ctx) => {
     const acepta = ctx.match[1] === 'A';
@@ -48,13 +58,7 @@ export function registrarDomiciliario(bot: Bot, s: Servicios, pasos: Pasos): voi
   bot.callbackQuery(/^dV:(.+)$/, async (ctx) => {
     const r = await s.despacho.detalleParaDomiciliario(idDe(ctx), ctx.match[1]);
     if (!r.ok) return responder(ctx, r.mensaje);
-    const v = r.valor;
-    await responder(ctx, [
-      v.productos.map((p) => `${p.cantidad} × ${p.nombre}`).join('\n'),
-      `Cliente: ${v.nombreCliente}`,
-      `Dirección: ${v.direccion}${v.referencias ? ` (${v.referencias})` : ''}`,
-      `Teléfono: ${v.telefono}`,
-    ].join('\n'));
+    await responder(ctx, datosDelCliente(r.valor));
   });
 
   bot.callbackQuery(/^(!?)dG:(.+)$/, async (ctx) => {
@@ -70,8 +74,11 @@ export function registrarDomiciliario(bot: Bot, s: Servicios, pasos: Pasos): voi
     if (!r.ok) return responder(ctx, r.mensaje);
     if (r.valor.requiereConfirmacion) return pedirConfirmacion(ctx, '¿Confirmas que sales «en camino» con este pedido?', `dC:${ctx.match[2]}`);
     const negocioId = await negocioDelPersonal(s, idDe(ctx), ['DOMICILIARIO']);
+    // Al salir se muestran de una vez los datos de la entrega (SPEC-005 RF-010: pedido activo a su cargo).
+    const detalle = await s.despacho.detalleParaDomiciliario(idDe(ctx), ctx.match[2]);
     await responder(ctx, {
       texto: `Vas «en camino». Mantén activa tu ubicación en tiempo real hasta entregar.
+${detalle.ok ? `\nDatos de la entrega:\n${datosDelCliente(detalle.valor)}\n` : ''}
 ${T.avisoRutas}`,
       botones: negocioId ? [botonMiniApp(negocioId, 'domiciliario', { pedido: ctx.match[2] }, 'Ver ruta en el mapa')] : [],
     });

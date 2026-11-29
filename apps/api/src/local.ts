@@ -3,7 +3,6 @@
  * y las tareas del cron de cada minuto corren aquí mismo. Uso: npm run bot:local (lee apps/api/.env).
  * Solo para el computador de desarrollo; en producción el bot entra por el webhook de Vercel.
  */
-import { COMANDOS_INICIO } from './bot/comandos';
 import 'reflect-metadata';
 import { armarDependencias } from './http/aplicacion';
 
@@ -29,7 +28,16 @@ async function arrancar() {
     process.exit(1);
   }
   await bot.api.deleteWebhook();
-  await bot.api.setMyCommands(COMANDOS_INICIO);
+  await bot.api.setMyCommands([
+    { command: 'menu', description: 'Ver mis opciones' },
+    { command: 'registrar_negocio', description: 'Registrar mi negocio' },
+    { command: 'pedir', description: 'Hacer un pedido' },
+    { command: 'mis_pedidos', description: 'Mis pedidos en curso' },
+    { command: 'ver_estado', description: 'Estado de mis pedidos' },
+    { command: 'servicios', description: 'Mis servicios (domiciliario)' },
+    { command: 'privacidad', description: 'Mis datos, consultas y reclamos' },
+    { command: 'cancelar', description: 'Cancelar lo que estoy haciendo' },
+  ]);
   console.log('Bot local escuchando. Escríbele desde Telegram. Ctrl+C para detenerlo.');
   await bot.start({ drop_pending_updates: true });
 }

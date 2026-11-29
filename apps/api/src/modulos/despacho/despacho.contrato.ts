@@ -283,6 +283,11 @@ export class DespachoServicio {
       nombreCliente = usuario?.nombreCuenta ?? '';
       telefono = cliente?.telefonoVerificado ?? usuario?.telefonoVerificado ?? '';
     }
+    // SPEC-009: pedido registrado por el negocio, con el teléfono de contacto que escribió el personal.
+    if (!pedido.clienteTelegramId && pedido.telefonoContacto) {
+      nombreCliente = 'Cliente sin cuenta';
+      telefono = pedido.telefonoContacto;
+    }
     return ok({
       productos: detalles.map((d) => ({ nombre: d.nombreSnapshot, cantidad: d.cantidad })),
       nombreCliente,
