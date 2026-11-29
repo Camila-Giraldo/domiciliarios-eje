@@ -76,3 +76,14 @@ S1 (hecho por el asistente) revisó los cambios en qa/revision/informe-inventari
 | TC-229 | SPEC-004/AC-031 | Cancelación automática por suscripción vencida | RF-021 nombra solo al cliente y al negocio (S1 H-001) | También devuelve las unidades, como toda cancelación | Aprobada por Camila (2026-11-28) | aprobado |
 
 Camila aprobó el 2026-11-28 los 17 casos del incremento 6 y las cuatro propuestas de S2.
+
+## Incremento 7: confirmación de recibido por el cliente (2026-11-29)
+
+S1 (hecho por el asistente) revisó los cambios en qa/revision/informe-confirmacion.md: APTA_CON_RESERVAS (H-001 a H-004, menores). S2 diseñó 8 TC (TC-237 a TC-244) en qa/casos/TC-confirmacion.md. Cuatro oráculos dependen de una interpretación de S2:
+
+| TC | AC | Resultado esperado | Origen del dato | Propuesta de S2 | Decisión humana | Estado |
+|---|---|---|---|---|---|---|
+| TC-237 | SPEC-006/AC-076 | Aviso de entregado existente | Ya existe «Tu pedido fue entregado. ¡Gracias!» (S1 H-002) | El aviso de confirmación lo reemplaza para quien debe confirmar | Pendiente | pendiente |
+| TC-239 | SPEC-006/AC-078 | Qué dice el aviso del reclamo al negocio | RF-066 dice «con el número del pedido» (S1 H-003) | Número del pedido, nombre del domiciliario y hora de la entrega; sin teléfono ni dirección | Pendiente | pendiente |
+| TC-240 | SPEC-006/AC-079 | Límite de las 24 horas | RF-067 dice «durante 24 horas» (S1 H-001) | Vale hasta las 24 horas exactas; un segundo después ya no | Pendiente | pendiente |
+| TC-243 | SPEC-007/AC-018 | Pedidos donde no se pidió confirmación | RF-010 no los menciona (S1 H-004) | «no aplica» para pedidos anteriores al cambio, en el local o sin cliente con Telegram | Pendiente | pendiente |

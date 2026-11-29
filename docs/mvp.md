@@ -44,6 +44,8 @@ rondas_de_negociacion: 0
 | SPEC-004/REQ-025 | SPEC-004 | Incremento 6 | telegram | AC-029, AC-030, AC-031 (cubre RF-020, RF-021) | SPEC-003/REQ-024, SPEC-004/REQ-006 | CONFIRMADO (DEC-E123, DEC-E124) |
 | SPEC-006/REQ-026 | SPEC-006 | Incremento 6 | telegram | AC-074, AC-075 (cubre RF-063) | SPEC-004/REQ-025, SPEC-006/REQ-010 | CONFIRMADO (DEC-E124) |
 | SPEC-009/REQ-027 | SPEC-009 | Incremento 6 | telegram | AC-013, AC-014 (cubre RF-014, RF-015) | SPEC-004/REQ-025, SPEC-009/REQ-015 | CONFIRMADO (DEC-E124, DEC-E126) |
+| SPEC-006/REQ-028 | SPEC-006 | Incremento 7 | telegram | AC-076, AC-077, AC-078, AC-079, AC-080 (cubre RF-064 a RF-067) | SPEC-006/REQ-010 | CONFIRMADO (DEC-E128 a DEC-E131) |
+| SPEC-007/REQ-029 | SPEC-007 | Incremento 7 | telegram | AC-018 (cubre RF-010) | SPEC-006/REQ-028, SPEC-007/REQ-018 | CONFIRMADO (DEC-E128 a DEC-E130) |
 
 ### Bloqueados
 - Ninguno. Todos los requisitos disponen de criterios de aceptación verificables en formato Dado/Cuando/Entonces y especificaciones aprobadas.
@@ -58,6 +60,7 @@ rondas_de_negociacion: 0
 - Incremento 4: Pedidos registrados por el negocio (SPEC-009) y suspensión o eliminación de personal; usa el punto de entrega en el mapa del incremento 3.
 - Incremento 5: Historial y reportes (SPEC-007) y consulta y depuración de recorridos a los 30 días; necesita pedidos del bot y del negocio.
 - Incremento 6: Inventario por producto (SPEC-003, SPEC-004, SPEC-006, SPEC-009): cantidad, reserva al enviar el pedido y descuento al entregar; se agregó tras las pruebas del MVP (DEC-E122 a DEC-E127).
+- Incremento 7: Confirmación de recibido por el cliente (SPEC-006, SPEC-007); se agregó tras las pruebas del MVP (DEC-E128 a DEC-E131).
 
 ## Corte técnico         (dueño: Arquitectura)
 
@@ -90,6 +93,8 @@ rondas_de_negociacion: 0
 | SPEC-004/REQ-025 | pedidos | B1 | M (Reserva atómica de unidades al enviar el pedido y devolución al rechazar o cancelar) | Concurrencia: UPDATE condicional SQL | real | 6.2 |
 | SPEC-006/REQ-026 | seguimiento | B1 | S (Descuento definitivo de unidades al entregar o con novedad) | Ninguno | real | 6.3 |
 | SPEC-009/REQ-027 | pedidos_negocio | B1 | S (Reserva y descuento en pedidos del negocio; valores libres sin inventario) | Ninguno | real | 6.4 |
+| SPEC-006/REQ-028 | seguimiento | B2 | S (Aviso al cliente con «Sí, lo recibí» o «No lo recibí», plazo de 24 horas y aviso al negocio del reclamo) | Ninguno | real | 7.1 |
+| SPEC-007/REQ-029 | reportes | B1 | S (Confirmación del cliente en historial y trazabilidad) | Ninguno | real | 7.2 |
 
 **Orden de construcción por dependencias**:
 1. **Incremento 1 (MVP Conversacional Básico)**: `identidad` (REQ-001, REQ-002) -> `configuracion` (REQ-003, REQ-004) -> `catalogo` (REQ-005) -> `pedidos` (REQ-006, REQ-007) -> `despacho` (REQ-008, REQ-009) -> `seguimiento` (REQ-010).
@@ -98,6 +103,7 @@ rondas_de_negociacion: 0
 4. **Incremento 4 (Pedidos Manuales del Negocio y Gestión de Personal)**: `pedidos_negocio` (REQ-015) -> `identidad` (REQ-016) -> `despacho` (REQ-017).
 5. **Incremento 5 (Historial, Reportes y Depuración)**: `reportes` (REQ-018, REQ-019) -> `seguimiento` (REQ-020).
 6. **Incremento 6 (Inventario)**: `catalogo` (REQ-024) -> `pedidos` (REQ-025) -> `seguimiento` (REQ-026) -> `pedidos_negocio` (REQ-027).
+7. **Incremento 7 (Confirmación de recibido)**: `seguimiento` (REQ-028) -> `reportes` (REQ-029).
 
 **Qué no cabe en el plazo y propuesta de recorte**:
 - Todo el alcance cabe dentro del modelo serverless desplegado en Vercel Hobby + Supabase Free (DEC-E80, DEC-E96). No se requiere recortar ningún requisito. La distribución en 5 incrementos verticales garantiza la entrega progresiva y la validación continua.
@@ -126,3 +132,4 @@ rondas_de_negociacion: 0
 - Ajuste antes de S2 del incremento 4 (2026-11-28): se agregan a SPEC-009/REQ-015 los AC-011 (RF-013) y AC-012 (fecha automática de RF-002), creados en la revisión S1; la parte de AC-007 sobre el borrado del recorrido a 30 días se prueba en el incremento 5 con REQ-020 (DEC-E121). Pidió y aprobó: Camila. Aplicó: el asistente Claude Code, sin modelo.
 - Ajuste tras S2 del incremento 5 (2026-11-28): se agregan a SPEC-007/REQ-018 los AC-014, AC-016 y AC-017, y a REQ-019 el AC-015, creados en la revisión S1. Pidió y aprobó: Camila. Aplicó: el asistente Claude Code, sin modelo.
 - Incremento 6 agregado (2026-11-28): inventario por producto con SPEC-003 v1.3, SPEC-004 v1.4, SPEC-006 v1.5 y SPEC-009 v1.3 (REQ-024 a REQ-027; DEC-E122 a DEC-E127). Pidió y aprobó: Camila. Aplicó: el asistente Claude Code, sin modelo.
+- Incremento 7 agregado (2026-11-29): confirmación de recibido por el cliente con SPEC-006 v1.6 y SPEC-007 v1.4 (REQ-028 y REQ-029; DEC-E128 a DEC-E131). Pidió y aprobó: Camila. Aplicó: el asistente Claude Code, sin modelo.

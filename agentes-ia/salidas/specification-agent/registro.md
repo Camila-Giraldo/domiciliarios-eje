@@ -72,3 +72,5 @@
 - 2026-11-28 23:55 | SPEC-009 | versión 1.3 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-009_v1.3.md | El equipo aprueba la SPEC-009
 - 2026-11-29 01:10 | SPEC-006 | versión 1.6 | Candidata | ninguno (cambio manual sin modelo) | borradores\SPEC-006\SPEC-006_v1.6.md | Confirmación de recibido por el cliente pedida por Camila: al marcar entregado, el cliente confirma o reclama (DEC-E128 a DEC-E131).
 - 2026-11-29 01:10 | SPEC-007 | versión 1.4 | Candidata | ninguno (cambio manual sin modelo) | borradores\SPEC-007\SPEC-007_v1.4.md | Confirmación de recibido por el cliente pedida por Camila: al marcar entregado, el cliente confirma o reclama (DEC-E128 a DEC-E131).
+- 2026-11-29 01:20 | SPEC-006 | versión 1.6 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-006_v1.6.md | El equipo aprueba la SPEC-006
+- 2026-11-29 01:20 | SPEC-007 | versión 1.4 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-007_v1.4.md | El equipo aprueba la SPEC-007
