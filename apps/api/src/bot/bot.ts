@@ -6,6 +6,7 @@ import { Bot, BotConfig, Context } from 'grammy';
 import { Ctx, SIN_TECLADO, idDe, nombreCuentaDe, responder, telefonoDe } from './ayudantes';
 import { AYUDA_ADMIN, AYUDA_CLIENTE, AYUDA_DOMICILIARIO, AYUDA_DUENO, AYUDA_EMPLEADO, T } from './plantillas';
 import { Pasos } from './pasos';
+import { aplicarMenu, botonMenuDe, comandosDe, huellaMenu } from './comandos';
 import { Servicios } from './servicios';
 import { entrarConCodigo, esCodigoDeAcceso, registrarFlujosDeRegistro } from './flujos/registro';
 import { registrarAdministracion } from './flujos/administracion';
@@ -43,6 +44,19 @@ const COMANDOS_PERSONAL = new Set([
   'accesos', 'zonas', 'horario', 'festivos', 'datos', 'consulta_estado', 'servicios', 'disponible', 'no_disponible',
 ]);
 
+/** Envía la lista de comandos y el botón de menú del chat solo si cambiaron desde la última vez. */
+async function actualizarMenu(ctx: Ctx, s: Servicios): Promise<void> {
+  if (!ctx.chat || ctx.chat.type !== 'private') return;
+  const perfil = await s.perfil(idDe(ctx));
+  if (!perfil.usuarioId) return;
+  const comandos = comandosDe(perfil);
+  const boton = botonMenuDe(perfil);
+  const huella = huellaMenu(comandos, boton);
+  if ((await s.menuHuella.leer(idDe(ctx))) === huella) return;
+  await aplicarMenu(ctx.api, ctx.chat.id, comandos, boton);
+  await s.menuHuella.guardar(idDe(ctx), huella);
+}
+
 export function crearBot(token: string, s: Servicios, opciones: OpcionesBot = {}): Bot {
   const bot = new Bot(token, { botInfo: opciones.botInfo, client: opciones.client });
   const pasos = new Pasos();
@@ -54,6 +68,8 @@ export function crearBot(token: string, s: Servicios, opciones: OpcionesBot = {}
     // La cuenta de DUENO_TELEGRAM_ID queda como dueña con cualquier mensaje (para las demás no consulta la base).
     await s.asegurarDueno(idDe(ctx), nombreCuentaDe(ctx));
     await next();
+    // Después de atender: la lista de comandos y el botón de menú siguen los papeles que la persona tenga ahora.
+    await actualizarMenu(ctx, s).catch((e) => s.registro.error('no se pudo actualizar el menú del chat', { causa: (e as Error)?.message }));
   });
 
   // SPEC-001 BR-017: quien quedó suspendido y no tiene otro papel activo recibe el aviso al usar una opción del personal.

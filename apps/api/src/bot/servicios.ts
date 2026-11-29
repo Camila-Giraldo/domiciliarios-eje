@@ -26,6 +26,8 @@ export interface Servicios {
   perfil: (telegramId: string) => ReturnType<typeof perfilDe>;
   suspendidos: (telegramId: string) => ReturnType<typeof suspendidosDe>;
   asegurarDueno: (telegramId: string, nombreCuenta: string) => Promise<void>;
+  /** Huella del menú de Telegram ya enviado a la persona (bot/comandos.ts). */
+  menuHuella: { leer: (telegramId: string) => Promise<string | null>; guardar: (telegramId: string, huella: string) => Promise<void> };
   /** Cliente o personal del negocio (para datos de consulta como barrios y formas de pago). */
   esDelNegocio: (telegramId: string, negocioId: string) => Promise<boolean>;
   reloj: Reloj;
@@ -48,6 +50,12 @@ export function armarServicios(
     perfil: (telegramId) => perfilDe(prisma, telegramId),
     suspendidos: (telegramId) => suspendidosDe(prisma, telegramId),
     asegurarDueno: (telegramId, nombreCuenta) => asegurarDueno(prisma, telegramId, nombreCuenta),
+    menuHuella: {
+      leer: async (telegramId) => (await prisma.usuario.findUnique({ where: { telegramId }, select: { menuHuella: true } }))?.menuHuella ?? null,
+      guardar: async (telegramId, huella) => {
+        await prisma.usuario.updateMany({ where: { telegramId }, data: { menuHuella: huella } });
+      },
+    },
     esDelNegocio: async (telegramId, negocioId) => (await esClienteDe(prisma, telegramId, negocioId)) || (await esPersonal(prisma, telegramId, negocioId)),
     reloj,
     registro,

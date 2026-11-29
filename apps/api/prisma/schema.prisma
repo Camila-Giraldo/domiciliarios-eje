@@ -19,6 +19,8 @@ model Usuario {
   nombreCuenta       String
   telefonoVerificado String?
   esDuenoPlataforma  Boolean                    @default(false)
+  /// Huella de la lista de comandos y el botón de menú que ya se enviaron a su chat (solo presentación).
+  menuHuella         String?
   creadoEn           DateTime                   @default(now())
   autorizaciones     AutorizacionDatos[]
   vinculaciones      VinculacionPersonal[]
