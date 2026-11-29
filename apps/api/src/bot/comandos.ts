@@ -29,6 +29,8 @@ const ADMIN: Comando[] = [
   { command: 'despacho', description: 'Pedidos sin domiciliario y carga de cada uno' },
   { command: 'registrar_pedido', description: 'Registrar un pedido que llegó por otro canal' },
   { command: 'personal', description: 'Suspender, eliminar o reactivar personal' },
+  { command: 'historial', description: 'Historial y trazabilidad de pedidos' },
+  { command: 'reportes', description: 'Reportes por estado, zona y ventas' },
   { command: 'solicitudes', description: 'Solicitudes de personal' },
   { command: 'catalogo', description: 'Productos del negocio' },
   { command: 'producto_nuevo', description: 'Agregar un producto' },
@@ -45,6 +47,7 @@ const EMPLEADO: Comando[] = [
   { command: 'pedidos', description: 'Pedidos en curso' },
   { command: 'despacho', description: 'Pedidos sin domiciliario' },
   { command: 'registrar_pedido', description: 'Registrar un pedido que llegó por otro canal' },
+  { command: 'historial', description: 'Historial y trazabilidad de pedidos' },
   { command: 'catalogo', description: 'Productos del negocio' },
   { command: 'producto_nuevo', description: 'Agregar un producto' },
 ];

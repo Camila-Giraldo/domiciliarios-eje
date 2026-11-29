@@ -233,7 +233,7 @@ export const AYUDA_ADMIN =
   'Opciones del administrador:\n' +
   '/pedidos — pedidos en curso\n/despacho — pedidos sin domiciliario y carga de cada uno\n' +
   '/solicitudes — solicitudes de personal\n/personal — suspender, eliminar o reactivar personal\n/accesos — enlaces y códigos del negocio\n' +
-  '/registrar_pedido — registrar un pedido que llegó por otro canal\n' +
+  '/registrar_pedido — registrar un pedido que llegó por otro canal\n/historial — historial y trazabilidad\n/reportes — reportes por estado, zona y ventas\n' +
   '/catalogo — productos · /categoria_nueva Nombre · /producto_nuevo\n' +
   '/tope 3 — pedidos simultáneos por domiciliario (1 a 7)\n' +
   '/zona_nueva Barrio, 5000 · /zonas\n' +
@@ -244,7 +244,7 @@ export const AYUDA_ADMIN =
   '/privacidad — tus datos y los trámites de datos de tus clientes';
 
 export const AYUDA_EMPLEADO =
-  'Opciones del empleado:\n/pedidos — pedidos en curso\n/despacho — pedidos sin domiciliario\n/registrar_pedido — registrar un pedido que llegó por otro canal\n/catalogo — productos · /categoria_nueva Nombre · /producto_nuevo\n' +
+  'Opciones del empleado:\n/pedidos — pedidos en curso\n/despacho — pedidos sin domiciliario\n/registrar_pedido — registrar un pedido que llegó por otro canal\n/historial — historial y trazabilidad\n/catalogo — productos · /categoria_nueva Nombre · /producto_nuevo\n' +
   '/privacidad — tus datos, consultas y reclamos';
 
 export const AYUDA_DOMICILIARIO =

@@ -15,6 +15,7 @@ async function arrancar() {
     servicios.despacho.expirarAsignacionesVencidas().catch((e) => console.error('cron de cada minuto:', (e as Error).message));
     servicios.privacidad.aplicarDiferidas().catch((e) => console.error('cron de cada minuto:', (e as Error).message));
     servicios.seguimiento.revisarSenal().catch((e) => console.error('cron de cada minuto:', (e as Error).message));
+    servicios.seguimiento.depurarRecorridos().catch((e) => console.error('cron de cada minuto:', (e as Error).message));
   }, 60_000);
   setInterval(() => {
     servicios.identidad.expirarSolicitudesVencidas().catch((e) => console.error('cron diario:', (e as Error).message));

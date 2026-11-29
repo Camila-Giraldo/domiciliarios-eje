@@ -5,7 +5,8 @@
  */
 import { Pedido, PrismaClient } from '@prisma/client';
 import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
-import { esPersonal, personalDe } from '../../comunes/acceso';
+import { esPersonal, personalDe, rolEn } from '../../comunes/acceso';
+import { NOMBRE_SUPRIMIDO, nombresDe } from '../../comunes/nombres';
 import { ESTADOS_FINALES, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
 import { TEXTO_UBICACION_DOMICILIARIO, VERSION_TEXTOS } from '../../comunes/textos-legales';
 import { clienteParaAvisos } from '../../comunes/cliente-pedido';
@@ -184,12 +185,46 @@ export class SeguimientoServicio {
   /** RF-056, AC-057, AC-073: la llama el cron de cada minuto. Devuelve cuántas interrupciones nuevas registró. */
   /** RF-059, AC-064, AC-065, CL-011: recorrido de un pedido terminado de su negocio. Solo el administrador (DEC-E33). */
   async recorridoPedido(actorTelegramId: string, pedidoId: string): Promise<Resultado<RecorridoHistorico>> {
-    throw new Error('No implementado');
+    const p = await this.prisma.pedido.findUnique({ where: { id: pedidoId } });
+    if (!p || (await rolEn(this.prisma, actorTelegramId, p.negocioId)) !== 'ADMIN') {
+      return fallo(ErrorSeguimiento.SIN_PERMISO, 'Solo el administrador del negocio consulta los recorridos.');
+    }
+    if (!ESTADOS_FINALES.includes(p.estado)) {
+      return fallo(ErrorSeguimiento.ESTADO_NO_PERMITE, 'El recorrido se consulta cuando el pedido terminó; mientras va en camino usa el mapa en vivo.');
+    }
+    const fin = await this.finDe(p);
+    const vencido = this.reloj.ahora().getTime() - fin.fechaHora.getTime() > CONSERVACION_RECORRIDO_MS;
+    const puntos = vencido ? [] : await this.prisma.recorridoUbicacion.findMany({ where: { pedidoId }, orderBy: { fechaHora: 'asc' } });
+    const responsable = (await nombresDe(this.prisma, [fin.actorTelegramId])).get(fin.actorTelegramId) ?? NOMBRE_SUPRIMIDO;
+    return ok({
+      pedidoId: p.id, numero: numeroPedido(p.id), estadoFinal: p.estado, finalizadoEn: fin.fechaHora, responsable, disponible: !vencido,
+      puntos: puntos.map((x) => ({ lat: x.lat, lng: x.lng, fechaHora: x.fechaHora })),
+      entrega: p.puntoEntregaLat !== null && p.puntoEntregaLng !== null ? { lat: p.puntoEntregaLat, lng: p.puntoEntregaLng } : null,
+      ...(vencido ? { aviso: 'El recorrido se eliminó por la política de privacidad: se guarda 30 días después de terminar el pedido.' } : {}),
+    });
+  }
+
+  /** Momento y responsable de la finalización: el último cambio al estado final del pedido. */
+  private async finDe(p: Pedido): Promise<{ fechaHora: Date; actorTelegramId: string }> {
+    const ev = await this.prisma.trazabilidadEstadoPedido.findFirst({ where: { pedidoId: p.id, estadoNuevo: p.estado }, orderBy: { fechaHora: 'desc' } });
+    return ev ? { fechaHora: ev.fechaHora, actorTelegramId: ev.actorTelegramId } : { fechaHora: p.creadoEn, actorTelegramId: '' };
   }
 
   /** RF-060, BR-025: la llama el cron de cada minuto. Borra los puntos de los pedidos terminados hace más de 720 horas. */
   async depurarRecorridos(): Promise<number> {
-    throw new Error('No implementado');
+    const conPuntos = await this.prisma.recorridoUbicacion.findMany({ distinct: ['pedidoId'], select: { pedidoId: true } });
+    if (!conPuntos.length) return 0;
+    const pedidos = await this.prisma.pedido.findMany({ where: { id: { in: conPuntos.map((x) => x.pedidoId) }, estado: { in: ESTADOS_FINALES } } });
+    const ahora = this.reloj.ahora().getTime();
+    let depurados = 0;
+    for (const p of pedidos) {
+      const fin = await this.finDe(p);
+      if (ahora - fin.fechaHora.getTime() <= CONSERVACION_RECORRIDO_MS) continue;
+      const r = await this.prisma.recorridoUbicacion.deleteMany({ where: { pedidoId: p.id } });
+      if (r.count) depurados++;
+    }
+    if (depurados) this.registro.info('recorridos depurados a los 30 días', { pedidos: depurados });
+    return depurados;
   }
 
   async revisarSenal(): Promise<number> {

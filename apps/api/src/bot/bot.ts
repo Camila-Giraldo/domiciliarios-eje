@@ -40,7 +40,7 @@ async function menu(ctx: Ctx, s: Servicios): Promise<void> {
 
 /** Comandos del personal del negocio (administrador, empleado o domiciliario). */
 const COMANDOS_PERSONAL = new Set([
-  'pedidos', 'despacho', 'catalogo', 'categoria_nueva', 'categorias', 'producto_nuevo', 'registrar_pedido', 'solicitudes', 'personal',
+  'pedidos', 'despacho', 'catalogo', 'categoria_nueva', 'categorias', 'producto_nuevo', 'registrar_pedido', 'solicitudes', 'personal', 'historial', 'reportes',
   'accesos', 'zonas', 'horario', 'festivos', 'datos', 'consulta_estado', 'servicios', 'disponible', 'no_disponible',
 ]);
 

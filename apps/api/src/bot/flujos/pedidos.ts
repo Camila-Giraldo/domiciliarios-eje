@@ -302,6 +302,23 @@ export function registrarPedidos(bot: Bot, s: Servicios, pasos: Pasos): void {
   conConfirmacion('pX', (id, p, c) => s.pedidos.cancelarPedido(id, p, c), 'Pedido cancelado; se avisó a los demás.');
   conConfirmacion('lE', (id, p, c) => s.pedidosNegocio.entregarEnLocal(id, p, c), 'Pedido entregado en el local.');
 
+  // SPEC-007: historial, trazabilidad y reportes se ven en la Mini App (filtros y tablas).
+  bot.command('historial', async (ctx) => {
+    const negocioId = await negocioPersonal(idDe(ctx));
+    if (!negocioId) return responder(ctx, SIN_NEGOCIO);
+    const boton = botonMiniApp(negocioId, 'personal', { vista: 'historial' }, 'Ver historial');
+    if (!boton.length) return responder(ctx, 'El historial se consulta en la Mini App, que aún no está configurada.');
+    await responder(ctx, { texto: 'Historial y trazabilidad de los pedidos del negocio:', botones: [boton] });
+  });
+
+  bot.command('reportes', async (ctx) => {
+    const negocioId = await negocioDelPersonal(s, idDe(ctx), ['ADMIN']);
+    if (!negocioId) return responder(ctx, 'Los reportes son solo para el administrador del negocio.');
+    const boton = botonMiniApp(negocioId, 'personal', { vista: 'reportes' }, 'Ver reportes');
+    if (!boton.length) return responder(ctx, 'Los reportes se consultan en la Mini App, que aún no está configurada.');
+    await responder(ctx, { texto: 'Reportes del negocio (por estado, por zona y ventas del catálogo):', botones: [boton] });
+  });
+
   // SPEC-009: el registro del pedido (consumo, zona, punto en el mapa y autorización) se hace en la Mini App.
   bot.command('registrar_pedido', async (ctx) => {
     const negocioId = await negocioPersonal(idDe(ctx));

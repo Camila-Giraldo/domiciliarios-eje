@@ -11,6 +11,7 @@ import { DespachoServicio } from '../modulos/despacho/despacho.contrato';
 import { SIN_UBICACIONES_CHAT, SeguimientoServicio, UbicacionesChat } from '../modulos/seguimiento/seguimiento.contrato';
 import { PrivacidadServicio } from '../modulos/privacidad/privacidad.contrato';
 import { PedidosNegocioServicio } from '../modulos/pedidos-negocio/pedidos-negocio.contrato';
+import { ReportesServicio } from '../modulos/reportes/reportes.contrato';
 import { SesionesBot } from './sesiones';
 
 export interface Servicios {
@@ -22,6 +23,7 @@ export interface Servicios {
   seguimiento: SeguimientoServicio;
   privacidad: PrivacidadServicio;
   pedidosNegocio: PedidosNegocioServicio;
+  reportes: ReportesServicio;
   sesiones: SesionesBot;
   perfil: (telegramId: string) => ReturnType<typeof perfilDe>;
   suspendidos: (telegramId: string) => ReturnType<typeof suspendidosDe>;
@@ -46,6 +48,7 @@ export function armarServicios(
     seguimiento: new SeguimientoServicio(prisma, notificador, reloj, registro, ubicaciones),
     privacidad: new PrivacidadServicio(prisma, notificador, reloj, registro),
     pedidosNegocio: new PedidosNegocioServicio(prisma, notificador, reloj, registro),
+    reportes: new ReportesServicio(prisma, reloj, registro),
     sesiones: new SesionesBot(prisma, reloj),
     perfil: (telegramId) => perfilDe(prisma, telegramId),
     suspendidos: (telegramId) => suspendidosDe(prisma, telegramId),

@@ -155,6 +155,46 @@ export const api = {
     llamar<{ tipo: 'CREADO'; pedidoId: string; numero: string }>('POST', `${n(negocioId)}/pedidos-negocio`, { pedido, confirmado: true }),
 };
 
+const consulta = (filtros: Record<string, string | undefined>) => {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(filtros)) if (v) q.set(k, v);
+  return q.toString();
+};
+
+/** SPEC-007 y SPEC-006 REQ-020: historial, trazabilidad, reportes y recorridos (solo lectura). */
+export const consultas = {
+  opciones: (negocioId: string) => llamar<OpcionesFiltro>('GET', `${n(negocioId)}/historial/opciones`),
+  historial: (negocioId: string, f: Record<string, string | undefined>) =>
+    llamar<{ desde: string; hasta: string; pedidos: FilaHistorial[] }>('GET', `${n(negocioId)}/historial?${consulta(f)}`),
+  trazabilidad: (negocioId: string, pedidoId: string) => llamar<Trazabilidad>('GET', `${n(negocioId)}/pedidos/${encodeURIComponent(pedidoId)}/trazabilidad`),
+  estados: (negocioId: string, r: Rango) => llamar<ReporteEstados>('GET', `${n(negocioId)}/reportes/estados?${consulta({ ...r })}`),
+  zonas: (negocioId: string, r: Rango) => llamar<ReporteZonas>('GET', `${n(negocioId)}/reportes/zonas?${consulta({ ...r })}`),
+  ventas: (negocioId: string, r: Rango) => llamar<ReporteVentas>('GET', `${n(negocioId)}/reportes/ventas?${consulta({ ...r })}`),
+  recorrido: (pedidoId: string) => llamar<Recorrido>('GET', `/api/miniapp/pedidos/${encodeURIComponent(pedidoId)}/recorrido`),
+};
+
+export interface Rango { desde: string; hasta: string }
+export type Conteo = Record<string, number>;
+export interface OpcionesFiltro { zonas: { zonaId: string; nombre: string }[]; domiciliarios: { telegramId: string; nombre: string }[] }
+export interface FilaHistorial {
+  pedidoId: string; numero: string; creadoEn: string; estado: string; origen: 'BOT' | 'NEGOCIO_DOMICILIO' | 'NEGOCIO_LOCAL';
+  cliente: string; zona: string | null; domiciliario: string | null; total: number;
+}
+export interface Trazabilidad {
+  pedidoId: string; numero: string; estado: string; origen: FilaHistorial['origen']; cliente: string; zona: string | null; total: number; cobradoConfirmado: boolean;
+  eventos: { fechaHora: string; estadoAnterior: string | null; estado: string; responsable: string; motivo: string | null }[];
+}
+export interface ReporteEstados { desde: string; hasta: string; total: number; porEstado: Conteo; porDia?: { fecha: string; total: number; porEstado: Conteo }[] }
+export interface ReporteZonas { desde: string; hasta: string; zonas: { zonaId: string; nombre: string; entregados: number; valorTarifas: number; otrosEstados: Conteo }[] }
+export interface ReporteVentas {
+  desde: string; hasta: string; totalUnidades: number; noEntregados: Conteo; aviso?: string;
+  productos: { productoId: string; nombre: string; unidades: number; valor: number; desactivado: boolean }[];
+}
+export interface Recorrido {
+  pedidoId: string; numero: string; estadoFinal: string; finalizadoEn: string; responsable: string; disponible: boolean;
+  puntos: (Punto & { fechaHora: string })[]; entrega: Punto | null; aviso?: string;
+}
+
 /** Formulario del pedido del negocio (SPEC-009): productos del catálogo o valores libres, y datos de entrega. */
 export interface PedidoNegocio {
   tipo: 'DOMICILIO' | 'LOCAL';

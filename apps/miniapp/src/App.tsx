@@ -6,6 +6,7 @@ import { Monitoreo, RutaDomiciliario, SeguimientoCliente } from './pantallas/Seg
 import { PedidoCliente } from './pantallas/PedidoCliente';
 import { GestionCatalogo } from './pantallas/GestionCatalogo';
 import { RegistrarPedido } from './pantallas/RegistrarPedido';
+import { Consultas } from './pantallas/Consultas';
 import { Aviso, Cargando } from './componentes';
 
 type Estado =
@@ -66,6 +67,10 @@ export function App() {
   if (sesion.rol === 'ADMIN' || sesion.rol === 'EMPLEADO') {
     if (parametro('vista') === 'monitoreo') return <Monitoreo negocioId={sesion.negocio_id} />;
     if (parametro('vista') === 'registrar') return <RegistrarPedido negocioId={sesion.negocio_id} />;
+    const vista = parametro('vista');
+    if (vista === 'historial' || vista === 'reportes') {
+      return <Consultas negocioId={sesion.negocio_id} esAdmin={sesion.rol === 'ADMIN'} inicial={vista} />;
+    }
     if (pedido) return <SeguimientoCliente pedidoId={pedido} />;
     return <GestionCatalogo negocioId={sesion.negocio_id} />;
   }

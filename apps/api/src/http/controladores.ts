@@ -17,6 +17,7 @@ import { RolSesion, contextosDe } from '../comunes/perfil';
 import { Entorno } from './configuracion-entorno';
 import { firmarToken, validarInitData, verificarToken } from './seguridad';
 import { RegistroPedidoNegocioCmd } from '../modulos/pedidos-negocio/pedidos-negocio.contrato';
+import { FiltrosHistorial } from '../modulos/reportes/reportes.contrato';
 
 export const DEPENDENCIAS = 'DEPENDENCIAS';
 
@@ -69,6 +70,8 @@ export class CronControlador {
     const supresionesAplicadas = await this.d.servicios.privacidad.aplicarDiferidas();
     // SPEC-006 RF-056: señal de ubicación interrumpida (2 minutos sin ubicación, DEC-E95).
     const senalesInterrumpidas = await this.d.servicios.seguimiento.revisarSenal();
+    // SPEC-006 RF-060: recorridos de pedidos terminados hace más de 30 días (720 horas); el servicio deja el conteo en el log.
+    await this.d.servicios.seguimiento.depurarRecorridos();
     return { asignacionesExpiradas, supresionesAplicadas, senalesInterrumpidas };
   }
 
@@ -349,5 +352,46 @@ export class MiniAppControlador {
     @Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string, @Body() b: { pedido: RegistroPedidoNegocioCmd; confirmado?: boolean },
   ) {
     return responder(await this.s.pedidosNegocio.registrar(req.telegramId, negocioId, b?.pedido, { confirmado: b?.confirmado === true }));
+  }
+
+  // ---------- SPEC-007 y SPEC-006 REQ-020: historial, trazabilidad, reportes y recorridos ----------
+
+  @Get('negocios/:negocioId/historial/opciones')
+  async opcionesHistorial(@Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string) {
+    return responder(await this.s.reportes.opcionesFiltro(req.telegramId, negocioId));
+  }
+
+  @Get('negocios/:negocioId/historial')
+  async historial(@Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string, @Query() q: Record<string, string | undefined>) {
+    return responder(await this.s.reportes.historial(req.telegramId, negocioId, {
+      desde: q.desde, hasta: q.hasta, estado: (q.estado || undefined) as FiltrosHistorial['estado'],
+      domiciliarioTelegramId: q.domiciliario || undefined, zonaId: q.zona || undefined, origen: (q.origen || undefined) as FiltrosHistorial['origen'],
+    }));
+  }
+
+  @Get('negocios/:negocioId/pedidos/:pedidoId/trazabilidad')
+  async trazabilidad(@Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string, @Param('pedidoId') pedidoId: string) {
+    return responder(await this.s.reportes.trazabilidad(req.telegramId, negocioId, pedidoId));
+  }
+
+  @Get('negocios/:negocioId/reportes/estados')
+  async reporteEstados(@Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string, @Query('desde') desde?: string, @Query('hasta') hasta?: string) {
+    return responder(await this.s.reportes.reportePorEstado(req.telegramId, negocioId, { desde, hasta }));
+  }
+
+  @Get('negocios/:negocioId/reportes/zonas')
+  async reporteZonas(@Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string, @Query('desde') desde?: string, @Query('hasta') hasta?: string) {
+    return responder(await this.s.reportes.reportePorZona(req.telegramId, negocioId, { desde, hasta }));
+  }
+
+  @Get('negocios/:negocioId/reportes/ventas')
+  async reporteVentas(@Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string, @Query('desde') desde?: string, @Query('hasta') hasta?: string) {
+    return responder(await this.s.reportes.reporteVentas(req.telegramId, negocioId, { desde, hasta }));
+  }
+
+  /** SPEC-006 RF-059, RF-060: recorrido de un pedido terminado (solo el administrador, 30 días). */
+  @Get('pedidos/:pedidoId/recorrido')
+  async recorrido(@Req() req: PeticionAutenticada, @Param('pedidoId') pedidoId: string) {
+    return responder(await this.s.seguimiento.recorridoPedido(req.telegramId, pedidoId));
   }
 }
