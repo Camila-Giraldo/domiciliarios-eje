@@ -49,3 +49,15 @@ S2 (hecho por el asistente) diseñó 29 TC (TC-167 a TC-195) en qa/casos/TC-pedi
 | TC-193 | SPEC-005/AC-016 | Oferta de asignación sin responder | RF-013 habla de «asignaciones» de pedidos sin decir si incluye las ofertas pendientes | La oferta pendiente también se libera y se avisa a quien la hizo | Aprobada por Camila (2026-11-28) | aprobado |
 
 Camila aprobó el 2026-11-28 los 29 casos del incremento 4 y las cinco propuestas de S2.
+
+## Incremento 5: historial, trazabilidad, reportes y recorridos (2026-11-28)
+
+S2 (hecho por el asistente) diseñó 24 TC (TC-196 a TC-219) en qa/casos/TC-reportes.md. Cinco oráculos dependen de una interpretación de S2 y esperan la decisión de Camila. Además, S2 propone agregar a docs/mvp.md los AC creados en la revisión S1: AC-014, AC-016 y AC-017 a SPEC-007/REQ-018 y AC-015 a REQ-019.
+
+| TC | AC | Resultado esperado | Origen del dato | Propuesta de S2 | Decisión humana | Estado |
+|---|---|---|---|---|---|---|
+| TC-202, TC-203 | SPEC-007/AC-014, AC-016 | Qué se muestra en lugar del nombre cuando no hay cliente del bot | DEC-E103 dice «el nombre del cliente», pero un pedido del negocio puede no tener cuenta y uno anonimizado ya no tiene nombre | «Cliente sin cuenta» y «Cliente anonimizado» | Pendiente | pendiente |
+| TC-204 | SPEC-007/AC-017 | Rango máximo de fechas | La SPEC no pone límite; un rango muy largo puede pasarse del tiempo de Vercel | Máximo 366 días (un año), para historial y reportes | Pendiente | pendiente |
+| TC-206 | SPEC-007/AC-007 | En qué día cuenta un pedido | La SPEC no dice si es el día de creación o el de entrega | El día en que se creó el pedido (hora de Colombia), en historial y reportes | Pendiente | pendiente |
+| TC-208 | SPEC-007/AC-009 | Cómo se ven aparte los no entregados en ventas | AC-009 dice «contabiliza sus cantidades por separado según su estado» | En ventas, cantidad de pedidos no entregados por estado (no por producto); en zonas, por estado dentro de cada zona | Pendiente | pendiente |
+| TC-210 | SPEC-007/AC-011 | Pedido del negocio con productos y valor libre | BR-009 excluye «los pedidos con valor libre» sin hablar de pedidos mixtos | Cuentan las líneas del catálogo; las de valor libre no | Pendiente | pendiente |

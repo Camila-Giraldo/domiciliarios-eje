@@ -199,3 +199,27 @@ Formato del skill `matriz-de-trazabilidad`. S2 agrega AC y TC; S3 la ruta de la 
 | SPEC-005/REQ-017 | SPEC-005 | AC-016; SPEC-001 AC-023 | TC-193 | apps/api/src/modulos/despacho/pruebas/desvinculacion.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-005/REQ-017 | SPEC-005 | AC-015; SPEC-001 AC-024 | TC-194 | apps/api/src/modulos/despacho/pruebas/desvinculacion.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-005/REQ-017 | SPEC-005 | SPEC-001 AC-024 (CL-007) | TC-195 | apps/api/src/modulos/despacho/pruebas/desvinculacion.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-007/REQ-018 | SPEC-007 | AC-001 (CL-005) | TC-196 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-018 | SPEC-007 | AC-002 | TC-197 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-018 | SPEC-007 | AC-003 | TC-198 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-018 | SPEC-007 | AC-004 | TC-199 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-018 | SPEC-007 | AC-005 (CL-001) | TC-200 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-018 | SPEC-007 | AC-006 | TC-201 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-018 | SPEC-007 | AC-014 | TC-202 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-018 | SPEC-007 | AC-016 | TC-203 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-018 | SPEC-007 | AC-017 (CL-006) | TC-204 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-018 | SPEC-007 | AC-001 (CL-003) | TC-205 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-018 | SPEC-007 | AC-005, AC-001 (Mini App) | TC-218 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-019 | SPEC-007 | AC-007 | TC-206 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-019 | SPEC-007 | AC-008 | TC-207 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-019 | SPEC-007 | AC-009 | TC-208 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-019 | SPEC-007 | AC-010, AC-013 | TC-209 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-019 | SPEC-007 | AC-011 | TC-210 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-019 | SPEC-007 | AC-015 (CL-002) | TC-211 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-019 | SPEC-007 | AC-012 | TC-212 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-019 | SPEC-007 | AC-011 (CL-004) | TC-213 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-019 | SPEC-007 | AC-007 (CL-001) | TC-214 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-007/REQ-019 | SPEC-007 | AC-007, AC-008, AC-011 (Mini App) | TC-219 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-006/REQ-020 | SPEC-006 | AC-064 | TC-215 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-006/REQ-020 | SPEC-006 | AC-065 (CL-011) | TC-216 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-007 (30 días, DEC-E121) | TC-217 |  |  | diseñado (S2, 2026-11-28) |  |
