@@ -7,6 +7,7 @@ import { Prisma, PrismaClient, Producto } from '@prisma/client';
 import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { esPersonal } from '../../comunes/acceso';
 import { clienteParaAvisos, telefonoInternacional } from '../../comunes/cliente-pedido';
+import { InventarioInsuficiente, apartar, cerrarInventario, revisarDisponibles } from '../../comunes/inventario';
 import { cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
 import { VERSION_TEXTOS, textoClienteNegocio } from '../../comunes/textos-legales';
 import { fallo, formatoPesos, ok, okVacio, vacio } from '../../comunes/util';
@@ -107,7 +108,8 @@ export class PedidosNegocioServicio {
     const zonas = await this.prisma.zonaCobertura.findMany({ where: { negocioId, activa: true }, orderBy: { nombreBarrio: 'asc' } });
     const formas = await this.prisma.formaPagoNegocio.findMany({ where: { negocioId, activa: true }, orderBy: { nombre: 'asc' } });
     return ok({
-      productos: productos.map((p) => ({ productoId: p.id, nombre: p.nombre, precio: p.precio, disponible: p.estado === 'ACTIVO' })),
+      // SPEC-009 RF-014: se ofrece si está activo y tiene unidades disponibles.
+      productos: productos.map((p) => ({ productoId: p.id, nombre: p.nombre, precio: p.precio, disponible: p.estado === 'ACTIVO' && p.cantidadDisponible > 0 })),
       zonas: zonas.map((z) => ({ zonaId: z.id, nombre: z.nombreBarrio, tarifa: z.tarifaDomicilio })),
       formasPago: formas.map((f) => ({ formaPagoId: f.id, nombre: f.nombre })),
       aviso: { version: VERSION_TEXTOS, texto: textoClienteNegocio(negocio.nombreComercial, negocio.correoHabeasData) },
@@ -154,6 +156,9 @@ export class PedidosNegocioServicio {
         lineas.push({ descripcion, valor: i.valor });
       }
     }
+    // SPEC-009 RF-014: los productos del catálogo deben tener unidades; los valores libres no cuentan.
+    const falta = await revisarDisponibles(this.prisma, negocioId, lineas.flatMap((l) => ('producto' in l ? [{ productoId: l.producto.id, cantidad: l.cantidad }] : [])));
+    if (falta) return { error: fallo(ErrorPedidosNegocio.INVENTARIO_INSUFICIENTE, falta.message) };
     const subtotal = lineas.reduce((s, l) => s + ('producto' in l ? l.producto.precio * l.cantidad : l.valor), 0);
     return { lineas, subtotal };
   }
@@ -211,7 +216,9 @@ export class PedidosNegocioServicio {
     const ahora = this.reloj.ahora();
     const conDatos = !!(v.telefono || v.direccion);
     const aDomicilio = cmd.tipo === 'DOMICILIO';
-    const pedido = await this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+    let pedido;
+    try {
+    pedido = await this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       const p = await tx.pedido.create({
         data: {
           negocioId, estado: 'EN_PREPARACION', tipo: cmd.tipo, origen: 'NEGOCIO', registradoPorTelegramId: actorTelegramId,
@@ -219,8 +226,10 @@ export class PedidosNegocioServicio {
           direccionEntrega: v.direccion, referencias: aDomicilio && !vacio(cmd.referencias) ? cmd.referencias!.trim() : null,
           telefonoContacto: v.telefono, puntoEntregaLat: aDomicilio ? cmd.punto!.lat : null, puntoEntregaLng: aDomicilio ? cmd.punto!.lng : null,
           formaPagoId: v.formaPagoId, autorizacionDatosEn: conDatos ? ahora : null, autorizacionDatosVersion: conDatos ? VERSION_TEXTOS : null, creadoEn: ahora,
+          inventario: 'APARTADO',
         },
       });
+      await apartar(tx, negocioId, v.lineas.flatMap((l) => ('producto' in l ? [{ productoId: l.producto.id, cantidad: l.cantidad }] : [])));
       for (const l of v.lineas) {
         await tx.detallePedido.create({
           data: 'producto' in l
@@ -233,6 +242,10 @@ export class PedidosNegocioServicio {
       });
       return p;
     });
+    } catch (e) {
+      if (e instanceof InventarioInsuficiente) return fallo(ErrorPedidosNegocio.INVENTARIO_INSUFICIENTE, e.message);
+      throw e;
+    }
     // RF-006, DEC-E93: si el teléfono es de un cliente del bot de este negocio, se le avisa (TC-176).
     const cliente = await clienteParaAvisos(this.prisma, pedido);
     if (cliente) await this.notificador.enviar(cliente, 'pedido_registrado_negocio', { pedido: numeroPedido(pedido.id), total: formatoPesos(pedido.total) });
@@ -255,6 +268,7 @@ export class PedidosNegocioServicio {
     if (!(await cambiarEstadoPedido(this.prisma, pedidoId, ['EN_PREPARACION'], 'ENTREGADO', actorTelegramId, this.reloj.ahora()))) {
       return fallo(ErrorPedidosNegocio.ESTADO_NO_PERMITE, 'Solo un pedido «en preparación» se marca entregado.');
     }
+    await cerrarInventario(this.prisma, pedidoId, 'descontar');
     const cliente = await clienteParaAvisos(this.prisma, pedido);
     if (cliente) await this.notificador.enviar(cliente, 'pedido_entregado', { pedido: numeroPedido(pedidoId) });
     this.registro.info('pedido en el local entregado', { pedidoId });

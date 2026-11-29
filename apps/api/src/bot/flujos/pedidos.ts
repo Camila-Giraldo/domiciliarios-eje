@@ -149,6 +149,14 @@ export function registrarPedidos(bot: Bot, s: Servicios, pasos: Pasos): void {
     if (sesion.flujo !== 'pedido') return responder(ctx, 'Empieza un pedido con /pedir.');
     const carrito: Record<string, number> = { ...(sesion.datos.carrito ?? {}) };
     const pid = ctx.match[2];
+    if (ctx.match[1] === '+' && sesion.negocioId) {
+      const catalogo = await s.catalogo.catalogoParaCliente(id, sesion.negocioId, 'CHAT');
+      const producto = catalogo.ok ? catalogo.valor.find((x) => x.productoId === pid) : undefined;
+      if (!producto?.disponible) return responder(ctx, 'Ese producto está agotado por ahora.');
+      if ((carrito[pid] ?? 0) + 1 > (producto.maximo ?? 0)) {
+        return responder(ctx, { texto: `Solo quedan ${producto.maximo} de ${producto.nombre}.`, botones: [[{ texto: 'Ver carrito', accion: 'cV' }, { texto: 'Continuar', accion: 'cK' }]] });
+      }
+    }
     carrito[pid] = (carrito[pid] ?? 0) + (ctx.match[1] === '+' ? 1 : -1);
     if (carrito[pid] <= 0) delete carrito[pid];
     await s.sesiones.guardar(id, { paso: 'carrito', datos: { ...sesion.datos, carrito } });

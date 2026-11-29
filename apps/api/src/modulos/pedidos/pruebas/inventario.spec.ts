@@ -99,10 +99,12 @@ describe('inventario — pedidos del cliente (SPEC-004 REQ-025)', () => {
     expect(await inventario(x.arepa.id)).toEqual([3, 0]);
     await creado(ctx, C1, x, [{ productoId: x.arepa.id, cantidad: 2 }]);
     expect(await inventario(x.arepa.id)).toEqual([1, 2]);
-    // Posible duplicado descartado: no se aparta nada.
-    expect(await ctx.pedidos.enviarPedido(C1, x.negocioId, borrador(x, [{ productoId: x.arepa.id, cantidad: 1 }]), { confirmado: true, confirmaDuplicado: false }))
-      .toMatchObject({ ok: true });
-    expect(await inventario(x.arepa.id)).toEqual([1, 2]);
+    // Posible duplicado descartado (el mismo pedido otra vez, dentro de los 5 minutos): no se aparta nada.
+    await creado(ctx, C1, x, [{ productoId: x.jugo.id, cantidad: 1 }]);
+    expect(await inventario(x.jugo.id)).toEqual([4, 1]);
+    expect(await ctx.pedidos.enviarPedido(C1, x.negocioId, borrador(x, [{ productoId: x.jugo.id, cantidad: 1 }]), { confirmado: true, confirmaDuplicado: false }))
+      .toMatchObject({ ok: true, valor: { tipo: 'DESCARTADO' } });
+    expect(await inventario(x.jugo.id)).toEqual([4, 1]);
   });
 
   it('AC-030 / TC-228: si no alcanzan no se crea el pedido, se informa cuántas quedan y no se aparta nada', async () => {

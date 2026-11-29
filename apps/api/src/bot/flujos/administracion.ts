@@ -13,6 +13,12 @@ import { Servicios } from '../servicios';
 
 const SIN_NEGOCIO = 'No tienes un negocio a cargo. Usa /menu para ver tus opciones.';
 
+/** Cantidad escrita por el personal: «12», «1.200» o «1 200». Si no es un número, el servicio la rechaza. */
+function leerCantidad(texto: string): number {
+  const limpio = texto.replace(/[.\s]/g, '');
+  return /^\d+$/.test(limpio) ? Number(limpio) : Number.NaN;
+}
+
 export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): void {
   const negocioAdmin = (id: string) => negocioDelPersonal(s, id, ['ADMIN']);
   const negocioPersonal = (id: string) => negocioDelPersonal(s, id, ['ADMIN', 'EMPLEADO']);
@@ -355,13 +361,19 @@ export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): v
     const miniApp = botonMiniApp(negocioId, 'personal');
     if (miniApp.length) await responder(ctx, { texto: 'También puedes gestionar el catálogo en la Mini App.', botones: [miniApp] });
     if (!r.valor.length) return responder(ctx, 'El catálogo está vacío. Agrega productos con /producto_nuevo');
+    // SPEC-003 RF-017 (DEC-E127): se recuerdan los productos que aún no tienen cantidad registrada.
+    const sinCantidad = r.valor.filter((p) => !p.cantidadRegistrada && p.estado !== 'DESACTIVADO');
+    if (sinCantidad.length) {
+      await responder(ctx, `Productos sin cantidad registrada: ${sinCantidad.map((p) => p.nombre).join(', ')}. Mientras tanto se ven agotados; toca «Cantidad» para registrarla.`);
+    }
     for (const p of r.valor) {
       const estado = { ACTIVO: 'activo', AGOTADO: 'agotado', DESACTIVADO: 'desactivado' }[p.estado];
+      const unidades = p.cantidadRegistrada ? `${p.cantidadDisponible} disponibles · ${p.cantidadApartada} apartadas` : 'sin cantidad';
       await responder(ctx, {
-        texto: `${p.categoria} · ${p.nombre}: ${formatoPesos(p.precio)} (${estado})${p.descripcion ? `\n${p.descripcion}` : ''}`,
+        texto: `${p.categoria} · ${p.nombre}: ${formatoPesos(p.precio)} (${estado}) · ${unidades}${p.descripcion ? `\n${p.descripcion}` : ''}`,
         botones: [
           [
-            { texto: 'Precio', accion: `kP:${p.productoId}` }, { texto: 'Nombre', accion: `kE:${p.productoId}` },
+            { texto: 'Precio', accion: `kP:${p.productoId}` }, { texto: 'Cantidad', accion: `kQ:${p.productoId}` }, { texto: 'Nombre', accion: `kE:${p.productoId}` },
             { texto: p.conImagen ? 'Cambiar foto' : 'Foto', accion: `kI:${p.productoId}` },
           ],
           [
@@ -372,6 +384,33 @@ export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): v
         ],
       });
     }
+  });
+
+  // SPEC-003 RF-013, RF-014: cambiar las unidades disponibles con confirmación (las apartadas no se tocan).
+  bot.callbackQuery(/^kQ:(.+)$/, async (ctx) => {
+    await s.sesiones.guardar(idDe(ctx), { flujo: 'cantidad', paso: 'valor', datos: { productoId: ctx.match[1] } });
+    await responder(ctx, T.pedirCantidad);
+  });
+
+  pasos.texto.set('cantidad', async (ctx, s2, sesion, texto) => {
+    const negocioId = await negocioPersonal(idDe(ctx));
+    if (!negocioId) return responder(ctx, SIN_NEGOCIO);
+    const cantidad = leerCantidad(texto);
+    const r = await s2.catalogo.cambiarCantidad(idDe(ctx), negocioId, sesion.datos.productoId, cantidad, false);
+    if (!r.ok) return responder(ctx, r.mensaje);
+    if (!r.valor.requiereConfirmacion) return responder(ctx, T.generico);
+    await s2.sesiones.guardar(idDe(ctx), { paso: 'confirmar', datos: { ...sesion.datos, cantidad } });
+    const { cantidadActual, cantidadNueva, apartadas } = r.valor.resumen;
+    await pedirConfirmacion(ctx, `Las unidades disponibles pasarán de ${cantidadActual} a ${cantidadNueva} (apartadas por pedidos en curso: ${apartadas}). ¿Confirmas?`, 'kY');
+  });
+
+  bot.callbackQuery('!kY', async (ctx) => {
+    const sesion = await s.sesiones.leer(idDe(ctx));
+    const negocioId = await negocioPersonal(idDe(ctx));
+    if (sesion.flujo !== 'cantidad' || sesion.datos.cantidad === undefined || !negocioId) return responder(ctx, T.generico);
+    const r = await s.catalogo.cambiarCantidad(idDe(ctx), negocioId, sesion.datos.productoId, sesion.datos.cantidad, true);
+    await s.sesiones.terminar(idDe(ctx));
+    await informar(ctx, r, 'Cantidad actualizada.');
   });
 
   bot.callbackQuery(/^(!?)k([AGD]):(.+)$/, async (ctx) => {
@@ -475,7 +514,11 @@ export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): v
       return responder(ctx, 'Escribe el precio (entero, desde $0).');
     }
     if (sesion.paso === 'precio') {
-      await s2.sesiones.guardar(idDe(ctx), { paso: 'descripcion', datos: { ...datos, precio: Number(texto.replace(/[$.\s]/g, '')) } });
+      await s2.sesiones.guardar(idDe(ctx), { paso: 'cantidad', datos: { ...datos, precio: Number(texto.replace(/[$.\s]/g, '')) } });
+      return responder(ctx, T.pedirCantidad);
+    }
+    if (sesion.paso === 'cantidad') {
+      await s2.sesiones.guardar(idDe(ctx), { paso: 'descripcion', datos: { ...datos, cantidad: leerCantidad(texto) } });
       return responder(ctx, { texto: 'Escribe una descripción corta, o toca Omitir.', botones: [[{ texto: T.omitir, accion: 'kO' }]] });
     }
     if (sesion.paso === 'descripcion') {

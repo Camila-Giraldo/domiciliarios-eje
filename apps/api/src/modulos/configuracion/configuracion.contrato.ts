@@ -7,6 +7,7 @@ import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato'
 import { esDueno, esPersonal, personalDe, rolEn } from '../../comunes/acceso';
 import { numeroPedido } from '../../comunes/pedido-estado';
 import { enColombia, fallo, minutosDe, normalizar, ok, okVacio, vacio } from '../../comunes/util';
+import { cerrarInventario } from '../../comunes/inventario';
 
 const TOPE_POR_DEFECTO = 3; // DEC-E40
 const TARIFA_MAXIMA = 50_000; // DEC-E43
@@ -324,6 +325,8 @@ export class ConfiguracionServicio {
           data: { pedidoId: p.id, estadoAnterior: p.estado, estadoNuevo: 'CANCELADO', actorTelegramId, motivo: 'suscripción vencida', fechaHora: ahora },
         });
         await tx.asignacion.updateMany({ where: { pedidoId: p.id, estado: { in: ['PENDIENTE', 'ACEPTADA'] } }, data: { estado: 'LIBERADA', motivoLiberacion: 'suscripción vencida' } });
+        // TC-229: como toda cancelación, devuelve las unidades apartadas.
+        await cerrarInventario(tx, p.id, 'devolver');
       }
       return pedidos;
     });

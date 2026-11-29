@@ -10,6 +10,7 @@ import { NOMBRE_SUPRIMIDO, nombresDe } from '../../comunes/nombres';
 import { ESTADOS_FINALES, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
 import { TEXTO_UBICACION_DOMICILIARIO, VERSION_TEXTOS } from '../../comunes/textos-legales';
 import { clienteParaAvisos } from '../../comunes/cliente-pedido';
+import { cerrarInventario } from '../../comunes/inventario';
 import { MINUTO_MS, enColombia, fallo, formatoPesos, ok, okVacio, vacio } from '../../comunes/util';
 
 export const ErrorSeguimiento = {
@@ -395,6 +396,8 @@ export class SeguimientoServicio {
     if (!(await cambiarEstadoPedido(this.prisma, pedidoId, ['EN_CAMINO'], 'ENTREGADO', domiciliarioTelegramId, ahora, { cobradoConfirmado: exigeCobro }))) {
       return fallo(ErrorSeguimiento.ESTADO_NO_PERMITE, 'Solo un pedido «en camino» se marca entregado.');
     }
+    // SPEC-006 RF-063: las unidades apartadas se descuentan al entregar.
+    await cerrarInventario(this.prisma, pedidoId, 'descontar');
     await this.detenerMensajesDeUbicacion(pedidoId);
     const datos = { pedido: numeroPedido(pedidoId) };
     const cliente = await this.clienteDelPedido(pedido!);
@@ -421,6 +424,8 @@ export class SeguimientoServicio {
     if (!(await cambiarEstadoPedido(this.prisma, pedidoId, ['EN_CAMINO'], 'CON_NOVEDAD', domiciliarioTelegramId, this.reloj.ahora(), { motivo }))) {
       return fallo(ErrorSeguimiento.ESTADO_NO_PERMITE, 'Solo se registra una novedad en un pedido «en camino».');
     }
+    // DEC-E124: con novedad también se descuentan; el negocio ajusta a mano si el producto regresó.
+    await cerrarInventario(this.prisma, pedidoId, 'descontar');
     await this.detenerMensajesDeUbicacion(pedidoId);
     const datos = { pedido: numeroPedido(pedidoId), novedad: motivo };
     await this.avisarPersonal(pedido!.negocioId, 'pedido_con_novedad', datos);

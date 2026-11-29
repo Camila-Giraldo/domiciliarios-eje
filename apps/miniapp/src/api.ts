@@ -31,6 +31,8 @@ export interface Producto {
   descripcion?: string;
   disponible: boolean;
   conImagen?: boolean;
+  /** SPEC-003 RF-016: unidades que se pueden pedir como máximo (si está disponible). */
+  maximo?: number;
 }
 
 /** Foto del producto como dirección local (blob:) del navegador; la pide con el token de sesión. */
@@ -43,7 +45,7 @@ export async function imagenProducto(negocioId: string, productoId: string, vers
   return URL.createObjectURL(await r.blob());
 }
 
-export type ProductoPersonal = Producto & { estado: EstadoProducto };
+export type ProductoPersonal = Producto & { estado: EstadoProducto; cantidadDisponible: number; cantidadApartada: number; cantidadRegistrada: boolean };
 
 export interface Zona {
   zonaId: string;
@@ -128,10 +130,12 @@ export const api = {
   catalogoPersonal: (negocioId: string) => llamar<ProductoPersonal[]>('GET', `${n(negocioId)}/catalogo?vista=personal`),
   categorias: (negocioId: string) => llamar<Categoria[]>('GET', `${n(negocioId)}/categorias`),
   crearCategoria: (negocioId: string, nombre: string) => llamar<{ categoriaId: string }>('POST', `${n(negocioId)}/categorias`, { nombre }),
-  crearProducto: (negocioId: string, p: { categoriaId: string; nombre: string; precio: number; descripcion?: string }) =>
+  crearProducto: (negocioId: string, p: { categoriaId: string; nombre: string; precio: number; cantidad: number; descripcion?: string }) =>
     llamar<{ productoId: string }>('POST', `${n(negocioId)}/productos`, p),
   cambiarPrecio: (negocioId: string, productoId: string, precio: number, confirmado: boolean) =>
     llamar<Paso<{ precioActual: number; precioNuevo: number }>>('PATCH', `${n(negocioId)}/productos/${productoId}/precio`, { precio, confirmado }),
+  cambiarCantidad: (negocioId: string, productoId: string, cantidad: number, confirmado: boolean) =>
+    llamar<Paso<{ cantidadActual: number; cantidadNueva: number; apartadas: number }>>('PATCH', `${n(negocioId)}/productos/${productoId}/cantidad`, { cantidad, confirmado }),
   cambiarEstado: (negocioId: string, productoId: string, estado: EstadoProducto, confirmado: boolean) =>
     llamar<Paso<{ estadoActual: EstadoProducto; estadoNuevo: EstadoProducto }>>('PATCH', `${n(negocioId)}/productos/${productoId}/estado`, { estado, confirmado }),
   subirFoto: (negocioId: string, productoId: string, imagenBase64: string, confirmado: boolean) =>

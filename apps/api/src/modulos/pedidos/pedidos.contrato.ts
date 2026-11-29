@@ -7,6 +7,7 @@ import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato'
 import { esClienteDe, esPersonal, personalDe } from '../../comunes/acceso';
 import { ESTADOS_FINALES, bloquear, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
 import { clienteParaAvisos } from '../../comunes/cliente-pedido';
+import { InventarioInsuficiente, apartar, cerrarInventario, revisarDisponibles } from '../../comunes/inventario';
 import { VERSION_TEXTOS, textoClienteNegocio } from '../../comunes/textos-legales';
 import { MINUTO_MS, fallo, formatoPesos, normalizar, ok, okVacio, vacio } from '../../comunes/util';
 import { ConfiguracionServicio } from '../configuracion/configuracion.contrato';
@@ -194,6 +195,9 @@ export class PedidosServicio {
       }
       lineas.push({ producto: p, cantidad: i.cantidad });
     }
+    // SPEC-003 RF-016: no se piden más unidades de las disponibles (el carrito no aparta, TC-224).
+    const falta = await revisarDisponibles(this.prisma, negocioId, items);
+    if (falta) return { error: fallo(ErrorPedidos.INVENTARIO_INSUFICIENTE, `${falta.message} Ajusta tu pedido para continuar.`) };
     return { lineas, subtotal: lineas.reduce((s, l) => s + l.producto.precio * l.cantidad, 0) };
   }
 
@@ -269,7 +273,9 @@ export class PedidosServicio {
     const suma = await this.subtotal(negocioId, borrador.items);
     if (suma.error) return suma.error;
     const { subtotal, tarifa, total } = cotizacion.valor;
-    const pedido = await this.prisma.$transaction(async (tx) => {
+    let pedido;
+    try {
+    pedido = await this.prisma.$transaction(async (tx) => {
       // SPEC-008 CL-001: mismo candado que la supresión de datos de este cliente en el negocio; si ya se suprimió, no hay pedido.
       await bloquear(tx, `cliente:${negocioId}:${clienteTelegramId}`);
       const titular = await tx.usuario.findUnique({ where: { telegramId: clienteTelegramId } });
@@ -280,8 +286,11 @@ export class PedidosServicio {
           negocioId, estado: 'RECIBIDO', clienteTelegramId, zonaId: borrador.zonaId, tarifaDomicilio: tarifa,
           subtotalProductos: subtotal, total, direccionEntrega: borrador.direccion.trim(), referencias: borrador.referencias?.trim() || null,
           puntoEntregaLat: borrador.pin!.lat, puntoEntregaLng: borrador.pin!.lng, formaPagoId: forma.id, origen: 'BOT_CLIENTE', creadoEn: ahora,
+          inventario: 'APARTADO',
         },
       });
+      // SPEC-004 RF-020: se apartan las unidades en la misma transacción; si no alcanzan, no queda pedido.
+      await apartar(tx, negocioId, suma.lineas!.map((l) => ({ productoId: l.producto.id, cantidad: l.cantidad })));
       for (const l of suma.lineas!) {
         await tx.detallePedido.create({
           data: { pedidoId: p.id, productoId: l.producto.id, nombreSnapshot: l.producto.nombre, precioSnapshot: l.producto.precio, cantidad: l.cantidad },
@@ -294,6 +303,10 @@ export class PedidosServicio {
       await tx.clienteNegocio.update({ where: { negocioId_usuarioId: { negocioId, usuarioId: usuario.id } }, data: { ultimaActividadEn: ahora } });
       return p;
     });
+    } catch (e) {
+      if (e instanceof InventarioInsuficiente) return fallo(ErrorPedidos.INVENTARIO_INSUFICIENTE, `${e.message} Ajusta tu pedido para continuar.`);
+      throw e;
+    }
     if (!pedido) return fallo(ErrorPedidos.NO_ES_CLIENTE, 'Primero ingresa con el enlace o el código del negocio y acepta su autorización.');
     // AC-024: al personal solo el número del pedido y el total; nunca teléfono, dirección ni nombre del cliente.
     for (const destino of await personalDe(this.prisma, negocioId, ['ADMIN', 'EMPLEADO'])) {
@@ -336,6 +349,7 @@ export class PedidosServicio {
     if (!(await cambiarEstadoPedido(this.prisma, pedidoId, ['RECIBIDO'], 'RECHAZADO', actorTelegramId, this.reloj.ahora()))) {
       return fallo(ErrorPedidos.ESTADO_NO_PERMITE, 'El pedido ya no está «recibido».');
     }
+    await cerrarInventario(this.prisma, pedidoId, 'devolver');
     if (pedido!.clienteTelegramId) await this.notificador.enviar(pedido!.clienteTelegramId, 'pedido_rechazado', { pedido: numeroPedido(pedidoId) });
     this.registro.info('pedido rechazado', { pedidoId });
     return okVacio();
@@ -356,6 +370,8 @@ export class PedidosServicio {
     if (!(await cambiarEstadoPedido(this.prisma, pedidoId, CANCELABLES, 'CANCELADO', actorTelegramId, this.reloj.ahora(), { motivoCancelacion: motivo, canceladoPor: actorTelegramId, motivo }))) {
       return fallo(ErrorPedidos.ESTADO_NO_PERMITE, 'El pedido ya fue recogido por el domiciliario; no se puede cancelar.');
     }
+    // SPEC-004 RF-021: las unidades apartadas vuelven a disponibles.
+    await cerrarInventario(this.prisma, pedidoId, 'devolver');
     // Despacho AC-012: se liberan las asignaciones y se avisa al domiciliario.
     const asignaciones = await this.prisma.asignacion.findMany({ where: { pedidoId, estado: { in: ['PENDIENTE', 'ACEPTADA'] } } });
     await this.prisma.asignacion.updateMany({

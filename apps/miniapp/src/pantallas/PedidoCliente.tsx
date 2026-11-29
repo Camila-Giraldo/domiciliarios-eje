@@ -61,12 +61,13 @@ export function PedidoCliente({ negocioId }: { negocioId: string }) {
                 <strong>{p.nombre}</strong>
                 {p.descripcion && <small>{p.descripcion}</small>}
                 <span>{p.disponible ? pesos(p.precio) : 'Agotado'}</span>
+                {p.disponible && p.maximo !== undefined && (carrito[p.productoId] ?? 0) >= p.maximo && <small data-testid={`quedan-${p.nombre}`}>Quedan {p.maximo}</small>}
               </div>
               {p.disponible && (
                 <div className="cantidad">
                   <button aria-label={`Quitar ${p.nombre}`} disabled={!carrito[p.productoId]} onClick={() => cambiar(p.productoId, -1)}>−</button>
                   <span data-testid={`cantidad-${p.nombre}`}>{carrito[p.productoId] ?? 0}</span>
-                  <button aria-label={`Agregar ${p.nombre}`} onClick={() => cambiar(p.productoId, 1)}>+</button>
+                  <button aria-label={`Agregar ${p.nombre}`} disabled={(carrito[p.productoId] ?? 0) >= (p.maximo ?? Number.POSITIVE_INFINITY)} onClick={() => cambiar(p.productoId, 1)}>+</button>
                 </div>
               )}
             </article>

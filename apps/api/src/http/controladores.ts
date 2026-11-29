@@ -260,6 +260,12 @@ export class MiniAppControlador {
     return responder(await this.s.catalogo.registrarProducto(req.telegramId, negocioId, b, 'MINIAPP'));
   }
 
+  /** SPEC-003 RF-013, RF-014: unidades disponibles del producto, con confirmación previa. */
+  @Patch('negocios/:negocioId/productos/:productoId/cantidad')
+  async cantidad(@Req() req: PeticionAutenticada, @Param('negocioId') n: string, @Param('productoId') p: string, @Body() b: { cantidad: number; confirmado?: boolean }) {
+    return responder(await this.s.catalogo.cambiarCantidad(req.telegramId, n, p, Number(b?.cantidad), !!b?.confirmado));
+  }
+
   @Patch('negocios/:negocioId/productos/:productoId/precio')
   async precio(@Req() req: PeticionAutenticada, @Param('negocioId') n: string, @Param('productoId') p: string, @Body() b: { precio: number; confirmado?: boolean }) {
     return responder(await this.s.catalogo.modificarPrecio(req.telegramId, n, p, Number(b?.precio), !!b?.confirmado));

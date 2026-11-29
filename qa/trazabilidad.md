@@ -223,20 +223,20 @@ Formato del skill `matriz-de-trazabilidad`. S2 agrega AC y TC; S3 la ruta de la 
 | SPEC-006/REQ-020 | SPEC-006 | AC-064 | TC-215 | apps/api/src/modulos/seguimiento/pruebas/recorridos.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-006/REQ-020 | SPEC-006 | AC-065 (CL-011) | TC-216 | apps/api/src/modulos/seguimiento/pruebas/recorridos.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-009/REQ-015 | SPEC-009 | AC-007 (30 días, DEC-E121) | TC-217 | apps/api/src/modulos/seguimiento/pruebas/recorridos.spec.ts |  | verde (2026-11-28) |  |
-| SPEC-003/REQ-024 | SPEC-003 | AC-016 | TC-220 | apps/api/src/modulos/catalogo/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-003/REQ-024 | SPEC-003 | AC-017 | TC-221 | apps/api/src/modulos/catalogo/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-003/REQ-024 | SPEC-003 | AC-018 | TC-222 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-003/REQ-024 | SPEC-003 | AC-019 | TC-223 | apps/api/src/modulos/catalogo/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-003/REQ-024 | SPEC-003 | AC-020 | TC-224 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-003/REQ-024 | SPEC-003 | AC-021 | TC-225 | apps/api/src/modulos/catalogo/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-003/REQ-024 | SPEC-003 | AC-017 (permisos) | TC-226 | apps/api/src/modulos/catalogo/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-004/REQ-025 | SPEC-004 | AC-029 | TC-227 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-004/REQ-025 | SPEC-004 | AC-030 | TC-228 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-004/REQ-025 | SPEC-004 | AC-031 | TC-229 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-004/REQ-025 | SPEC-004 | AC-029 (CL-008) | TC-230 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-006/REQ-026 | SPEC-006 | AC-074 | TC-231 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-006/REQ-026 | SPEC-006 | AC-075 | TC-232 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-009/REQ-027 | SPEC-009 | AC-013 | TC-233 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-009/REQ-027 | SPEC-009 | AC-014 | TC-234 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-003/REQ-024 | SPEC-003 | AC-016, AC-017 (Mini App) | TC-235 | apps/miniapp/e2e/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
-| SPEC-003/REQ-024 | SPEC-003 | AC-020 (Mini App) | TC-236 | apps/miniapp/e2e/inventario.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-003/REQ-024 | SPEC-003 | AC-016 | TC-220 | apps/api/src/modulos/catalogo/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-003/REQ-024 | SPEC-003 | AC-017 | TC-221 | apps/api/src/modulos/catalogo/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-003/REQ-024 | SPEC-003 | AC-018 | TC-222 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-003/REQ-024 | SPEC-003 | AC-019 | TC-223 | apps/api/src/modulos/catalogo/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-003/REQ-024 | SPEC-003 | AC-020 | TC-224 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-003/REQ-024 | SPEC-003 | AC-021 | TC-225 | apps/api/src/modulos/catalogo/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-003/REQ-024 | SPEC-003 | AC-017 (permisos) | TC-226 | apps/api/src/modulos/catalogo/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-004/REQ-025 | SPEC-004 | AC-029 | TC-227 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-004/REQ-025 | SPEC-004 | AC-030 | TC-228 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-004/REQ-025 | SPEC-004 | AC-031 | TC-229 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-004/REQ-025 | SPEC-004 | AC-029 (CL-008) | TC-230 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-006/REQ-026 | SPEC-006 | AC-074 | TC-231 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-006/REQ-026 | SPEC-006 | AC-075 | TC-232 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-009/REQ-027 | SPEC-009 | AC-013 | TC-233 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-009/REQ-027 | SPEC-009 | AC-014 | TC-234 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-003/REQ-024 | SPEC-003 | AC-016, AC-017 (Mini App) | TC-235 | apps/miniapp/e2e/inventario.spec.ts |  | verde (2026-11-29) |  |
+| SPEC-003/REQ-024 | SPEC-003 | AC-020 (Mini App) | TC-236 | apps/miniapp/e2e/inventario.spec.ts |  | verde (2026-11-29) |  |

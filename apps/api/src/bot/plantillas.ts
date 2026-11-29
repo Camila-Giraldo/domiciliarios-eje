@@ -190,6 +190,7 @@ export const T = {
   rolEmpleado: 'Empleado',
   rolDomiciliario: 'Domiciliario',
   pedirMotivo: 'Escribe el motivo del rechazo (lo verá la persona).',
+  pedirCantidad: '¿Cuántas unidades hay disponibles para vender? Escribe un número entero (por ejemplo 12).',
   pedirMotivoPersonal: 'Escribe el motivo (lo verá la persona; hasta 300 caracteres).',
   accesoSuspendido: 'Tu acceso como personal del negocio está suspendido; no puedes usar esta opción. Puedes seguir usando /privacidad para tus datos.',
   // Pedido del cliente (SPEC-004)

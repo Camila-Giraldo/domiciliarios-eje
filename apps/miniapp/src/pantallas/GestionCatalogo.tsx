@@ -19,6 +19,7 @@ export function GestionCatalogo({ negocioId }: { negocioId: string }) {
   const [aviso, setAviso] = useState<string | null>(null);
   const [pendiente, setPendiente] = useState<Pendiente | null>(null);
   const [precios, setPrecios] = useState<Record<string, string>>({});
+  const [cantidades, setCantidades] = useState<Record<string, string>>({});
   /** Sube al cambiar una foto, para volver a pedirla y no mostrar la anterior guardada en el navegador. */
   const [versionFotos, setVersionFotos] = useState(0);
 
@@ -60,6 +61,25 @@ export function GestionCatalogo({ negocioId }: { negocioId: string }) {
         setPendiente({
           texto: `El precio de ${p.nombre} pasará de ${pesos(r.resumen.precioActual)} a ${pesos(r.resumen.precioNuevo)}. ¿Confirmas?`,
           aplicar: () => api.cambiarPrecio(negocioId, p.productoId, precio, true),
+        });
+      }
+    } catch (e) {
+      setError(mensajeDe(e));
+    }
+  }
+
+  /** SPEC-003 RF-013, RF-014: cambia las unidades disponibles con confirmación; las apartadas no se tocan. */
+  async function pedirCantidad(p: ProductoPersonal) {
+    const texto = (cantidades[p.productoId] ?? '').replace(/[.\s]/g, '');
+    const cantidad = /^\d+$/.test(texto) ? Number(texto) : Number.NaN;
+    setError(null);
+    try {
+      const r = await api.cambiarCantidad(negocioId, p.productoId, cantidad, false);
+      if (r.requiereConfirmacion) {
+        setPendiente({
+          texto: `Las unidades disponibles de ${p.nombre} pasarán de ${r.resumen.cantidadActual} a ${r.resumen.cantidadNueva} (apartadas por pedidos en curso: ${r.resumen.apartadas}). ¿Confirmas?`,
+          exito: 'Cantidad actualizada.',
+          aplicar: () => api.cambiarCantidad(negocioId, p.productoId, cantidad, true),
         });
       }
     } catch (e) {
@@ -117,6 +137,11 @@ export function GestionCatalogo({ negocioId }: { negocioId: string }) {
         <NuevoProducto categorias={categorias} alCrear={(p) => hacer(() => api.crearProducto(negocioId, p), 'Producto registrado como activo.')} />
       )}
 
+      {productos.some((p) => !p.cantidadRegistrada && p.estado !== 'DESACTIVADO') && (
+        <p className="aviso-cerrado" data-testid="sin-cantidad">
+          Productos sin cantidad registrada: {productos.filter((p) => !p.cantidadRegistrada && p.estado !== 'DESACTIVADO').map((p) => p.nombre).join(', ')}. Mientras tanto se ven agotados.
+        </p>
+      )}
       {!productos.length && <p>El catálogo está vacío.</p>}
       {porCategoria(productos).map(([categoria, lista]) => (
         <section key={categoria}>
@@ -128,6 +153,7 @@ export function GestionCatalogo({ negocioId }: { negocioId: string }) {
                 <div className="datos">
                   <strong>{p.nombre}</strong>
                   <span>{pesos(p.precio)} · {NOMBRE_ESTADO[p.estado]}</span>
+                  <small>{p.cantidadRegistrada ? `${p.cantidadDisponible} disponibles · ${p.cantidadApartada} apartadas` : 'Sin cantidad registrada'}</small>
                   {!p.conImagen && <small>Sin foto.</small>}
                 </div>
               </div>
@@ -146,6 +172,13 @@ export function GestionCatalogo({ negocioId }: { negocioId: string }) {
                   value={precios[p.productoId] ?? ''} onChange={(e) => setPrecios({ ...precios, [p.productoId]: e.target.value })}
                 />
                 <button className="boton secundario" onClick={() => void pedirPrecio(p)} disabled={!precios[p.productoId]}>Cambiar precio</button>
+              </div>
+              <div className="fila">
+                <input
+                  aria-label={`Unidades disponibles de ${p.nombre}`} inputMode="numeric" placeholder="Unidades disponibles" data-testid={`cantidad-${p.nombre}`}
+                  value={cantidades[p.productoId] ?? ''} onChange={(e) => setCantidades({ ...cantidades, [p.productoId]: e.target.value })}
+                />
+                <button className="boton secundario" data-testid={`guardar-cantidad-${p.nombre}`} onClick={() => void pedirCantidad(p)} disabled={!cantidades[p.productoId]}>Cambiar cantidad</button>
               </div>
               <div className="fila">
                 {(['ACTIVO', 'AGOTADO', 'DESACTIVADO'] as const).filter((e) => e !== p.estado).map((e) => (
@@ -194,19 +227,21 @@ function NuevaCategoria({ alCrear }: { alCrear: (nombre: string) => Promise<bool
 
 function NuevoProducto({ categorias, alCrear }: {
   categorias: Categoria[];
-  alCrear: (p: { categoriaId: string; nombre: string; precio: number; descripcion?: string }) => Promise<boolean>;
+  alCrear: (p: { categoriaId: string; nombre: string; precio: number; cantidad: number; descripcion?: string }) => Promise<boolean>;
 }) {
   const [categoriaId, setCategoriaId] = useState(categorias[0]?.categoriaId ?? '');
   const [nombre, setNombre] = useState('');
   const [precio, setPrecio] = useState('');
+  const [cantidad, setCantidad] = useState('');
   const [descripcion, setDescripcion] = useState('');
   return (
     <form
       className="formulario compacto"
       onSubmit={(e: FormEvent) => {
         e.preventDefault();
-        void alCrear({ categoriaId, nombre: nombre.trim(), precio: Number(precio.replace(/[$.\s]/g, '')), descripcion: descripcion.trim() || undefined })
-          .then((ok) => { if (ok) { setNombre(''); setPrecio(''); setDescripcion(''); } });
+        void alCrear({
+          categoriaId, nombre: nombre.trim(), precio: Number(precio.replace(/[$.\s]/g, '')), cantidad: Number(cantidad.replace(/[.\s]/g, '')), descripcion: descripcion.trim() || undefined,
+        }).then((ok) => { if (ok) { setNombre(''); setPrecio(''); setCantidad(''); setDescripcion(''); } });
       }}
     >
       <h2>Nuevo producto</h2>
@@ -218,6 +253,7 @@ function NuevoProducto({ categorias, alCrear }: {
       </label>
       <label>Nombre<input required maxLength={80} value={nombre} onChange={(e) => setNombre(e.target.value)} data-testid="producto-nombre" /></label>
       <label>Precio<input required inputMode="numeric" value={precio} onChange={(e) => setPrecio(e.target.value)} data-testid="producto-precio" /></label>
+      <label>Unidades disponibles<input required inputMode="numeric" pattern="[0-9.\s]+" value={cantidad} onChange={(e) => setCantidad(e.target.value)} data-testid="producto-cantidad" /></label>
       <label>Descripción (opcional)<input maxLength={200} value={descripcion} onChange={(e) => setDescripcion(e.target.value)} /></label>
       <button className="boton" type="submit" data-testid="crear-producto">Registrar producto</button>
     </form>

@@ -7,6 +7,9 @@ import { Notificador, Registro, Resultado } from '../../comunes/contrato';
 import { esClienteDe, esPersonal } from '../../comunes/acceso';
 import { fallo, formatoPesos, normalizar, ok, okVacio, vacio } from '../../comunes/util';
 
+/** SPEC-003 RF-013, TC-221: entero de 0 a CANTIDAD_MAXIMA. */
+const cantidadValida = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= CANTIDAD_MAXIMA;
+
 export const ErrorCatalogo = {
   SIN_PERMISO: 'SIN_PERMISO',
   NOMBRE_DUPLICADO: 'NOMBRE_DUPLICADO',
@@ -135,6 +138,7 @@ export class CatalogoServicio {
     if (sinPermiso) return sinPermiso;
     if (vacio(producto.nombre) || vacio(producto.categoriaId)) return fallo(ErrorCatalogo.DATO_OBLIGATORIO, 'El nombre, el precio y la categoría son obligatorios.');
     if (!Number.isInteger(producto.precio) || producto.precio < 0) return fallo(ErrorCatalogo.PRECIO_INVALIDO, 'El precio debe ser un entero mayor o igual a $0.');
+    if (!cantidadValida(producto.cantidad)) return this.cantidadInvalida();
     if (!(await this.prisma.categoriaProducto.findFirst({ where: { id: producto.categoriaId, negocioId } }))) {
       return fallo(ErrorCatalogo.NO_ENCONTRADO, 'La categoría no existe en tu negocio.');
     }
@@ -145,6 +149,7 @@ export class CatalogoServicio {
       data: {
         negocioId, categoriaId: producto.categoriaId, nombre: producto.nombre.trim(), nombreNormalizado: normalizar(producto.nombre),
         precio: producto.precio, descripcion: producto.descripcion?.trim() || null, imagenFileId: producto.imagenFileId ?? null, imagenUrl: producto.imagenUrl ?? null,
+        cantidadDisponible: producto.cantidad, cantidadRegistrada: true,
       },
     });
     this.registro.info('producto registrado', { negocioId, canal });
@@ -232,7 +237,9 @@ export class CatalogoServicio {
       nombre: p.nombre,
       precio: p.precio,
       ...(p.descripcion ? { descripcion: p.descripcion } : {}),
-      disponible: p.estado === 'ACTIVO',
+      // RF-015, BR-012: se puede pedir si está activo y tiene unidades; el agotado a mano prevalece.
+      disponible: p.estado === 'ACTIVO' && p.cantidadDisponible > 0,
+      ...(p.estado === 'ACTIVO' && p.cantidadDisponible > 0 ? { maximo: p.cantidadDisponible } : {}),
       ...(p.imagenFileId || p.imagenUrl ? { conImagen: true } : {}),
       estado: p.estado as EstadoProducto,
       cantidadDisponible: p.cantidadDisponible, cantidadApartada: p.cantidadApartada, cantidadRegistrada: p.cantidadRegistrada,
@@ -272,7 +279,22 @@ export class CatalogoServicio {
     cantidad: number,
     confirmado: boolean,
   ): Promise<Resultado<PasoConfirmacion<{ cantidadActual: number; cantidadNueva: number; apartadas: number }>>> {
-    throw new Error('No implementado');
+    const sinPermiso = await this.soloPersonal(actorTelegramId, negocioId);
+    if (sinPermiso) return sinPermiso;
+    if (!cantidadValida(cantidad)) return this.cantidadInvalida();
+    const actual = await this.producto(negocioId, productoId);
+    if (!actual) return this.noEncontrado();
+    if (!confirmado) {
+      return ok({ requiereConfirmacion: true as const, resumen: { cantidadActual: actual.cantidadDisponible, cantidadNueva: cantidad, apartadas: actual.cantidadApartada } });
+    }
+    // Solo se fijan las disponibles; las apartadas por pedidos en curso no se tocan (RF-014).
+    await this.prisma.producto.update({ where: { id: productoId }, data: { cantidadDisponible: cantidad, cantidadRegistrada: true } });
+    this.registro.info('cantidad de producto actualizada', { negocioId, productoId });
+    return ok({ requiereConfirmacion: false as const, aplicado: true as const });
+  }
+
+  private cantidadInvalida() {
+    return fallo(ErrorCatalogo.CANTIDAD_INVALIDA, `Escribe la cantidad de unidades disponibles: un número entero de 0 a ${CANTIDAD_MAXIMA.toLocaleString('es-CO')}.`);
   }
 
   async catalogoParaPersonal(actorTelegramId: string, negocioId: string, canal: Canal): Promise<Resultado<(ProductoParaCliente & { estado: EstadoProducto } & InventarioProducto)[]>> {
