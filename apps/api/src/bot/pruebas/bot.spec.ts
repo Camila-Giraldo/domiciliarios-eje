@@ -284,7 +284,8 @@ describe('bot — pedido de punta a punta (SPEC-004, SPEC-005, SPEC-006)', () =>
     expect(sim.ultimo(DOMICILIARIO).acciones).toContain(`dQ:${pedido.id}`);
     await sim.botonConfirmado(DOMICILIARIO, `dQ:${pedido.id}`);
     expect(await entorno.prisma.pedido.findUniqueOrThrow({ where: { id: pedido.id } })).toMatchObject({ estado: 'ENTREGADO', cobradoConfirmado: true });
-    expect(sim.ultimo(CLIENTE).texto).toMatch(/fue entregado/);
+    // SPEC-006 v1.6 (incremento 7, TC-237): el aviso de entregado se reemplaza por la confirmación de recibido.
+    expect(sim.ultimo(CLIENTE).texto).toMatch(/entregó tu pedido .* ¿Lo recibiste\?/);
 
     // Terminado el pedido, el domiciliario ya no ve los datos del cliente.
     await sim.boton(DOMICILIARIO, `dV:${pedido.id}`);

@@ -18,6 +18,11 @@ export const NOMBRES_ESTADO: Record<string, string> = {
 };
 const NOMBRES_ORIGEN: Record<string, string> = { BOT: 'Cliente por el bot', NEGOCIO_DOMICILIO: 'Negocio, a domicilio', NEGOCIO_LOCAL: 'Negocio, en el local' };
 const FINALES = ['ENTREGADO', 'CON_NOVEDAD', 'CANCELADO', 'RECHAZADO'];
+/** SPEC-007 RF-010: confirmación del cliente de un pedido entregado. */
+const NOMBRES_CONFIRMACION: Record<string, string> = {
+  CONFIRMADO: 'confirmado por el cliente', NO_RECIBIDO: 'el cliente dice que no lo recibió', SIN_CONFIRMAR: 'sin confirmar por el cliente', NO_APLICA: 'no aplica',
+};
+const textoConfirmacion = (c: string, en: string | null) => `${NOMBRES_CONFIRMACION[c] ?? c}${en ? ` (${fechaColombia(en)} ${horaColombia(en)})` : ''}`;
 
 /** Fecha de hoy en Colombia (UTC-5), AAAA-MM-DD. */
 const hoy = () => new Date(Date.now() - 5 * 3600_000).toISOString().slice(0, 10);
@@ -115,6 +120,7 @@ function Historial({ negocioId, esAdmin }: { negocioId: string; esAdmin: boolean
             <strong>Pedido {f.numero} · {NOMBRES_ESTADO[f.estado] ?? f.estado}</strong>
             <small>{fechaColombia(f.creadoEn)} {horaColombia(f.creadoEn)} · {NOMBRES_ORIGEN[f.origen]}{f.zona ? ` · ${f.zona}` : ''}</small>
             <small>{f.cliente}{f.domiciliario ? ` · ${f.domiciliario}` : ''}</small>
+            {f.estado === 'ENTREGADO' && f.confirmacion !== 'NO_APLICA' && <small data-testid="confirmacion">{textoConfirmacion(f.confirmacion, f.confirmacionEn)}</small>}
           </div>
           <span>{pesos(f.total)}</span>
         </button>
@@ -140,6 +146,7 @@ function DetallePedido({ negocioId, pedidoId, esAdmin, alVolver }: { negocioId: 
       <h1>Pedido {t.numero}</h1>
       <p className="nota">{NOMBRES_ESTADO[t.estado]} · {NOMBRES_ORIGEN[t.origen]}{t.zona ? ` · ${t.zona}` : ''} · {t.cliente} · {pesos(t.total)}</p>
       {t.estado === 'ENTREGADO' && <p className="nota">Cobro confirmado al entregar: {t.cobradoConfirmado ? 'sí' : 'no aplica o no'}</p>}
+      {t.estado === 'ENTREGADO' && <p className="nota">Recibido: {textoConfirmacion(t.confirmacion, t.confirmacionEn)}</p>}
       <ol className="leyenda">
         {t.eventos.map((e, i) => (
           <li key={i} data-testid="evento">

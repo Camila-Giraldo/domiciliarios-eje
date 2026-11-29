@@ -191,7 +191,35 @@ export class SeguimientoServicio {
   /** RF-056, AC-057, AC-073: la llama el cron de cada minuto. Devuelve cuántas interrupciones nuevas registró. */
   /** RF-065 a RF-067, AC-077 a AC-079: el cliente confirma («Sí, lo recibí») o reclama («No lo recibí») un pedido entregado. */
   async responderRecibido(clienteTelegramId: string, pedidoId: string, recibido: boolean): Promise<Resultado> {
-    throw new Error('No implementado');
+    const p = await this.prisma.pedido.findUnique({ where: { id: pedidoId } });
+    if (!p || !p.confirmacionSolicitadaA || p.confirmacionSolicitadaA !== clienteTelegramId) {
+      return fallo(ErrorSeguimiento.SIN_PERMISO, 'Ese pedido no es tuyo.');
+    }
+    if (p.confirmacionCliente) return fallo(ErrorSeguimiento.YA_RESPONDIDO, 'Ya habías respondido sobre este pedido; gracias.');
+    const ahora = this.reloj.ahora();
+    if (ahora.getTime() - p.confirmacionSolicitadaEn!.getTime() > PLAZO_CONFIRMACION_MS) {
+      return fallo(ErrorSeguimiento.PLAZO_VENCIDO, 'El plazo para responder terminó (24 horas desde la entrega). Si tienes un problema, comunícate con el negocio.');
+    }
+    const motivo = recibido ? 'confirmado por el cliente' : 'el cliente dice que no lo recibió';
+    // CL-013: solo vale la primera respuesta, aunque lleguen dos a la vez.
+    const marcado = await this.prisma.$transaction(async (tx) => {
+      const r = await tx.pedido.updateMany({
+        where: { id: pedidoId, confirmacionCliente: null }, data: { confirmacionCliente: recibido ? 'CONFIRMADO' : 'NO_RECIBIDO', confirmacionClienteEn: ahora },
+      });
+      if (!r.count) return false;
+      await tx.trazabilidadEstadoPedido.create({ data: { pedidoId, estadoAnterior: p.estado, estadoNuevo: p.estado, actorTelegramId: clienteTelegramId, motivo, fechaHora: ahora } });
+      return true;
+    });
+    if (!marcado) return fallo(ErrorSeguimiento.YA_RESPONDIDO, 'Ya habías respondido sobre este pedido; gracias.');
+    if (!recibido) {
+      // RF-066 (DEC-E129): aviso inmediato al negocio, sin teléfono ni dirección del cliente.
+      const domiciliario = p.domiciliarioTelegramId ? (await nombresDe(this.prisma, [p.domiciliarioTelegramId])).get(p.domiciliarioTelegramId) ?? '' : '';
+      await this.avisarPersonal(p.negocioId, 'reclamo_no_recibido', {
+        pedido: numeroPedido(pedidoId), domiciliario, hora: enColombia(p.confirmacionSolicitadaEn!).hora,
+      });
+    }
+    this.registro.info(recibido ? 'recibido confirmado por el cliente' : 'reclamo de no recibido', { pedidoId });
+    return okVacio();
   }
 
   /** RF-059, AC-064, AC-065, CL-011: recorrido de un pedido terminado de su negocio. Solo el administrador (DEC-E33). */
@@ -217,7 +245,7 @@ export class SeguimientoServicio {
 
   /** Momento y responsable de la finalización: el último cambio al estado final del pedido. */
   private async finDe(p: Pedido): Promise<{ fechaHora: Date; actorTelegramId: string }> {
-    const ev = await this.prisma.trazabilidadEstadoPedido.findFirst({ where: { pedidoId: p.id, estadoNuevo: p.estado }, orderBy: { fechaHora: 'desc' } });
+    const ev = await this.prisma.trazabilidadEstadoPedido.findFirst({ where: { pedidoId: p.id, estadoNuevo: p.estado, NOT: { estadoAnterior: p.estado } }, orderBy: { fechaHora: 'desc' } });
     return ev ? { fechaHora: ev.fechaHora, actorTelegramId: ev.actorTelegramId } : { fechaHora: p.creadoEn, actorTelegramId: '' };
   }
 
@@ -411,7 +439,11 @@ export class SeguimientoServicio {
     await this.detenerMensajesDeUbicacion(pedidoId);
     const datos = { pedido: numeroPedido(pedidoId) };
     const cliente = await this.clienteDelPedido(pedido!);
-    if (cliente) await this.notificador.enviar(cliente, 'pedido_entregado', datos);
+    // RF-064 (DEC-E128, DEC-E131): el cliente con Telegram confirma el recibido; este aviso reemplaza al de «entregado».
+    if (cliente && pedido!.tipo === 'DOMICILIO') {
+      await this.prisma.pedido.update({ where: { id: pedidoId }, data: { confirmacionSolicitadaA: cliente, confirmacionSolicitadaEn: ahora } });
+      await this.notificador.enviar(cliente, 'confirmar_recibido', { ...datos, pedidoId, cobrado: exigeCobro ? formatoPesos(pedido!.total) : '' });
+    }
     await this.avisarPersonal(pedido!.negocioId, 'pedido_entregado_personal', { ...datos, cobrado: exigeCobro ? 'sí' : 'no aplica' });
     this.registro.info('pedido entregado', { pedidoId });
     return ok({ requiereConfirmacion: false as const, aplicado: true as const });

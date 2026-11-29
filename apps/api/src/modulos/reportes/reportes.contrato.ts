@@ -34,6 +34,10 @@ const contar = (lista: { estado: EstadoPedido }[]) => {
   return conteo;
 };
 
+/** SPEC-007 RF-010, TC-243: confirmación del cliente de un pedido entregado; sin solicitud, no aplica. */
+const confirmacionDe = (p: Pick<Pedido, 'estado' | 'confirmacionSolicitadaA' | 'confirmacionCliente'>): ConfirmacionCliente =>
+  p.estado !== 'ENTREGADO' || !p.confirmacionSolicitadaA ? 'NO_APLICA' : (p.confirmacionCliente as ConfirmacionCliente | null) ?? 'SIN_CONFIRMAR';
+
 const origenDe = (p: Pick<Pedido, 'origen' | 'tipo'>): OrigenFiltro => (p.origen !== 'NEGOCIO' ? 'BOT' : p.tipo === 'LOCAL' ? 'NEGOCIO_LOCAL' : 'NEGOCIO_DOMICILIO');
 
 export const ErrorReportes = {
@@ -225,7 +229,7 @@ export class ReportesServicio {
       pedidos: pedidos.map((p) => ({
         pedidoId: p.id, numero: numeroPedido(p.id), creadoEn: p.creadoEn, estado: p.estado, origen: origenDe(p), cliente: this.clienteDe(p, nombres),
         zona: p.zonaId ? zonas.get(p.zonaId) ?? null : null, domiciliario: p.domiciliarioTelegramId ? nombres.get(p.domiciliarioTelegramId) ?? null : null, total: p.total,
-        confirmacion: 'NO_APLICA' as const, confirmacionEn: null,
+        confirmacion: confirmacionDe(p), confirmacionEn: p.confirmacionClienteEn,
       })),
     });
   }
@@ -242,7 +246,7 @@ export class ReportesServicio {
     return ok({
       pedidoId: p.id, numero: numeroPedido(p.id), estado: p.estado, origen: origenDe(p), cliente: this.clienteDe(p, nombres),
       zona: p.zonaId ? zonas.get(p.zonaId) ?? null : null, total: p.total, cobradoConfirmado: p.cobradoConfirmado,
-      confirmacion: 'NO_APLICA' as const, confirmacionEn: null,
+      confirmacion: confirmacionDe(p), confirmacionEn: p.confirmacionClienteEn,
       eventos: eventos.map((e) => ({
         fechaHora: e.fechaHora, estadoAnterior: e.estadoAnterior, estado: e.estadoNuevo, responsable: nombres.get(e.actorTelegramId)!, motivo: e.motivo,
       })),

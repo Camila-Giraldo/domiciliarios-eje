@@ -103,6 +103,14 @@ ${T.avisoRutas}`,
   bot.callbackQuery(/^(!?)dE:(.+)$/, (ctx) => entregar(ctx, ctx.match[2], false, ctx.match[1] === '!'));
   bot.callbackQuery(/^(!?)dQ:(.+)$/, (ctx) => entregar(ctx, ctx.match[2], true, ctx.match[1] === '!'));
 
+  // SPEC-006 RF-065 a RF-067: el cliente confirma o reclama el recibido desde el aviso.
+  bot.callbackQuery(/^q([RN]):(.+)$/, async (ctx) => {
+    const recibido = ctx.match[1] === 'R';
+    const r = await s.seguimiento.responderRecibido(idDe(ctx), ctx.match[2], recibido);
+    if (!r.ok) return responder(ctx, r.mensaje);
+    await responder(ctx, recibido ? '¡Gracias por confirmar que recibiste tu pedido!' : 'Gracias por avisar. Ya avisamos al negocio para que lo revise contigo.');
+  });
+
   bot.callbackQuery(/^dN:(.+)$/, (ctx) =>
     responder(ctx, { texto: T.elegirNovedad, botones: NOVEDADES.map((n, i) => [{ texto: n.texto, accion: `dk${i}:${ctx.match[1]}` }]) }));
 

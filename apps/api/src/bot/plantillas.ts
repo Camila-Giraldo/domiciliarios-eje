@@ -134,6 +134,13 @@ const AVISOS: Record<string, (datos: Datos) => MensajeBot> = {
   pedido_liberado: (x) => ({
     texto: `El pedido ${d(x, 'pedido')} quedó sin domiciliario porque el que tenía asignado fue desvinculado. Asígnalo de nuevo en /despacho.`,
   }),
+  confirmar_recibido: (x) => ({
+    texto: `El domiciliario indicó que entregó tu pedido ${d(x, 'pedido')}${d(x, 'cobrado') ? ` y cobró ${d(x, 'cobrado')}` : ''}. ¿Lo recibiste?`,
+    botones: x.pedidoId ? [[{ texto: 'Sí, lo recibí', accion: `qR:${x.pedidoId}` }, { texto: 'No lo recibí', accion: `qN:${x.pedidoId}` }]] : undefined,
+  }),
+  reclamo_no_recibido: (x) => ({
+    texto: `El cliente del pedido ${d(x, 'pedido')} dice que no recibió el pedido. Lo marcó entregado ${d(x, 'domiciliario')} a las ${d(x, 'hora')}. Resuélvelo con el cliente y el domiciliario.`,
+  }),
   pedido_registrado_negocio: (x) => ({
     texto: `El negocio registró tu pedido ${d(x, 'pedido')} por ${d(x, 'total')} y lo está preparando. Te avisaremos de cada cambio.`,
   }),

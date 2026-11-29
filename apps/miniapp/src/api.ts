@@ -183,9 +183,12 @@ export interface OpcionesFiltro { zonas: { zonaId: string; nombre: string }[]; d
 export interface FilaHistorial {
   pedidoId: string; numero: string; creadoEn: string; estado: string; origen: 'BOT' | 'NEGOCIO_DOMICILIO' | 'NEGOCIO_LOCAL';
   cliente: string; zona: string | null; domiciliario: string | null; total: number;
+  confirmacion: Confirmacion; confirmacionEn: string | null;
 }
+export type Confirmacion = 'CONFIRMADO' | 'NO_RECIBIDO' | 'SIN_CONFIRMAR' | 'NO_APLICA';
 export interface Trazabilidad {
   pedidoId: string; numero: string; estado: string; origen: FilaHistorial['origen']; cliente: string; zona: string | null; total: number; cobradoConfirmado: boolean;
+  confirmacion: Confirmacion; confirmacionEn: string | null;
   eventos: { fechaHora: string; estadoAnterior: string | null; estado: string; responsable: string; motivo: string | null }[];
 }
 export interface ReporteEstados { desde: string; hasta: string; total: number; porEstado: Conteo; porDia?: { fecha: string; total: number; porEstado: Conteo }[] }
