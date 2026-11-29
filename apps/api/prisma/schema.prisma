@@ -254,6 +254,12 @@ model Pedido {
   tipo                     TipoPedido   @default(DOMICILIO)
   /// SPEC-004 RF-020, RF-021, SPEC-006 RF-063: NINGUNO (anterior al inventario), APARTADO, DESCONTADO o DEVUELTO.
   inventario               String       @default("NINGUNO")
+  /// SPEC-006 RF-064 a RF-067 (DEC-E128 a DEC-E131): a quién se le pidió confirmar el recibido, cuándo, y su respuesta
+  /// (CONFIRMADO o NO_RECIBIDO). Sin solicitud, no aplica.
+  confirmacionSolicitadaA  String?
+  confirmacionSolicitadaEn DateTime?
+  confirmacionCliente      String?
+  confirmacionClienteEn    DateTime?
   registradoPorTelegramId  String? // SPEC-009 RF-001: empleado o administrador que lo registró
   autorizacionDatosEn      DateTime? // SPEC-009 RF-004, DEC-E119: el sistema pone la fecha y hora al guardar
   autorizacionDatosVersion String? // versión del aviso que se le leyó al cliente

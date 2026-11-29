@@ -1,6 +1,6 @@
 # Casos de prueba: confirmación de recibido por el cliente (incremento 7)
 
-Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-29; pendientes de la aprobación de Camila.
+Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-29; aprobados por Camila el 2026-11-29.
 Alcance: SPEC-006/REQ-028 (AC-076 a AC-080, CL-013) y SPEC-007/REQ-029 (AC-018). Decisiones: DEC-E128 a DEC-E131. Revisión S1: qa/revision/informe-confirmacion.md (H-001 a H-004).
 
 Datos sintéticos comunes: N1 con administrador A1, empleado E1, domiciliario D1 «Domiciliario Uno» y clientes del bot C1 y C2. Pedido P1 de C1 «en camino», total $11.000. Reloj: entrega el 2026-12-01 a las 10:00.

@@ -23,6 +23,8 @@ export const ErrorSeguimiento = {
   COBRO_REQUERIDO: 'COBRO_REQUERIDO',
   TEXTO_REQUERIDO: 'TEXTO_REQUERIDO',
   NO_ENCONTRADO: 'NO_ENCONTRADO',
+  YA_RESPONDIDO: 'YA_RESPONDIDO',
+  PLAZO_VENCIDO: 'PLAZO_VENCIDO',
 } as const;
 
 export type TipoNovedad = 'CLIENTE_AUSENTE' | 'DIRECCION_NO_ENCONTRADA' | 'CLIENTE_RECHAZA' | 'OTRO';
@@ -104,6 +106,9 @@ export interface DomiciliarioEnRuta {
 /** SPEC-006 RF-059, RF-060, CL-011: el recorrido se guarda 30 días calendario (720 horas) desde la finalización. */
 export const CONSERVACION_RECORRIDO_MS = 720 * 3_600_000;
 
+/** SPEC-006 RF-067, TC-240: el cliente responde hasta 24 horas exactas después de la entrega. */
+export const PLAZO_CONFIRMACION_MS = 24 * 3_600_000;
+
 /** Recorrido histórico de un pedido terminado (incremento 5, REQ-020). Sin puntos si ya pasaron los 30 días. */
 export interface RecorridoHistorico {
   pedidoId: string;
@@ -184,6 +189,11 @@ export class SeguimientoServicio {
   }
 
   /** RF-056, AC-057, AC-073: la llama el cron de cada minuto. Devuelve cuántas interrupciones nuevas registró. */
+  /** RF-065 a RF-067, AC-077 a AC-079: el cliente confirma («Sí, lo recibí») o reclama («No lo recibí») un pedido entregado. */
+  async responderRecibido(clienteTelegramId: string, pedidoId: string, recibido: boolean): Promise<Resultado> {
+    throw new Error('No implementado');
+  }
+
   /** RF-059, AC-064, AC-065, CL-011: recorrido de un pedido terminado de su negocio. Solo el administrador (DEC-E33). */
   async recorridoPedido(actorTelegramId: string, pedidoId: string): Promise<Resultado<RecorridoHistorico>> {
     const p = await this.prisma.pedido.findUnique({ where: { id: pedidoId } });

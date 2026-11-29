@@ -83,7 +83,9 @@ S1 (hecho por el asistente) revisó los cambios en qa/revision/informe-confirmac
 
 | TC | AC | Resultado esperado | Origen del dato | Propuesta de S2 | Decisión humana | Estado |
 |---|---|---|---|---|---|---|
-| TC-237 | SPEC-006/AC-076 | Aviso de entregado existente | Ya existe «Tu pedido fue entregado. ¡Gracias!» (S1 H-002) | El aviso de confirmación lo reemplaza para quien debe confirmar | Pendiente | pendiente |
-| TC-239 | SPEC-006/AC-078 | Qué dice el aviso del reclamo al negocio | RF-066 dice «con el número del pedido» (S1 H-003) | Número del pedido, nombre del domiciliario y hora de la entrega; sin teléfono ni dirección | Pendiente | pendiente |
-| TC-240 | SPEC-006/AC-079 | Límite de las 24 horas | RF-067 dice «durante 24 horas» (S1 H-001) | Vale hasta las 24 horas exactas; un segundo después ya no | Pendiente | pendiente |
-| TC-243 | SPEC-007/AC-018 | Pedidos donde no se pidió confirmación | RF-010 no los menciona (S1 H-004) | «no aplica» para pedidos anteriores al cambio, en el local o sin cliente con Telegram | Pendiente | pendiente |
+| TC-237 | SPEC-006/AC-076 | Aviso de entregado existente | Ya existe «Tu pedido fue entregado. ¡Gracias!» (S1 H-002) | El aviso de confirmación lo reemplaza para quien debe confirmar | Aprobada por Camila (2026-11-29) | aprobado |
+| TC-239 | SPEC-006/AC-078 | Qué dice el aviso del reclamo al negocio | RF-066 dice «con el número del pedido» (S1 H-003) | Número del pedido, nombre del domiciliario y hora de la entrega; sin teléfono ni dirección | Aprobada por Camila (2026-11-29) | aprobado |
+| TC-240 | SPEC-006/AC-079 | Límite de las 24 horas | RF-067 dice «durante 24 horas» (S1 H-001) | Vale hasta las 24 horas exactas; un segundo después ya no | Aprobada por Camila (2026-11-29) | aprobado |
+| TC-243 | SPEC-007/AC-018 | Pedidos donde no se pidió confirmación | RF-010 no los menciona (S1 H-004) | «no aplica» para pedidos anteriores al cambio, en el local o sin cliente con Telegram | Aprobada por Camila (2026-11-29) | aprobado |
+
+Camila aprobó el 2026-11-29 los 8 casos del incremento 7 y las cuatro propuestas de S2.

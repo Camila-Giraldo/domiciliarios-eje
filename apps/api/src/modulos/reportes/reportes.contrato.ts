@@ -64,6 +64,9 @@ export interface FiltrosHistorial extends Rango {
 export const CLIENTE_SIN_CUENTA = 'Cliente sin cuenta';
 export const CLIENTE_ANONIMIZADO = 'Cliente anonimizado';
 
+/** SPEC-007 RF-010: confirmación del cliente en un pedido entregado (TC-243). */
+export type ConfirmacionCliente = 'CONFIRMADO' | 'NO_RECIBIDO' | 'SIN_CONFIRMAR' | 'NO_APLICA';
+
 export interface FilaHistorial {
   pedidoId: string;
   numero: string;
@@ -76,6 +79,8 @@ export interface FilaHistorial {
   zona: string | null;
   domiciliario: string | null;
   total: number;
+  confirmacion: ConfirmacionCliente;
+  confirmacionEn: Date | null;
 }
 
 export interface EventoTrazabilidad {
@@ -96,6 +101,8 @@ export interface Trazabilidad {
   zona: string | null;
   total: number;
   cobradoConfirmado: boolean;
+  confirmacion: ConfirmacionCliente;
+  confirmacionEn: Date | null;
   eventos: EventoTrazabilidad[];
 }
 
@@ -218,6 +225,7 @@ export class ReportesServicio {
       pedidos: pedidos.map((p) => ({
         pedidoId: p.id, numero: numeroPedido(p.id), creadoEn: p.creadoEn, estado: p.estado, origen: origenDe(p), cliente: this.clienteDe(p, nombres),
         zona: p.zonaId ? zonas.get(p.zonaId) ?? null : null, domiciliario: p.domiciliarioTelegramId ? nombres.get(p.domiciliarioTelegramId) ?? null : null, total: p.total,
+        confirmacion: 'NO_APLICA' as const, confirmacionEn: null,
       })),
     });
   }
@@ -234,6 +242,7 @@ export class ReportesServicio {
     return ok({
       pedidoId: p.id, numero: numeroPedido(p.id), estado: p.estado, origen: origenDe(p), cliente: this.clienteDe(p, nombres),
       zona: p.zonaId ? zonas.get(p.zonaId) ?? null : null, total: p.total, cobradoConfirmado: p.cobradoConfirmado,
+      confirmacion: 'NO_APLICA' as const, confirmacionEn: null,
       eventos: eventos.map((e) => ({
         fechaHora: e.fechaHora, estadoAnterior: e.estadoAnterior, estado: e.estadoNuevo, responsable: nombres.get(e.actorTelegramId)!, motivo: e.motivo,
       })),

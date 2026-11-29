@@ -240,11 +240,11 @@ Formato del skill `matriz-de-trazabilidad`. S2 agrega AC y TC; S3 la ruta de la 
 | SPEC-009/REQ-027 | SPEC-009 | AC-014 | TC-234 | apps/api/src/modulos/pedidos/pruebas/inventario.spec.ts |  | verde (2026-11-29) |  |
 | SPEC-003/REQ-024 | SPEC-003 | AC-016, AC-017 (Mini App) | TC-235 | apps/miniapp/e2e/inventario.spec.ts |  | verde (2026-11-29) |  |
 | SPEC-003/REQ-024 | SPEC-003 | AC-020 (Mini App) | TC-236 | apps/miniapp/e2e/inventario.spec.ts |  | verde (2026-11-29) |  |
-| SPEC-006/REQ-028 | SPEC-006 | AC-076 | TC-237 |  |  | diseñado (S2, 2026-11-29) |  |
-| SPEC-006/REQ-028 | SPEC-006 | AC-077 (CL-013) | TC-238 |  |  | diseñado (S2, 2026-11-29) |  |
-| SPEC-006/REQ-028 | SPEC-006 | AC-078 | TC-239 |  |  | diseñado (S2, 2026-11-29) |  |
-| SPEC-006/REQ-028 | SPEC-006 | AC-079 | TC-240 |  |  | diseñado (S2, 2026-11-29) |  |
-| SPEC-006/REQ-028 | SPEC-006 | AC-080 | TC-241 |  |  | diseñado (S2, 2026-11-29) |  |
-| SPEC-006/REQ-028 | SPEC-006 | AC-077 (permisos) | TC-242 |  |  | diseñado (S2, 2026-11-29) |  |
-| SPEC-007/REQ-029 | SPEC-007 | AC-018 | TC-243 |  |  | diseñado (S2, 2026-11-29) |  |
-| SPEC-006/REQ-028 | SPEC-006 | AC-078 (datos sensibles) | TC-244 |  |  | diseñado (S2, 2026-11-29) |  |
+| SPEC-006/REQ-028 | SPEC-006 | AC-076 | TC-237 | apps/api/src/modulos/seguimiento/pruebas/confirmacion.spec.ts |  | roja (S3, 2026-11-29) |  |
+| SPEC-006/REQ-028 | SPEC-006 | AC-077 (CL-013) | TC-238 | apps/api/src/modulos/seguimiento/pruebas/confirmacion.spec.ts |  | roja (S3, 2026-11-29) |  |
+| SPEC-006/REQ-028 | SPEC-006 | AC-078 | TC-239 | apps/api/src/modulos/seguimiento/pruebas/confirmacion.spec.ts |  | roja (S3, 2026-11-29) |  |
+| SPEC-006/REQ-028 | SPEC-006 | AC-079 | TC-240 | apps/api/src/modulos/seguimiento/pruebas/confirmacion.spec.ts |  | roja (S3, 2026-11-29) |  |
+| SPEC-006/REQ-028 | SPEC-006 | AC-080 | TC-241 | apps/api/src/modulos/seguimiento/pruebas/confirmacion.spec.ts |  | roja (S3, 2026-11-29) |  |
+| SPEC-006/REQ-028 | SPEC-006 | AC-077 (permisos) | TC-242 | apps/api/src/modulos/seguimiento/pruebas/confirmacion.spec.ts |  | roja (S3, 2026-11-29) |  |
+| SPEC-007/REQ-029 | SPEC-007 | AC-018 | TC-243 | apps/api/src/modulos/seguimiento/pruebas/confirmacion.spec.ts |  | roja (S3, 2026-11-29) |  |
+| SPEC-006/REQ-028 | SPEC-006 | AC-078 (datos sensibles) | TC-244 | apps/api/src/modulos/seguimiento/pruebas/confirmacion.spec.ts |  | roja (S3, 2026-11-29) |  |
