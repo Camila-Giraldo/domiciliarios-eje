@@ -99,6 +99,23 @@ export interface DomiciliarioEnRuta {
   senalInterrumpida: boolean;
 }
 
+/** SPEC-006 RF-059, RF-060, CL-011: el recorrido se guarda 30 días calendario (720 horas) desde la finalización. */
+export const CONSERVACION_RECORRIDO_MS = 720 * 3_600_000;
+
+/** Recorrido histórico de un pedido terminado (incremento 5, REQ-020). Sin puntos si ya pasaron los 30 días. */
+export interface RecorridoHistorico {
+  pedidoId: string;
+  numero: string;
+  estadoFinal: string;
+  finalizadoEn: Date;
+  responsable: string;
+  /** false: el recorrido se eliminó por la política de privacidad (AC-065). */
+  disponible: boolean;
+  puntos: (Punto & { fechaHora: Date })[];
+  entrega: Punto | null;
+  aviso?: string;
+}
+
 export class SeguimientoServicio {
   constructor(
     protected readonly prisma: PrismaClient,
@@ -165,6 +182,16 @@ export class SeguimientoServicio {
   }
 
   /** RF-056, AC-057, AC-073: la llama el cron de cada minuto. Devuelve cuántas interrupciones nuevas registró. */
+  /** RF-059, AC-064, AC-065, CL-011: recorrido de un pedido terminado de su negocio. Solo el administrador (DEC-E33). */
+  async recorridoPedido(actorTelegramId: string, pedidoId: string): Promise<Resultado<RecorridoHistorico>> {
+    throw new Error('No implementado');
+  }
+
+  /** RF-060, BR-025: la llama el cron de cada minuto. Borra los puntos de los pedidos terminados hace más de 720 horas. */
+  async depurarRecorridos(): Promise<number> {
+    throw new Error('No implementado');
+  }
+
   async revisarSenal(): Promise<number> {
     const ahora = this.reloj.ahora();
     const pedidos = await this.prisma.pedido.findMany({ where: { estado: 'EN_CAMINO', senalPerdidaEn: null, domiciliarioTelegramId: { not: null } } });

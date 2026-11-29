@@ -1,0 +1,57 @@
+$ npx jest src/modulos/seguimiento/pruebas
+código 1
+
+FAIL src/modulos/seguimiento/pruebas/recorridos.spec.ts (12.908 s)
+  ● seguimiento — recorrido de pedidos terminados (SPEC-006 REQ-020) › AC-064 / TC-215: el administrador ve el recorrido; el empleado, otro negocio y un pedido en camino no
+
+    No implementado
+
+    [0m [90m 185 |[39m   [90m/** RF-059, AC-064, AC-065, CL-011: recorrido de un pedido terminado de su negocio. Solo el administrador (DEC-E33). */[39m
+     [90m 186 |[39m   [36masync[39m recorridoPedido(actorTelegramId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRecorridoHistorico[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 187 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 188 |[39m   }
+     [90m 189 |[39m
+     [90m 190 |[39m   [90m/** RF-060, BR-025: la llama el cron de cada minuto. Borra los puntos de los pedidos terminados hace más de 720 horas. */[39m[0m
+
+      at SeguimientoServicio.recorridoPedido (modulos/seguimiento/seguimiento.contrato.ts:187:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/recorridos.spec.ts:68:30)
+
+  ● seguimiento — recorrido de pedidos terminados (SPEC-006 REQ-020) › AC-065, CL-011 / TC-216: a las 720 horas exactas se ve; un segundo después ya no, y la revisión borra los puntos
+
+    No implementado
+
+    [0m [90m 190 |[39m   [90m/** RF-060, BR-025: la llama el cron de cada minuto. Borra los puntos de los pedidos terminados hace más de 720 horas. */[39m
+     [90m 191 |[39m   [36masync[39m depurarRecorridos()[33m:[39m [33mPromise[39m[33m<[39m[33mnumber[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 192 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 193 |[39m   }
+     [90m 194 |[39m
+     [90m 195 |[39m   [36masync[39m revisarSenal()[33m:[39m [33mPromise[39m[33m<[39m[33mnumber[39m[33m>[39m {[0m
+
+      at SeguimientoServicio.depurarRecorridos (modulos/seguimiento/seguimiento.contrato.ts:192:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/recorridos.spec.ts:84:27)
+
+  ● seguimiento — recorrido de pedidos terminados (SPEC-006 REQ-020) › SPEC-009 AC-007 / TC-217: al borrar el recorrido de un pedido del negocio se conservan dirección y teléfono
+
+    No implementado
+
+    [0m [90m 190 |[39m   [90m/** RF-060, BR-025: la llama el cron de cada minuto. Borra los puntos de los pedidos terminados hace más de 720 horas. */[39m
+     [90m 191 |[39m   [36masync[39m depurarRecorridos()[33m:[39m [33mPromise[39m[33m<[39m[33mnumber[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 192 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 193 |[39m   }
+     [90m 194 |[39m
+     [90m 195 |[39m   [36masync[39m revisarSenal()[33m:[39m [33mPromise[39m[33m<[39m[33mnumber[39m[33m>[39m {[0m
+
+      at SeguimientoServicio.depurarRecorridos (modulos/seguimiento/seguimiento.contrato.ts:192:11)
+      at Object.<anonymous> (modulos/seguimiento/pruebas/recorridos.spec.ts:105:27)
+
+PASS src/modulos/seguimiento/pruebas/integracion.spec.ts (14.887 s)
+PASS src/modulos/seguimiento/pruebas/incremento3.spec.ts (17.368 s)
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       3 failed, 27 passed, 30 total
+Snapshots:   0 total
+Time:        18.03 s, estimated 59 s
+Ran all test suites matching /src\\modulos\\seguimiento\\pruebas/i.

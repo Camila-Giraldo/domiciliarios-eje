@@ -1,6 +1,6 @@
 # Casos de prueba: historial, trazabilidad, reportes y recorridos (incremento 5)
 
-Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; pendientes de la aprobación de Camila.
+Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; aprobados por Camila el 2026-11-28.
 Alcance: SPEC-007/REQ-018 (AC-001 a AC-006, AC-014, AC-016, AC-017; CL-001, CL-003, CL-005, CL-006), SPEC-007/REQ-019 (AC-007 a AC-013, AC-015; CL-002, CL-004), SPEC-006/REQ-020 (AC-064, AC-065; CL-011) y la parte de 30 días de SPEC-009 AC-007 (DEC-E121). Decisiones: DEC-E15, DEC-E18, DEC-E28, DEC-E33, DEC-E34, DEC-E59, DEC-E66, DEC-E69, DEC-E87, DEC-E103.
 Canal: el historial, la trazabilidad, los reportes y el mapa del recorrido se ven en la Mini App (abiertos con /historial y /reportes del bot), porque los filtros y las tablas no caben bien en el chat.
 

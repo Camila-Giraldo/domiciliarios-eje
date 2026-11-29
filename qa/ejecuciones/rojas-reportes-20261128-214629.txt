@@ -1,0 +1,334 @@
+$ npx jest src/modulos/reportes/pruebas
+código 1
+
+FAIL src/modulos/reportes/pruebas/integracion.spec.ts (21.512 s)
+  reportes — trazabilidad (SPEC-007 REQ-018)
+    × AC-001, CL-005 / TC-196: cronología completa con «recogido» y el nombre de cada responsable (371 ms)
+    × AC-002, RNF-002 / TC-197: muestra la novedad y el cobro sin datos sensibles del cliente (305 ms)
+    × AC-003 / TC-198: un pedido de otro negocio no se encuentra ni aparece en el historial (281 ms)
+    × AC-004 / TC-199: el dueño de la plataforma no ve nada de los negocios (280 ms)
+    × CL-003 / TC-205: cancelado por suscripción vencida muestra al dueño de la plataforma y el motivo (270 ms)
+  reportes — historial (SPEC-007 REQ-018)
+    × AC-005, CL-001 / TC-200: filtros individuales y combinados; por defecto solo hoy (285 ms)
+    × AC-006 / TC-201: sin papel activo de administrador o empleado se rechaza (276 ms)
+    × AC-014 / TC-202: nombre del cliente y zona; «Cliente sin cuenta» si no hay cliente del bot (304 ms)
+    × AC-016 / TC-203: un pedido anonimizado aparece sin cliente y sigue sumando (272 ms)
+    × AC-017, CL-006 / TC-204: rango invertido, de más de 366 días o con fecha mal escrita se rechaza (260 ms)
+  reportes — reportes del administrador (SPEC-007 REQ-019)
+    × AC-007 / TC-206: por estado con total y desglose diario; el pedido cuenta el día en que se creó (299 ms)
+    × AC-008 / TC-207: por zona solo pedidos a domicilio; las tarifas suman solo los entregados (291 ms)
+    × AC-009 / TC-208: cancelados, rechazados y con novedad no suman valor y se cuentan aparte (288 ms)
+    × AC-010, AC-013 / TC-209: solo el administrador del negocio ve los reportes (254 ms)
+    × AC-011 / TC-210: ventas del catálogo del bot y del negocio; los valores libres no cuentan (286 ms)
+    × AC-015, CL-002 / TC-211: a igual cantidad manda el valor y luego el nombre (311 ms)
+    × AC-012 / TC-212: un producto desactivado aparece con sus ventas y marcado (274 ms)
+    × CL-004 / TC-213: solo valores libres deja la lista vacía con el aviso (269 ms)
+    × CL-001 / TC-214: sin pedidos los tres reportes responden en cero (271 ms)
+    × opciones de los filtros: zonas del negocio y domiciliarios que tuvo (275 ms)
+
+  ● reportes — trazabilidad (SPEC-007 REQ-018) › AC-001, CL-005 / TC-196: cronología completa con «recogido» y el nombre de cada responsable
+
+    No implementado
+
+    [0m [90m 121 |[39m   [90m/** RF-001, RF-002, AC-001 a AC-003, AC-006, AC-014, CL-003, CL-005. Administrador o empleado. */[39m
+     [90m 122 |[39m   [36masync[39m trazabilidad(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mTrazabilidad[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 123 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 124 |[39m   }
+     [90m 125 |[39m
+     [90m 126 |[39m   [90m/** RF-004, AC-007: pedidos por estado del período y desglose diario. Solo el administrador. */[39m[0m
+
+      at ReportesServicio.trazabilidad (modulos/reportes/reportes.contrato.ts:123:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:110:52)
+
+  ● reportes — trazabilidad (SPEC-007 REQ-018) › AC-002, RNF-002 / TC-197: muestra la novedad y el cobro sin datos sensibles del cliente
+
+    No implementado
+
+    [0m [90m 121 |[39m   [90m/** RF-001, RF-002, AC-001 a AC-003, AC-006, AC-014, CL-003, CL-005. Administrador o empleado. */[39m
+     [90m 122 |[39m   [36masync[39m trazabilidad(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mTrazabilidad[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 123 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 124 |[39m   }
+     [90m 125 |[39m
+     [90m 126 |[39m   [90m/** RF-004, AC-007: pedidos por estado del período y desglose diario. Solo el administrador. */[39m[0m
+
+      at ReportesServicio.trazabilidad (modulos/reportes/reportes.contrato.ts:123:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:129:31)
+
+  ● reportes — trazabilidad (SPEC-007 REQ-018) › AC-003 / TC-198: un pedido de otro negocio no se encuentra ni aparece en el historial
+
+    No implementado
+
+    [0m [90m 121 |[39m   [90m/** RF-001, RF-002, AC-001 a AC-003, AC-006, AC-014, CL-003, CL-005. Administrador o empleado. */[39m
+     [90m 122 |[39m   [36masync[39m trazabilidad(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mTrazabilidad[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 123 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 124 |[39m   }
+     [90m 125 |[39m
+     [90m 126 |[39m   [90m/** RF-004, AC-007: pedidos por estado del período y desglose diario. Solo el administrador. */[39m[0m
+
+      at ReportesServicio.trazabilidad (modulos/reportes/reportes.contrato.ts:123:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:141:27)
+
+  ● reportes — trazabilidad (SPEC-007 REQ-018) › AC-004 / TC-199: el dueño de la plataforma no ve nada de los negocios
+
+    No implementado
+
+    [0m [90m 121 |[39m   [90m/** RF-001, RF-002, AC-001 a AC-003, AC-006, AC-014, CL-003, CL-005. Administrador o empleado. */[39m
+     [90m 122 |[39m   [36masync[39m trazabilidad(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mTrazabilidad[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 123 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 124 |[39m   }
+     [90m 125 |[39m
+     [90m 126 |[39m   [90m/** RF-004, AC-007: pedidos por estado del período y desglose diario. Solo el administrador. */[39m[0m
+
+      at ReportesServicio.trazabilidad (modulos/reportes/reportes.contrato.ts:123:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:151:22)
+
+  ● reportes — trazabilidad (SPEC-007 REQ-018) › CL-003 / TC-205: cancelado por suscripción vencida muestra al dueño de la plataforma y el motivo
+
+    No implementado
+
+    [0m [90m 121 |[39m   [90m/** RF-001, RF-002, AC-001 a AC-003, AC-006, AC-014, CL-003, CL-005. Administrador o empleado. */[39m
+     [90m 122 |[39m   [36masync[39m trazabilidad(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m pedidoId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mTrazabilidad[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 123 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 124 |[39m   }
+     [90m 125 |[39m
+     [90m 126 |[39m   [90m/** RF-004, AC-007: pedidos por estado del período y desglose diario. Solo el administrador. */[39m[0m
+
+      at ReportesServicio.trazabilidad (modulos/reportes/reportes.contrato.ts:123:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:165:52)
+
+  ● reportes — historial (SPEC-007 REQ-018) › AC-005, CL-001 / TC-200: filtros individuales y combinados; por defecto solo hoy
+
+    No implementado
+
+    [0m [90m 116 |[39m   [90m/** RF-003, AC-005, AC-014, AC-016, AC-017: historial filtrable (por defecto hoy). Administrador o empleado. */[39m
+     [90m 117 |[39m   [36masync[39m historial(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m filtros[33m:[39m [33mFiltrosHistorial[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ desde[33m:[39m string[33m;[39m hasta[33m:[39m string[33m;[39m pedidos[33m:[39m [33mFilaHistorial[39m[] }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 118 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 119 |[39m   }
+     [90m 120 |[39m
+     [90m 121 |[39m   [90m/** RF-001, RF-002, AC-001 a AC-003, AC-006, AC-014, CL-003, CL-005. Administrador o empleado. */[39m[0m
+
+      at ReportesServicio.historial (modulos/reportes/reportes.contrato.ts:118:11)
+      at ids (modulos/reportes/pruebas/integracion.spec.ts:185:32)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:190:18)
+
+  ● reportes — historial (SPEC-007 REQ-018) › AC-006 / TC-201: sin papel activo de administrador o empleado se rechaza
+
+    No implementado
+
+    [0m [90m 116 |[39m   [90m/** RF-003, AC-005, AC-014, AC-016, AC-017: historial filtrable (por defecto hoy). Administrador o empleado. */[39m
+     [90m 117 |[39m   [36masync[39m historial(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m filtros[33m:[39m [33mFiltrosHistorial[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ desde[33m:[39m string[33m;[39m hasta[33m:[39m string[33m;[39m pedidos[33m:[39m [33mFilaHistorial[39m[] }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 118 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 119 |[39m   }
+     [90m 120 |[39m
+     [90m 121 |[39m   [90m/** RF-001, RF-002, AC-001 a AC-003, AC-006, AC-014, CL-003, CL-005. Administrador o empleado. */[39m[0m
+
+      at ReportesServicio.historial (modulos/reportes/reportes.contrato.ts:118:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:209:29)
+
+  ● reportes — historial (SPEC-007 REQ-018) › AC-014 / TC-202: nombre del cliente y zona; «Cliente sin cuenta» si no hay cliente del bot
+
+    No implementado
+
+    [0m [90m 116 |[39m   [90m/** RF-003, AC-005, AC-014, AC-016, AC-017: historial filtrable (por defecto hoy). Administrador o empleado. */[39m
+     [90m 117 |[39m   [36masync[39m historial(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m filtros[33m:[39m [33mFiltrosHistorial[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ desde[33m:[39m string[33m;[39m hasta[33m:[39m string[33m;[39m pedidos[33m:[39m [33mFilaHistorial[39m[] }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 118 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 119 |[39m   }
+     [90m 120 |[39m
+     [90m 121 |[39m   [90m/** RF-001, RF-002, AC-001 a AC-003, AC-006, AC-014, CL-003, CL-005. Administrador o empleado. */[39m[0m
+
+      at ReportesServicio.historial (modulos/reportes/reportes.contrato.ts:118:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:218:30)
+
+  ● reportes — historial (SPEC-007 REQ-018) › AC-016 / TC-203: un pedido anonimizado aparece sin cliente y sigue sumando
+
+    No implementado
+
+    [0m [90m 116 |[39m   [90m/** RF-003, AC-005, AC-014, AC-016, AC-017: historial filtrable (por defecto hoy). Administrador o empleado. */[39m
+     [90m 117 |[39m   [36masync[39m historial(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m filtros[33m:[39m [33mFiltrosHistorial[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ desde[33m:[39m string[33m;[39m hasta[33m:[39m string[33m;[39m pedidos[33m:[39m [33mFilaHistorial[39m[] }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 118 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 119 |[39m   }
+     [90m 120 |[39m
+     [90m 121 |[39m   [90m/** RF-001, RF-002, AC-001 a AC-003, AC-006, AC-014, CL-003, CL-005. Administrador o empleado. */[39m[0m
+
+      at ReportesServicio.historial (modulos/reportes/reportes.contrato.ts:118:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:233:30)
+
+  ● reportes — historial (SPEC-007 REQ-018) › AC-017, CL-006 / TC-204: rango invertido, de más de 366 días o con fecha mal escrita se rechaza
+
+    No implementado
+
+    [0m [90m 116 |[39m   [90m/** RF-003, AC-005, AC-014, AC-016, AC-017: historial filtrable (por defecto hoy). Administrador o empleado. */[39m
+     [90m 117 |[39m   [36masync[39m historial(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m filtros[33m:[39m [33mFiltrosHistorial[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m{ desde[33m:[39m string[33m;[39m hasta[33m:[39m string[33m;[39m pedidos[33m:[39m [33mFilaHistorial[39m[] }[33m>>[39m {
+    [31m[1m>[22m[39m[90m 118 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 119 |[39m   }
+     [90m 120 |[39m
+     [90m 121 |[39m   [90m/** RF-001, RF-002, AC-001 a AC-003, AC-006, AC-014, CL-003, CL-005. Administrador o empleado. */[39m[0m
+
+      at ReportesServicio.historial (modulos/reportes/reportes.contrato.ts:118:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:255:39)
+
+  ● reportes — reportes del administrador (SPEC-007 REQ-019) › AC-007 / TC-206: por estado con total y desglose diario; el pedido cuenta el día en que se creó
+
+    No implementado
+
+    [0m [90m 126 |[39m   [90m/** RF-004, AC-007: pedidos por estado del período y desglose diario. Solo el administrador. */[39m
+     [90m 127 |[39m   [36masync[39m reportePorEstado(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m rango[33m:[39m [33mRango[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mReportePorEstado[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 128 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 129 |[39m   }
+     [90m 130 |[39m
+     [90m 131 |[39m   [90m/** RF-005, AC-008, AC-009: pedidos a domicilio y tarifas por zona (solo entregados suman). Solo el administrador. */[39m[0m
+
+      at ReportesServicio.reportePorEstado (modulos/reportes/reportes.contrato.ts:128:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:275:27)
+
+  ● reportes — reportes del administrador (SPEC-007 REQ-019) › AC-008 / TC-207: por zona solo pedidos a domicilio; las tarifas suman solo los entregados
+
+    No implementado
+
+    [0m [90m 131 |[39m   [90m/** RF-005, AC-008, AC-009: pedidos a domicilio y tarifas por zona (solo entregados suman). Solo el administrador. */[39m
+     [90m 132 |[39m   [36masync[39m reportePorZona(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m rango[33m:[39m [33mRango[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mReportePorZona[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 133 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 134 |[39m   }
+     [90m 135 |[39m
+     [90m 136 |[39m   [90m/** RF-006, RF-007, AC-009, AC-011, AC-012, AC-015: ventas del catálogo de pedidos entregados. Solo el administrador. */[39m[0m
+
+      at ReportesServicio.reportePorZona (modulos/reportes/reportes.contrato.ts:133:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:298:52)
+
+  ● reportes — reportes del administrador (SPEC-007 REQ-019) › AC-009 / TC-208: cancelados, rechazados y con novedad no suman valor y se cuentan aparte
+
+    No implementado
+
+    [0m [90m 131 |[39m   [90m/** RF-005, AC-008, AC-009: pedidos a domicilio y tarifas por zona (solo entregados suman). Solo el administrador. */[39m
+     [90m 132 |[39m   [36masync[39m reportePorZona(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m rango[33m:[39m [33mRango[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mReportePorZona[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 133 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 134 |[39m   }
+     [90m 135 |[39m
+     [90m 136 |[39m   [90m/** RF-006, RF-007, AC-009, AC-011, AC-012, AC-015: ventas del catálogo de pedidos entregados. Solo el administrador. */[39m[0m
+
+      at ReportesServicio.reportePorZona (modulos/reportes/reportes.contrato.ts:133:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:310:30)
+
+  ● reportes — reportes del administrador (SPEC-007 REQ-019) › AC-010, AC-013 / TC-209: solo el administrador del negocio ve los reportes
+
+    No implementado
+
+    [0m [90m 126 |[39m   [90m/** RF-004, AC-007: pedidos por estado del período y desglose diario. Solo el administrador. */[39m
+     [90m 127 |[39m   [36masync[39m reportePorEstado(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m rango[33m:[39m [33mRango[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mReportePorEstado[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 128 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 129 |[39m   }
+     [90m 130 |[39m
+     [90m 131 |[39m   [90m/** RF-005, AC-008, AC-009: pedidos a domicilio y tarifas por zona (solo entregados suman). Solo el administrador. */[39m[0m
+
+      at ReportesServicio.reportePorEstado (modulos/reportes/reportes.contrato.ts:128:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:326:24)
+
+  ● reportes — reportes del administrador (SPEC-007 REQ-019) › AC-011 / TC-210: ventas del catálogo del bot y del negocio; los valores libres no cuentan
+
+    No implementado
+
+    [0m [90m 136 |[39m   [90m/** RF-006, RF-007, AC-009, AC-011, AC-012, AC-015: ventas del catálogo de pedidos entregados. Solo el administrador. */[39m
+     [90m 137 |[39m   [36masync[39m reporteVentas(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m rango[33m:[39m [33mRango[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mReporteVentas[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 138 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 139 |[39m   }
+     [90m 140 |[39m }
+     [90m 141 |[39m[0m
+
+      at ReportesServicio.reporteVentas (modulos/reportes/reportes.contrato.ts:138:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:344:52)
+
+  ● reportes — reportes del administrador (SPEC-007 REQ-019) › AC-015, CL-002 / TC-211: a igual cantidad manda el valor y luego el nombre
+
+    No implementado
+
+    [0m [90m 136 |[39m   [90m/** RF-006, RF-007, AC-009, AC-011, AC-012, AC-015: ventas del catálogo de pedidos entregados. Solo el administrador. */[39m
+     [90m 137 |[39m   [36masync[39m reporteVentas(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m rango[33m:[39m [33mRango[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mReporteVentas[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 138 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 139 |[39m   }
+     [90m 140 |[39m }
+     [90m 141 |[39m[0m
+
+      at ReportesServicio.reporteVentas (modulos/reportes/reportes.contrato.ts:138:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:367:52)
+
+  ● reportes — reportes del administrador (SPEC-007 REQ-019) › AC-012 / TC-212: un producto desactivado aparece con sus ventas y marcado
+
+    No implementado
+
+    [0m [90m 136 |[39m   [90m/** RF-006, RF-007, AC-009, AC-011, AC-012, AC-015: ventas del catálogo de pedidos entregados. Solo el administrador. */[39m
+     [90m 137 |[39m   [36masync[39m reporteVentas(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m rango[33m:[39m [33mRango[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mReporteVentas[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 138 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 139 |[39m   }
+     [90m 140 |[39m }
+     [90m 141 |[39m[0m
+
+      at ReportesServicio.reporteVentas (modulos/reportes/reportes.contrato.ts:138:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:375:52)
+
+  ● reportes — reportes del administrador (SPEC-007 REQ-019) › CL-004 / TC-213: solo valores libres deja la lista vacía con el aviso
+
+    No implementado
+
+    [0m [90m 136 |[39m   [90m/** RF-006, RF-007, AC-009, AC-011, AC-012, AC-015: ventas del catálogo de pedidos entregados. Solo el administrador. */[39m
+     [90m 137 |[39m   [36masync[39m reporteVentas(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m rango[33m:[39m [33mRango[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mReporteVentas[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 138 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 139 |[39m   }
+     [90m 140 |[39m }
+     [90m 141 |[39m[0m
+
+      at ReportesServicio.reporteVentas (modulos/reportes/reportes.contrato.ts:138:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:382:52)
+
+  ● reportes — reportes del administrador (SPEC-007 REQ-019) › CL-001 / TC-214: sin pedidos los tres reportes responden en cero
+
+    No implementado
+
+    [0m [90m 126 |[39m   [90m/** RF-004, AC-007: pedidos por estado del período y desglose diario. Solo el administrador. */[39m
+     [90m 127 |[39m   [36masync[39m reportePorEstado(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m rango[33m:[39m [33mRango[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mReportePorEstado[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 128 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 129 |[39m   }
+     [90m 130 |[39m
+     [90m 131 |[39m   [90m/** RF-005, AC-008, AC-009: pedidos a domicilio y tarifas por zona (solo entregados suman). Solo el administrador. */[39m[0m
+
+      at ReportesServicio.reportePorEstado (modulos/reportes/reportes.contrato.ts:128:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:389:27)
+
+  ● reportes — reportes del administrador (SPEC-007 REQ-019) › opciones de los filtros: zonas del negocio y domiciliarios que tuvo
+
+    No implementado
+
+    [0m [90m 111 |[39m   [90m/** Zonas y domiciliarios (incluidos los ya desvinculados que tuvieron pedidos) para los filtros del historial. */[39m
+     [90m 112 |[39m   [36masync[39m opcionesFiltro(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mOpcionesFiltro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 113 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 114 |[39m   }
+     [90m 115 |[39m
+     [90m 116 |[39m   [90m/** RF-003, AC-005, AC-014, AC-016, AC-017: historial filtrable (por defecto hoy). Administrador o empleado. */[39m[0m
+
+      at ReportesServicio.opcionesFiltro (modulos/reportes/reportes.contrato.ts:113:11)
+      at Object.<anonymous> (modulos/reportes/pruebas/integracion.spec.ts:397:52)
+
+Test Suites: 1 failed, 1 total
+Tests:       20 failed, 20 total
+Snapshots:   0 total
+Time:        21.722 s
+Ran all test suites matching /src\\modulos\\reportes\\pruebas/i.

@@ -56,8 +56,10 @@ S2 (hecho por el asistente) diseñó 24 TC (TC-196 a TC-219) en qa/casos/TC-repo
 
 | TC | AC | Resultado esperado | Origen del dato | Propuesta de S2 | Decisión humana | Estado |
 |---|---|---|---|---|---|---|
-| TC-202, TC-203 | SPEC-007/AC-014, AC-016 | Qué se muestra en lugar del nombre cuando no hay cliente del bot | DEC-E103 dice «el nombre del cliente», pero un pedido del negocio puede no tener cuenta y uno anonimizado ya no tiene nombre | «Cliente sin cuenta» y «Cliente anonimizado» | Pendiente | pendiente |
-| TC-204 | SPEC-007/AC-017 | Rango máximo de fechas | La SPEC no pone límite; un rango muy largo puede pasarse del tiempo de Vercel | Máximo 366 días (un año), para historial y reportes | Pendiente | pendiente |
-| TC-206 | SPEC-007/AC-007 | En qué día cuenta un pedido | La SPEC no dice si es el día de creación o el de entrega | El día en que se creó el pedido (hora de Colombia), en historial y reportes | Pendiente | pendiente |
-| TC-208 | SPEC-007/AC-009 | Cómo se ven aparte los no entregados en ventas | AC-009 dice «contabiliza sus cantidades por separado según su estado» | En ventas, cantidad de pedidos no entregados por estado (no por producto); en zonas, por estado dentro de cada zona | Pendiente | pendiente |
-| TC-210 | SPEC-007/AC-011 | Pedido del negocio con productos y valor libre | BR-009 excluye «los pedidos con valor libre» sin hablar de pedidos mixtos | Cuentan las líneas del catálogo; las de valor libre no | Pendiente | pendiente |
+| TC-202, TC-203 | SPEC-007/AC-014, AC-016 | Qué se muestra en lugar del nombre cuando no hay cliente del bot | DEC-E103 dice «el nombre del cliente», pero un pedido del negocio puede no tener cuenta y uno anonimizado ya no tiene nombre | «Cliente sin cuenta» y «Cliente anonimizado» | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-204 | SPEC-007/AC-017 | Rango máximo de fechas | La SPEC no pone límite; un rango muy largo puede pasarse del tiempo de Vercel | Máximo 366 días (un año), para historial y reportes | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-206 | SPEC-007/AC-007 | En qué día cuenta un pedido | La SPEC no dice si es el día de creación o el de entrega | El día en que se creó el pedido (hora de Colombia), en historial y reportes | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-208 | SPEC-007/AC-009 | Cómo se ven aparte los no entregados en ventas | AC-009 dice «contabiliza sus cantidades por separado según su estado» | En ventas, cantidad de pedidos no entregados por estado (no por producto); en zonas, por estado dentro de cada zona | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-210 | SPEC-007/AC-011 | Pedido del negocio con productos y valor libre | BR-009 excluye «los pedidos con valor libre» sin hablar de pedidos mixtos | Cuentan las líneas del catálogo; las de valor libre no | Aprobada por Camila (2026-11-28) | aprobado |
+
+Camila aprobó el 2026-11-28 los 24 casos del incremento 5, las cinco propuestas de S2 y el ajuste de AC en docs/mvp.md.
