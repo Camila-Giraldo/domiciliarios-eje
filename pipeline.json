@@ -84,7 +84,7 @@
       "revision": "APTA_CON_RESERVAS",
       "oraculos": "aprobados",
       "pruebas": "rojas",
-      "implementacion": "pendiente",
+      "implementacion": "verde",
       "humo": "pendiente",
       "spec_id": "SPEC-009",
       "spec_hash": "b16b4860588d"

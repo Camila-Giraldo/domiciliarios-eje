@@ -148,7 +148,32 @@ export const api = {
     negocioId: string,
     pedido: { items: { productoId: string; cantidad: number }[]; zonaId: string; direccion: string; referencias?: string; formaPagoId: string },
   ) => llamar<Cotizacion>('POST', `${n(negocioId)}/pedidos/continuar-en-chat`, pedido),
+  // SPEC-009: pedidos que registra el personal del negocio.
+  datosRegistro: (negocioId: string) => llamar<DatosRegistro>('GET', `${n(negocioId)}/registro-pedido`),
+  cotizarPedidoNegocio: (negocioId: string, pedido: PedidoNegocio) => llamar<Cotizacion>('POST', `${n(negocioId)}/pedidos-negocio/cotizacion`, pedido),
+  registrarPedidoNegocio: (negocioId: string, pedido: PedidoNegocio) =>
+    llamar<{ tipo: 'CREADO'; pedidoId: string; numero: string }>('POST', `${n(negocioId)}/pedidos-negocio`, { pedido, confirmado: true }),
 };
+
+/** Formulario del pedido del negocio (SPEC-009): productos del catálogo o valores libres, y datos de entrega. */
+export interface PedidoNegocio {
+  tipo: 'DOMICILIO' | 'LOCAL';
+  items: ({ productoId: string; cantidad: number } | { descripcion: string; valor: number })[];
+  formaPagoId: string;
+  zonaId?: string;
+  direccion?: string;
+  referencias?: string;
+  telefono?: string;
+  punto?: Punto;
+  autorizacionDatos: boolean;
+}
+
+export interface DatosRegistro {
+  productos: { productoId: string; nombre: string; precio: number; disponible: boolean }[];
+  zonas: { zonaId: string; nombre: string; tarifa: number }[];
+  formasPago: { formaPagoId: string; nombre: string }[];
+  aviso: { version: string; texto: string };
+}
 
 export function pesos(valor: number): string {
   return '$' + valor.toLocaleString('es-CO').replace(/,/g, '.');

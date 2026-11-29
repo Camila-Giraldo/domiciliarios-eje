@@ -300,6 +300,16 @@ export function registrarPedidos(bot: Bot, s: Servicios, pasos: Pasos): void {
   conConfirmacion('pC', (id, p, c) => s.pedidos.confirmarPedido(id, p, c), 'Pedido confirmado: pasó a «en preparación» y se avisó al cliente.');
   conConfirmacion('pR', (id, p, c) => s.pedidos.rechazarPedido(id, p, c), 'Pedido rechazado; se avisó al cliente.');
   conConfirmacion('pX', (id, p, c) => s.pedidos.cancelarPedido(id, p, c), 'Pedido cancelado; se avisó a los demás.');
+  conConfirmacion('lE', (id, p, c) => s.pedidosNegocio.entregarEnLocal(id, p, c), 'Pedido entregado en el local.');
+
+  // SPEC-009: el registro del pedido (consumo, zona, punto en el mapa y autorización) se hace en la Mini App.
+  bot.command('registrar_pedido', async (ctx) => {
+    const negocioId = await negocioPersonal(idDe(ctx));
+    if (!negocioId) return responder(ctx, SIN_NEGOCIO);
+    const boton = botonMiniApp(negocioId, 'personal', { vista: 'registrar' }, 'Registrar pedido');
+    if (!boton.length) return responder(ctx, 'El registro de pedidos del negocio se hace en la Mini App, que aún no está configurada.');
+    await responder(ctx, { texto: 'Registra el pedido que llegó por otro canal (en el local o a domicilio):', botones: [boton] });
+  });
 
   bot.callbackQuery(/^pL:(.+)$/, async (ctx) => {
     await informar(ctx, await s.despacho.marcarListo(idDe(ctx), ctx.match[1]), 'Pedido «listo para recoger».');
@@ -314,10 +324,13 @@ export function registrarPedidos(bot: Bot, s: Servicios, pasos: Pasos): void {
     for (const p of r.valor.slice(0, 20)) {
       const b: Boton[] = [];
       if (p.estado === 'RECIBIDO') b.push({ texto: 'Confirmar', accion: `pC:${p.pedidoId}` }, { texto: 'Rechazar', accion: `pR:${p.pedidoId}` });
-      if (p.estado === 'EN_PREPARACION') b.push({ texto: 'Listo', accion: `pL:${p.pedidoId}` });
-      if (['EN_PREPARACION', 'LISTO_PARA_RECOGER'].includes(p.estado)) b.push({ texto: 'Asignar', accion: `pA:${p.pedidoId}` });
+      // SPEC-009 RF-012: un pedido en el local se entrega en el negocio; no pasa por despacho.
+      if (p.tipo === 'LOCAL' && p.estado === 'EN_PREPARACION') b.push({ texto: 'Entregado (en el local)', accion: `lE:${p.pedidoId}` });
+      if (p.tipo !== 'LOCAL' && p.estado === 'EN_PREPARACION') b.push({ texto: 'Listo', accion: `pL:${p.pedidoId}` });
+      if (p.tipo !== 'LOCAL' && ['EN_PREPARACION', 'LISTO_PARA_RECOGER'].includes(p.estado)) b.push({ texto: 'Asignar', accion: `pA:${p.pedidoId}` });
       const cancelar = ['RECIBIDO', 'EN_PREPARACION', 'LISTO_PARA_RECOGER'].includes(p.estado) ? [{ texto: 'Cancelar', accion: `pX:${p.pedidoId}` }] : [];
-      await responder(ctx, { texto: `Pedido ${p.numero}: ${ESTADOS[p.estado]} · ${formatoPesos(p.total)}`, botones: [b, cancelar] });
+      const lugar = p.tipo === 'LOCAL' ? ' · en el local' : '';
+      await responder(ctx, { texto: `Pedido ${p.numero}: ${ESTADOS[p.estado]}${lugar} · ${formatoPesos(p.total)}`, botones: [b, cancelar] });
     }
   });
 

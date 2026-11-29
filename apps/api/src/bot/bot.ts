@@ -37,6 +37,12 @@ async function menu(ctx: Ctx, s: Servicios): Promise<void> {
   await responder(ctx, partes.length ? partes.join('\n\n') : T.sinMenu);
 }
 
+/** Comandos del personal del negocio (administrador, empleado o domiciliario). */
+const COMANDOS_PERSONAL = new Set([
+  'pedidos', 'despacho', 'catalogo', 'categoria_nueva', 'categorias', 'producto_nuevo', 'registrar_pedido', 'solicitudes', 'personal',
+  'accesos', 'zonas', 'horario', 'festivos', 'datos', 'consulta_estado', 'servicios', 'disponible', 'no_disponible',
+]);
+
 export function crearBot(token: string, s: Servicios, opciones: OpcionesBot = {}): Bot {
   const bot = new Bot(token, { botInfo: opciones.botInfo, client: opciones.client });
   const pasos = new Pasos();
@@ -47,6 +53,15 @@ export function crearBot(token: string, s: Servicios, opciones: OpcionesBot = {}
     if (!ctx.from) return;
     // La cuenta de DUENO_TELEGRAM_ID queda como dueña con cualquier mensaje (para las demás no consulta la base).
     await s.asegurarDueno(idDe(ctx), nombreCuentaDe(ctx));
+    await next();
+  });
+
+  // SPEC-001 BR-017: quien quedó suspendido y no tiene otro papel activo recibe el aviso al usar una opción del personal.
+  bot.use(async (ctx, next) => {
+    const comando = ctx.message?.text?.match(/^\/([a-z_]+)/)?.[1];
+    if (!comando || !COMANDOS_PERSONAL.has(comando)) return next();
+    const perfil = await s.perfil(idDe(ctx));
+    if (!perfil.vinculos.length && (await s.suspendidos(idDe(ctx))).length) return void (await responder(ctx, T.accesoSuspendido));
     await next();
   });
 

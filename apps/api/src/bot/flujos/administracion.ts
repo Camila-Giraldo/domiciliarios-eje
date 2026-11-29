@@ -126,6 +126,51 @@ export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): v
     await informar(ctx, r, 'Solicitud rechazada; se le avisó a la persona.');
   });
 
+  // ---------- Administrador: suspender, eliminar o reactivar personal (SPEC-001 REQ-016) ----------
+  bot.command('personal', async (ctx) => {
+    const negocioId = await negocioAdmin(idDe(ctx));
+    if (!negocioId) return responder(ctx, SIN_NEGOCIO);
+    const r = await s.identidad.listarPersonal(idDe(ctx), negocioId);
+    if (!r.ok) return responder(ctx, r.mensaje);
+    if (!r.valor.length) return responder(ctx, 'Aún no tienes empleados ni domiciliarios vinculados.');
+    for (const v of r.valor) {
+      const rol = v.rol === 'DOMICILIARIO' ? 'domiciliario' : 'empleado';
+      const botones = v.estado === 'SUSPENDIDA'
+        ? [{ texto: 'Reactivar', accion: `gR:${v.vinculacionId}` }, { texto: 'Eliminar', accion: `gE:${v.vinculacionId}` }]
+        : [{ texto: 'Suspender', accion: `gS:${v.vinculacionId}` }, { texto: 'Eliminar', accion: `gE:${v.vinculacionId}` }];
+      await responder(ctx, { texto: `${v.nombreCuenta} · ${rol}${v.estado === 'SUSPENDIDA' ? ' (suspendido)' : ''}`, botones: [botones] });
+    }
+  });
+
+  // Suspender o eliminar: primero el motivo (BR-007), luego la confirmación.
+  bot.callbackQuery(/^g([SE]):(.+)$/, async (ctx) => {
+    await s.sesiones.guardar(idDe(ctx), { flujo: 'personal', paso: 'motivo', datos: { accion: ctx.match[1], id: ctx.match[2] } });
+    await responder(ctx, T.pedirMotivoPersonal);
+  });
+
+  pasos.texto.set('personal', async (ctx, s2, sesion, texto) => {
+    await s2.sesiones.guardar(idDe(ctx), { paso: 'confirmar', datos: { ...sesion.datos, motivo: texto.trim() } });
+    const que = sesion.datos.accion === 'S' ? 'la suspensión' : 'la eliminación (es definitiva)';
+    await pedirConfirmacion(ctx, `¿Confirmas ${que} con el motivo «${texto.trim()}»?`, 'gZ');
+  });
+
+  bot.callbackQuery('!gZ', async (ctx) => {
+    const sesion = await s.sesiones.leer(idDe(ctx));
+    if (sesion.flujo !== 'personal' || !sesion.datos.motivo) return responder(ctx, T.generico);
+    const { accion, id, motivo } = sesion.datos;
+    const r = accion === 'S'
+      ? await s.identidad.suspenderPersonal(idDe(ctx), id, motivo, { confirmado: true })
+      : await s.identidad.eliminarPersonal(idDe(ctx), id, motivo, { confirmado: true });
+    await s.sesiones.terminar(idDe(ctx));
+    await informar(ctx, r, accion === 'S' ? 'Listo: quedó suspendido y se le avisó.' : 'Listo: quedó eliminado del negocio y se le avisó.');
+  });
+
+  bot.callbackQuery(/^(!?)gR:(.+)$/, async (ctx) => {
+    const r = await s.identidad.reactivarPersonal(idDe(ctx), ctx.match[2], { confirmado: ctx.match[1] === '!' });
+    if (!r.ok && r.error === 'CONFIRMACION_REQUERIDA') return pedirConfirmacion(ctx, r.mensaje, `gR:${ctx.match[2]}`);
+    await informar(ctx, r, 'Listo: quedó reactivado y se le avisó.');
+  });
+
   // ---------- Administrador: configuración ----------
   /** Envuelve un comando del administrador: busca su negocio y responde con el resultado del servicio. */
   const comandoAdmin = (nombre: string, accion: (id: string, negocioId: string, arg: string) => Promise<{ ok: boolean; mensaje?: string } | void>) =>

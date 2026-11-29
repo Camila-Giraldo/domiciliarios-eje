@@ -610,6 +610,28 @@ export class PrivacidadServicio {
       });
       if (hecho) suprimidos++;
     }
+    // Pedidos del negocio con un cliente sin cuenta (SPEC-009 RF-009, BR-004, DEC-E118): 1 año desde el último pedido de ese
+    // teléfono en el negocio; se borran la dirección, las referencias, el teléfono y el punto, y se conservan total y productos.
+    const conTelefono = await this.prisma.pedido.findMany({
+      where: { origen: 'NEGOCIO', clienteTelegramId: null, telefonoContacto: { not: null } },
+      select: { negocioId: true, telefonoContacto: true, creadoEn: true, estado: true },
+    });
+    const grupos = new Map<string, { negocioId: string; telefono: string; ultimo: Date; activo: boolean }>();
+    for (const p of conTelefono) {
+      const clave = `${p.negocioId}|${p.telefonoContacto}`;
+      const g = grupos.get(clave) ?? { negocioId: p.negocioId, telefono: p.telefonoContacto!, ultimo: p.creadoEn, activo: false };
+      if (p.creadoEn > g.ultimo) g.ultimo = p.creadoEn;
+      if (!ESTADOS_FINALES.includes(p.estado)) g.activo = true;
+      grupos.set(clave, g);
+    }
+    for (const g of grupos.values()) {
+      if (g.activo || sumarAnios(hoyEnColombia(g.ultimo), 1) > hoy) continue;
+      const r = await this.prisma.pedido.updateMany({
+        where: { negocioId: g.negocioId, origen: 'NEGOCIO', clienteTelegramId: null, telefonoContacto: g.telefono },
+        data: { telefonoContacto: null, direccionEntrega: null, referencias: null, puntoEntregaLat: null, puntoEntregaLng: null },
+      });
+      if (r.count) suprimidos++;
+    }
     // Personal: 1 año desde la eliminación de su vinculación, si no le queda otra activa.
     const terminadas = await this.prisma.vinculacionPersonal.findMany({ where: { estado: 'ELIMINADA', terminadaEn: { not: null } }, include: { usuario: true } });
     const revisados = new Set<string>();

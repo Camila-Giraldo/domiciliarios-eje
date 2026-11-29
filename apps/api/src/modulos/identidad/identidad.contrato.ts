@@ -6,6 +6,8 @@ import { Prisma, PrismaClient } from '@prisma/client';
 import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { esDueno, personalDe, rolEn } from '../../comunes/acceso';
 import { HORA_MS, enlaceBot, fallo, generarCodigo, normalizar, ok, okVacio, vacio } from '../../comunes/util';
+import { bloquear, numeroPedido } from '../../comunes/pedido-estado';
+import { liberarPedidosDe } from '../despacho/despacho.contrato';
 import {
   TEXTO_GENERAL_PLATAFORMA, TEXTO_TERMINOS_Y_TRANSMISION, TEXTO_UBICACION_DOMICILIARIO, VERSION_TEXTOS,
 } from '../../comunes/textos-legales';
@@ -493,21 +495,102 @@ export class IdentidadServicio {
 
   /** Empleados y domiciliarios activos o suspendidos del negocio (solo su administrador). */
   async listarPersonal(actorTelegramId: string, negocioId: string): Promise<Resultado<PersonalDelNegocio[]>> {
-    throw new Error('No implementado');
+    if ((await rolEn(this.prisma, actorTelegramId, negocioId)) !== 'ADMIN') {
+      return fallo(ErrorIdentidad.SIN_PERMISO, 'Solo el administrador del negocio gestiona su personal.');
+    }
+    const lista = await this.prisma.vinculacionPersonal.findMany({
+      where: { negocioId, rol: { in: ['EMPLEADO', 'DOMICILIARIO'] }, estado: { in: ['ACTIVA', 'SUSPENDIDA'] } },
+      include: { usuario: true }, orderBy: [{ usuario: { nombreCuenta: 'asc' } }, { rol: 'asc' }],
+    });
+    return ok(lista.map((v) => ({
+      vinculacionId: v.id, nombreCuenta: v.usuario.nombreCuenta, rol: v.rol as 'EMPLEADO' | 'DOMICILIARIO', estado: v.estado as 'ACTIVA' | 'SUSPENDIDA',
+    })));
+  }
+
+  /** Vinculación de empleado o domiciliario del negocio del administrador, o el motivo del rechazo (TC-191). */
+  private async vinculacionGestionable(actorTelegramId: string, vinculacionId: string) {
+    const v = await this.prisma.vinculacionPersonal.findUnique({ where: { id: vinculacionId }, include: { usuario: true, negocio: true } });
+    if (!v || (await rolEn(this.prisma, actorTelegramId, v.negocioId)) !== 'ADMIN') {
+      return { error: fallo(ErrorIdentidad.SIN_PERMISO, 'Solo el administrador del negocio gestiona su personal.') };
+    }
+    if (v.rol === 'ADMIN') return { error: fallo(ErrorIdentidad.ROL_NO_PERMITIDO, 'Solo se suspende, elimina o reactiva a empleados y domiciliarios.') };
+    return { v };
+  }
+
+  /** Suspender o eliminar: motivo obligatorio, bloqueo con pedidos en sus manos y liberación del resto (BR-007, BR-015). */
+  private async desvincular(
+    actorTelegramId: string, vinculacionId: string, motivo: string, confirmacion: Confirmacion, accion: 'SUSPENDER' | 'ELIMINAR',
+  ): Promise<Resultado> {
+    const { v, error } = await this.vinculacionGestionable(actorTelegramId, vinculacionId);
+    if (error) return error;
+    if (vacio(motivo)) return fallo(ErrorIdentidad.MOTIVO_REQUERIDO, 'Escribe el motivo.');
+    const motivoLimpio = motivo.trim();
+    if (motivoLimpio.length > LARGO_MAXIMO_MOTIVO) return fallo(ErrorIdentidad.MOTIVO_MUY_LARGO, `El motivo puede tener hasta ${LARGO_MAXIMO_MOTIVO} caracteres.`);
+    const desde: ('ACTIVA' | 'SUSPENDIDA')[] = accion === 'SUSPENDER' ? ['ACTIVA'] : ['ACTIVA', 'SUSPENDIDA'];
+    if (!desde.includes(v!.estado as 'ACTIVA' | 'SUSPENDIDA')) {
+      return fallo(ErrorIdentidad.ESTADO_NO_PERMITE, accion === 'SUSPENDER' ? 'Esa persona no está activa.' : 'Esa persona ya fue eliminada.');
+    }
+    if (!confirmacion.confirmado) {
+      return fallo(ErrorIdentidad.CONFIRMACION_REQUERIDA, accion === 'SUSPENDER' ? '¿Confirmas la suspensión?' : '¿Confirmas la eliminación? Es definitiva.');
+    }
+    const telegramId = v!.usuario.telegramId;
+    const ahora = this.reloj.ahora();
+    const resultado = await this.prisma.$transaction(async (tx) => {
+      let liberados: { pedidoId: string; asignadoPorTelegramId: string }[] = [];
+      if (v!.rol === 'DOMICILIARIO') {
+        // CL-007: mismo candado que «recogido»; si ya tiene un pedido en sus manos, no se cambia nada (RF-024).
+        await bloquear(tx, `domiciliario:${telegramId}`);
+        const r = await liberarPedidosDe(tx, telegramId, v!.negocioId, ahora);
+        if (!r) return { enCurso: true as const };
+        liberados = r;
+      }
+      const cambio = await tx.vinculacionPersonal.updateMany({
+        where: { id: vinculacionId, estado: { in: desde } },
+        data: accion === 'SUSPENDER' ? { estado: 'SUSPENDIDA', disponible: false } : { estado: 'ELIMINADA', disponible: false, terminadaEn: ahora },
+      });
+      if (!cambio.count) return { cambiado: false as const };
+      await this.auditar(tx, { negocioId: v!.negocioId, entidad: 'VinculacionPersonal', entidadId: vinculacionId, accion, actorTelegramId, motivo: motivoLimpio });
+      return { liberados };
+    });
+    if ('enCurso' in resultado) {
+      return fallo(ErrorIdentidad.PEDIDO_EN_CURSO, 'No es posible suspenderlo ni eliminarlo mientras tenga un pedido en curso («recogido» o «en camino»).');
+    }
+    if ('cambiado' in resultado) return fallo(ErrorIdentidad.ESTADO_NO_PERMITE, 'La vinculación cambió mientras tanto; vuelve a revisarla.');
+    await this.notificador.enviar(telegramId, accion === 'SUSPENDER' ? 'personal_suspendido' : 'personal_eliminado', {
+      negocio: v!.negocio.nombreComercial, motivo: motivoLimpio,
+    });
+    for (const l of resultado.liberados) {
+      await this.notificador.enviar(l.asignadoPorTelegramId, 'pedido_liberado', { pedido: numeroPedido(l.pedidoId) });
+    }
+    this.registro.info(accion === 'SUSPENDER' ? 'personal suspendido' : 'personal eliminado', { vinculacionId, liberados: resultado.liberados.length });
+    return okVacio();
   }
 
   /** RF-021, RF-023, RF-024; AC-021, AC-023, AC-024; SPEC-005 RF-013. */
   async suspenderPersonal(actorTelegramId: string, vinculacionId: string, motivo: string, confirmacion: Confirmacion): Promise<Resultado> {
-    throw new Error('No implementado');
+    return this.desvincular(actorTelegramId, vinculacionId, motivo, confirmacion, 'SUSPENDER');
   }
 
   /** RF-022, RF-023, RF-024; AC-022, AC-023, AC-024; SPEC-005 RF-013. */
   async eliminarPersonal(actorTelegramId: string, vinculacionId: string, motivo: string, confirmacion: Confirmacion): Promise<Resultado> {
-    throw new Error('No implementado');
+    return this.desvincular(actorTelegramId, vinculacionId, motivo, confirmacion, 'ELIMINAR');
   }
 
   /** RF-026, AC-026. */
   async reactivarPersonal(actorTelegramId: string, vinculacionId: string, confirmacion: Confirmacion): Promise<Resultado> {
-    throw new Error('No implementado');
+    const { v, error } = await this.vinculacionGestionable(actorTelegramId, vinculacionId);
+    if (error) return error;
+    if (v!.estado !== 'SUSPENDIDA') return fallo(ErrorIdentidad.ESTADO_NO_PERMITE, 'Solo se reactiva a una persona suspendida.');
+    if (!confirmacion.confirmado) return fallo(ErrorIdentidad.CONFIRMACION_REQUERIDA, '¿Confirmas la reactivación?');
+    const hecho = await this.prisma.$transaction(async (tx) => {
+      const r = await tx.vinculacionPersonal.updateMany({ where: { id: vinculacionId, estado: 'SUSPENDIDA' }, data: { estado: 'ACTIVA' } });
+      if (!r.count) return false;
+      await this.auditar(tx, { negocioId: v!.negocioId, entidad: 'VinculacionPersonal', entidadId: vinculacionId, accion: 'REACTIVAR', actorTelegramId });
+      return true;
+    });
+    if (!hecho) return fallo(ErrorIdentidad.ESTADO_NO_PERMITE, 'Solo se reactiva a una persona suspendida.');
+    await this.notificador.enviar(v!.usuario.telegramId, 'personal_reactivado', { negocio: v!.negocio.nombreComercial });
+    this.registro.info('personal reactivado', { vinculacionId });
+    return okVacio();
   }
 }

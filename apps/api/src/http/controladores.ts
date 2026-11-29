@@ -16,6 +16,7 @@ import { PedidoDesdeMiniApp, continuarPedidoEnChat } from '../bot/flujos/pedidos
 import { RolSesion, contextosDe } from '../comunes/perfil';
 import { Entorno } from './configuracion-entorno';
 import { firmarToken, validarInitData, verificarToken } from './seguridad';
+import { RegistroPedidoNegocioCmd } from '../modulos/pedidos-negocio/pedidos-negocio.contrato';
 
 export const DEPENDENCIAS = 'DEPENDENCIAS';
 
@@ -327,5 +328,26 @@ export class MiniAppControlador {
   @Get('mis-pedidos')
   async misPedidos(@Req() req: PeticionAutenticada) {
     return { valor: await this.s.pedidos.misPedidos(req.telegramId) };
+  }
+
+  // ---------- SPEC-009: pedidos registrados por el negocio (el personal marca el punto en el mapa de la Mini App) ----------
+
+  @Get('negocios/:negocioId/registro-pedido')
+  async datosRegistro(@Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string) {
+    return responder(await this.s.pedidosNegocio.datosRegistro(req.telegramId, negocioId));
+  }
+
+  @Post('negocios/:negocioId/pedidos-negocio/cotizacion')
+  @HttpCode(200)
+  async cotizarPedidoNegocio(@Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string, @Body() b: RegistroPedidoNegocioCmd) {
+    return responder(await this.s.pedidosNegocio.cotizar(req.telegramId, negocioId, b));
+  }
+
+  @Post('negocios/:negocioId/pedidos-negocio')
+  @HttpCode(200)
+  async registrarPedidoNegocio(
+    @Req() req: PeticionAutenticada, @Param('negocioId') negocioId: string, @Body() b: { pedido: RegistroPedidoNegocioCmd; confirmado?: boolean },
+  ) {
+    return responder(await this.s.pedidosNegocio.registrar(req.telegramId, negocioId, b?.pedido, { confirmado: b?.confirmado === true }));
   }
 }

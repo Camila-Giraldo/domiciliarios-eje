@@ -85,6 +85,77 @@ export function Mapa({ marcas, ruta }: { marcas: Marca[]; ruta?: [number, number
   return <div ref={contenedor} className="mapa" role="img" aria-label="Mapa" />;
 }
 
+/**
+ * Selector del punto de entrega (SPEC-009 RF-003, CL-001): tocar el mapa marca el punto. Sin mapa (sin clave o sin WebGL),
+ * o si el personal está en el lugar, se puede usar la ubicación actual del celular.
+ */
+export function SelectorPunto({ punto, alElegir }: { punto: Punto | null; alElegir: (p: Punto) => void }) {
+  const contenedor = useRef<HTMLDivElement>(null);
+  const mapa = useRef<MapaMapbox | null>(null);
+  const marcador = useRef<Marker | null>(null);
+  const [disponible, setDisponible] = useState(!!TOKEN_MAPBOX);
+  const [error, setError] = useState<string | null>(null);
+  const elegir = useRef(alElegir);
+  elegir.current = alElegir;
+
+  useEffect(() => {
+    if (!TOKEN_MAPBOX || !contenedor.current) return;
+    let cancelado = false;
+    import('mapbox-gl')
+      .then(async ({ default: mapboxgl }) => {
+        await import('mapbox-gl/dist/mapbox-gl.css');
+        if (cancelado || !contenedor.current) return;
+        mapboxgl.accessToken = TOKEN_MAPBOX;
+        const m = new mapboxgl.Map({ container: contenedor.current, style: 'mapbox://styles/mapbox/streets-v12', center: [-75.51, 5.07], zoom: 13 });
+        m.on('click', (e) => elegir.current({ lat: Number(e.lngLat.lat.toFixed(6)), lng: Number(e.lngLat.lng.toFixed(6)) }));
+        mapa.current = m;
+      })
+      .catch(() => setDisponible(false));
+    return () => {
+      cancelado = true;
+      mapa.current?.remove();
+      mapa.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m || !punto) return;
+    void import('mapbox-gl').then(({ default: mapboxgl }) => {
+      if (marcador.current) marcador.current.setLngLat([punto.lng, punto.lat]);
+      else marcador.current = new mapboxgl.Marker({ color: '#d92d20' }).setLngLat([punto.lng, punto.lat]).addTo(m);
+    });
+  }, [punto]);
+
+  const usarUbicacion = () => {
+    setError(null);
+    if (!navigator.geolocation) return setError('Este celular no permite leer la ubicación.');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const p = { lat: Number(pos.coords.latitude.toFixed(6)), lng: Number(pos.coords.longitude.toFixed(6)) };
+        alElegir(p);
+        mapa.current?.flyTo({ center: [p.lng, p.lat], zoom: 16 });
+      },
+      () => setError('No se pudo leer la ubicación del celular. Revisa el permiso de ubicación.'),
+      { enableHighAccuracy: true, timeout: 15_000 },
+    );
+  };
+
+  return (
+    <div>
+      {disponible && <div ref={contenedor} className="mapa" role="img" aria-label="Mapa para marcar el punto de entrega" />}
+      <p className="nota">{disponible ? 'Toca el mapa en el punto exacto de entrega.' : 'El mapa no está disponible en este celular.'}</p>
+      <button type="button" className="boton secundario" onClick={usarUbicacion}>Usar mi ubicación actual</button>
+      {error && <p className="error" role="alert">{error}</p>}
+      {punto && (
+        <p className="nota" data-testid="punto-elegido" data-lat={punto.lat} data-lng={punto.lng}>
+          Punto marcado: {punto.lat.toFixed(5)}, {punto.lng.toFixed(5)}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** Hora de Colombia (UTC-5) de una fecha ISO: «10:00». */
 export function horaColombia(iso: string): string {
   return new Date(new Date(iso).getTime() - 5 * 3600_000).toISOString().slice(11, 16);

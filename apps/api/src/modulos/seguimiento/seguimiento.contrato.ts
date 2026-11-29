@@ -8,6 +8,7 @@ import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato'
 import { esPersonal, personalDe } from '../../comunes/acceso';
 import { ESTADOS_FINALES, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
 import { TEXTO_UBICACION_DOMICILIARIO, VERSION_TEXTOS } from '../../comunes/textos-legales';
+import { clienteParaAvisos } from '../../comunes/cliente-pedido';
 import { MINUTO_MS, enColombia, fallo, formatoPesos, ok, okVacio, vacio } from '../../comunes/util';
 
 export const ErrorSeguimiento = {
@@ -112,11 +113,7 @@ export class SeguimientoServicio {
    * coincide con el del pedido (DEC-E93, BR-029); si no hay, nadie.
    */
   private async clienteDelPedido(p: Pedido): Promise<string | null> {
-    if (p.clienteTelegramId) return p.clienteTelegramId;
-    if (!p.telefonoContacto) return null;
-    const cliente = await this.prisma.clienteNegocio.findFirst({ where: { negocioId: p.negocioId, telefonoVerificado: p.telefonoContacto } });
-    if (!cliente) return null;
-    return (await this.prisma.usuario.findUnique({ where: { id: cliente.usuarioId } }))?.telegramId ?? null;
+    return clienteParaAvisos(this.prisma, p);
   }
 
   /** RF-057, AC-059 a AC-061: seguimiento de un pedido para su cliente (o el personal de su negocio). */

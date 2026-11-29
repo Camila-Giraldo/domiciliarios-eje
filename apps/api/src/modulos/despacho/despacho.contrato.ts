@@ -6,6 +6,7 @@ import { EstadoAsignacion, EstadoPedido, Prisma, PrismaClient } from '@prisma/cl
 import { Notificador, Registro, Reloj, Resultado } from '../../comunes/contrato';
 import { esPersonal, personalDe } from '../../comunes/acceso';
 import { ESTADOS_FINALES, bloquear, cambiarEstadoPedido, numeroPedido } from '../../comunes/pedido-estado';
+import { clienteParaAvisos } from '../../comunes/cliente-pedido';
 import { MINUTO_MS, fallo, ok, okVacio } from '../../comunes/util';
 import { ConfiguracionServicio } from '../configuracion/configuracion.contrato';
 
@@ -73,13 +74,16 @@ export class DespachoServicio {
     if (!(await esPersonal(this.prisma, actorTelegramId, pedido.negocioId, ['ADMIN', 'EMPLEADO']))) {
       return fallo(ErrorDespacho.SIN_PERMISO, 'Solo el administrador o un empleado del negocio puede hacerlo.');
     }
+    // SPEC-009 RF-012: un pedido «en el local» no pasa por «listo para recoger».
+    if (pedido.tipo === 'LOCAL') return fallo(ErrorDespacho.ESTADO_NO_PERMITE, 'Un pedido en el local se marca «entregado» desde «en preparación».');
     if (!(await cambiarEstadoPedido(this.prisma, pedidoId, ['EN_PREPARACION'], 'LISTO_PARA_RECOGER', actorTelegramId, this.reloj.ahora()))) {
       return fallo(ErrorDespacho.ESTADO_NO_PERMITE, 'Solo un pedido «en preparación» puede pasar a «listo para recoger».');
     }
     const datos = { pedido: numeroPedido(pedidoId) };
     const asignada = await this.prisma.asignacion.findFirst({ where: { pedidoId, estado: 'ACEPTADA' } });
     if (asignada) await this.notificador.enviar(asignada.domiciliarioTelegramId, 'pedido_listo', datos);
-    if (pedido.clienteTelegramId) await this.notificador.enviar(pedido.clienteTelegramId, 'pedido_listo_cliente', datos);
+    const cliente = await clienteParaAvisos(this.prisma, pedido);
+    if (cliente) await this.notificador.enviar(cliente, 'pedido_listo_cliente', datos);
     this.registro.info('pedido listo para recoger', { pedidoId });
     return okVacio();
   }
@@ -89,7 +93,7 @@ export class DespachoServicio {
     if (!(await esPersonal(this.prisma, actorTelegramId, negocioId, ['ADMIN', 'EMPLEADO']))) {
       return fallo(ErrorDespacho.SIN_PERMISO, 'Solo el administrador o un empleado del negocio ve la consola de despacho.');
     }
-    const pedidos = await this.prisma.pedido.findMany({ where: { negocioId, estado: { in: DESPACHABLES } }, orderBy: { creadoEn: 'asc' } });
+    const pedidos = await this.prisma.pedido.findMany({ where: { negocioId, estado: { in: DESPACHABLES }, tipo: 'DOMICILIO' }, orderBy: { creadoEn: 'asc' } });
     const ocupados = new Set(
       (await this.prisma.asignacion.findMany({ where: { negocioId, pedidoId: { in: pedidos.map((p) => p.id) }, estado: { in: ACTIVAS } } })).map((a) => a.pedidoId),
     );
@@ -118,6 +122,7 @@ export class DespachoServicio {
     if (!(await esPersonal(this.prisma, actorTelegramId, negocioId, ['ADMIN', 'EMPLEADO']))) {
       return fallo(ErrorDespacho.SIN_PERMISO, 'Solo el administrador o un empleado del negocio puede asignar.');
     }
+    if (pedido.tipo === 'LOCAL') return fallo(ErrorDespacho.ESTADO_NO_PERMITE, 'Un pedido en el local no se asigna a un domiciliario.');
     const vinculo = await this.prisma.vinculacionPersonal.findFirst({
       where: { negocioId, rol: 'DOMICILIARIO', estado: 'ACTIVA', usuario: { telegramId: domiciliarioTelegramId } },
     });
@@ -295,11 +300,23 @@ export class DespachoServicio {
     if (!asignacion) return fallo(ErrorDespacho.SIN_PERMISO, 'Ese pedido no está asignado a ti.');
     if (asignacion.estado !== 'ACEPTADA') return fallo(ErrorDespacho.ASIGNACION_NO_ACEPTADA, 'Primero acepta la asignación.');
     if (!confirmado) return fallo(ErrorDespacho.CONFIRMACION_REQUERIDA, '¿Confirmas que recogiste el pedido?');
-    if (!(await cambiarEstadoPedido(this.prisma, pedidoId, ['LISTO_PARA_RECOGER'], 'RECOGIDO', domiciliarioTelegramId, this.reloj.ahora()))) {
-      return fallo(ErrorDespacho.ESTADO_NO_PERMITE, 'Solo se recoge un pedido «listo para recoger».');
-    }
+    // SPEC-001 CL-007: mismo candado que la suspensión o eliminación del domiciliario; gana solo una de las dos.
+    const error = await this.prisma.$transaction(async (tx) => {
+      await bloquear(tx, `domiciliario:${domiciliarioTelegramId}`);
+      const vigente = await tx.asignacion.findFirst({ where: { id: asignacion.id, estado: 'ACEPTADA' } });
+      const vinculo = await tx.vinculacionPersonal.findFirst({
+        where: { negocioId: pedido.negocioId, rol: 'DOMICILIARIO', estado: 'ACTIVA', usuario: { telegramId: domiciliarioTelegramId } },
+      });
+      if (!vigente || !vinculo) return fallo(ErrorDespacho.SIN_PERMISO, 'Ese pedido ya no está asignado a ti.');
+      if (!(await cambiarEstadoPedido(tx, pedidoId, ['LISTO_PARA_RECOGER'], 'RECOGIDO', domiciliarioTelegramId, this.reloj.ahora()))) {
+        return fallo(ErrorDespacho.ESTADO_NO_PERMITE, 'Solo se recoge un pedido «listo para recoger».');
+      }
+      return null;
+    });
+    if (error) return error;
     const datos = { pedido: numeroPedido(pedidoId) };
-    if (pedido.clienteTelegramId) await this.notificador.enviar(pedido.clienteTelegramId, 'pedido_recogido', datos);
+    const cliente = await clienteParaAvisos(this.prisma, pedido);
+    if (cliente) await this.notificador.enviar(cliente, 'pedido_recogido', datos);
     await this.avisarPersonal(pedido.negocioId, 'pedido_recogido', datos);
     this.registro.info('pedido recogido', { pedidoId });
     return okVacio();
@@ -337,4 +354,30 @@ export class DespachoServicio {
       .filter((a) => pedidos.has(a.pedidoId))
       .map((a) => ({ pedidoId: a.pedidoId, numero: numeroPedido(a.pedidoId), estado: pedidos.get(a.pedidoId)!.estado, asignacionId: a.id, asignacion: a.estado }));
   }
+}
+
+/** Estados en los que el domiciliario ya tiene el pedido en sus manos (SPEC-005 BR-010, DEC-E83). */
+const EN_SUS_MANOS: EstadoPedido[] = ['RECOGIDO', 'EN_CAMINO'];
+
+/**
+ * SPEC-005 RF-013, BR-010; SPEC-001 RF-023, RF-024: se llama dentro de la transacción de la suspensión o eliminación, con
+ * el candado «domiciliario:» ya tomado. Si el domiciliario tiene un pedido «recogido» o «en camino» en el negocio devuelve
+ * null y no cambia nada; si no, libera sus asignaciones pendientes o aceptadas y devuelve a quién avisar por cada pedido.
+ */
+export async function liberarPedidosDe(
+  tx: Prisma.TransactionClient,
+  domiciliarioTelegramId: string,
+  negocioId: string,
+  ahora: Date,
+): Promise<{ pedidoId: string; asignadoPorTelegramId: string }[] | null> {
+  const activas = await tx.asignacion.findMany({ where: { negocioId, domiciliarioTelegramId, estado: { in: ACTIVAS } } });
+  const pedidos = await tx.pedido.findMany({ where: { id: { in: activas.map((a) => a.pedidoId) } } });
+  const enManos = await tx.pedido.count({ where: { negocioId, domiciliarioTelegramId, estado: { in: EN_SUS_MANOS } } });
+  if (enManos || pedidos.some((p) => EN_SUS_MANOS.includes(p.estado))) return null;
+  const liberables = activas.filter((a) => pedidos.some((p) => p.id === a.pedidoId && DESPACHABLES.includes(p.estado)));
+  for (const a of liberables) {
+    await tx.asignacion.update({ where: { id: a.id }, data: { estado: 'LIBERADA', motivoLiberacion: 'domiciliario desvinculado', respondidaEn: ahora } });
+    await tx.pedido.updateMany({ where: { id: a.pedidoId, domiciliarioTelegramId }, data: { domiciliarioTelegramId: null } });
+  }
+  return liberables.map((a) => ({ pedidoId: a.pedidoId, asignadoPorTelegramId: a.asignadoPorTelegramId }));
 }

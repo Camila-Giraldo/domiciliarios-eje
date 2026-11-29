@@ -123,6 +123,20 @@ const AVISOS: Record<string, (datos: Datos) => MensajeBot> = {
   }),
   tramite_negado: (x) => ({ texto: `Tu reclamo ${d(x, 'codigo')} fue negado. Motivo: ${d(x, 'motivo')}.\n${d(x, 'sic')}` }),
   tramite_desistido: (x) => ({ texto: `Tu reclamo ${d(x, 'codigo')} se cerró por desistimiento: pasaron 2 meses sin que lo completaras.` }),
+  // Incremento 4: gestión de personal (SPEC-001 REQ-016) y pedidos del negocio (SPEC-009 REQ-015).
+  personal_suspendido: (x) => ({
+    texto: `Tu acceso en ${d(x, 'negocio')} fue suspendido. Motivo: ${d(x, 'motivo')}\nPuedes seguir usando /privacidad para tus datos.`,
+  }),
+  personal_eliminado: (x) => ({
+    texto: `Ya no haces parte del personal de ${d(x, 'negocio')}. Motivo: ${d(x, 'motivo')}\nPuedes seguir usando /privacidad para tus datos.`,
+  }),
+  personal_reactivado: (x) => ({ texto: `Tu acceso en ${d(x, 'negocio')} fue reactivado. Usa /menu para ver tus opciones.` }),
+  pedido_liberado: (x) => ({
+    texto: `El pedido ${d(x, 'pedido')} quedó sin domiciliario porque el que tenía asignado fue desvinculado. Asígnalo de nuevo en /despacho.`,
+  }),
+  pedido_registrado_negocio: (x) => ({
+    texto: `El negocio registró tu pedido ${d(x, 'pedido')} por ${d(x, 'total')} y lo está preparando. Te avisaremos de cada cambio.`,
+  }),
 };
 
 /**
@@ -176,6 +190,8 @@ export const T = {
   rolEmpleado: 'Empleado',
   rolDomiciliario: 'Domiciliario',
   pedirMotivo: 'Escribe el motivo del rechazo (lo verá la persona).',
+  pedirMotivoPersonal: 'Escribe el motivo (lo verá la persona; hasta 300 caracteres).',
+  accesoSuspendido: 'Tu acceso como personal del negocio está suspendido; no puedes usar esta opción. Puedes seguir usando /privacidad para tus datos.',
   // Pedido del cliente (SPEC-004)
   catalogoVacio: 'El negocio aún no tiene productos disponibles.',
   carritoVacio: 'Tu carrito está vacío. Toca un producto para agregarlo.',
@@ -216,7 +232,8 @@ export const NOVEDADES: { tipo: 'CLIENTE_AUSENTE' | 'DIRECCION_NO_ENCONTRADA' | 
 export const AYUDA_ADMIN =
   'Opciones del administrador:\n' +
   '/pedidos — pedidos en curso\n/despacho — pedidos sin domiciliario y carga de cada uno\n' +
-  '/solicitudes — solicitudes de personal\n/accesos — enlaces y códigos del negocio\n' +
+  '/solicitudes — solicitudes de personal\n/personal — suspender, eliminar o reactivar personal\n/accesos — enlaces y códigos del negocio\n' +
+  '/registrar_pedido — registrar un pedido que llegó por otro canal\n' +
   '/catalogo — productos · /categoria_nueva Nombre · /producto_nuevo\n' +
   '/tope 3 — pedidos simultáneos por domiciliario (1 a 7)\n' +
   '/zona_nueva Barrio, 5000 · /zonas\n' +
@@ -227,7 +244,7 @@ export const AYUDA_ADMIN =
   '/privacidad — tus datos y los trámites de datos de tus clientes';
 
 export const AYUDA_EMPLEADO =
-  'Opciones del empleado:\n/pedidos — pedidos en curso\n/despacho — pedidos sin domiciliario\n/catalogo — productos · /categoria_nueva Nombre · /producto_nuevo\n' +
+  'Opciones del empleado:\n/pedidos — pedidos en curso\n/despacho — pedidos sin domiciliario\n/registrar_pedido — registrar un pedido que llegó por otro canal\n/catalogo — productos · /categoria_nueva Nombre · /producto_nuevo\n' +
   '/privacidad — tus datos, consultas y reclamos';
 
 export const AYUDA_DOMICILIARIO =

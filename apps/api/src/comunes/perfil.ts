@@ -37,6 +37,12 @@ export async function asegurarDueno(prisma: PrismaClient, telegramId: string, no
   });
 }
 
+/** Papeles suspendidos de la cuenta (SPEC-001 BR-017): el bot avisa que su acceso está suspendido. */
+export async function suspendidosDe(prisma: PrismaClient, telegramId: string): Promise<{ negocioId: string; rol: Rol }[]> {
+  const v = await prisma.vinculacionPersonal.findMany({ where: { estado: 'SUSPENDIDA', usuario: { telegramId } } });
+  return v.map((x) => ({ negocioId: x.negocioId, rol: x.rol }));
+}
+
 export type RolSesion = 'ADMIN' | 'EMPLEADO' | 'DOMICILIARIO' | 'CLIENTE';
 
 /** Negocios y papeles con los que la persona puede abrir la Mini App (el papel de personal va antes que el de cliente). */

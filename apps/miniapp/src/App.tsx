@@ -5,6 +5,7 @@ import { initData, modoInicial, negocioInicial, parametro } from './telegram';
 import { Monitoreo, RutaDomiciliario, SeguimientoCliente } from './pantallas/Seguimiento';
 import { PedidoCliente } from './pantallas/PedidoCliente';
 import { GestionCatalogo } from './pantallas/GestionCatalogo';
+import { RegistrarPedido } from './pantallas/RegistrarPedido';
 import { Aviso, Cargando } from './componentes';
 
 type Estado =
@@ -64,6 +65,7 @@ export function App() {
   if (sesion.rol === 'CLIENTE') return pedido ? <SeguimientoCliente pedidoId={pedido} /> : <PedidoCliente negocioId={sesion.negocio_id} />;
   if (sesion.rol === 'ADMIN' || sesion.rol === 'EMPLEADO') {
     if (parametro('vista') === 'monitoreo') return <Monitoreo negocioId={sesion.negocio_id} />;
+    if (parametro('vista') === 'registrar') return <RegistrarPedido negocioId={sesion.negocio_id} />;
     if (pedido) return <SeguimientoCliente pedidoId={pedido} />;
     return <GestionCatalogo negocioId={sesion.negocio_id} />;
   }
