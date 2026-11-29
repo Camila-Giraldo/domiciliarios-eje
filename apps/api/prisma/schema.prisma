@@ -252,6 +252,8 @@ model Pedido {
   negocioId                String
   estado                   EstadoPedido @default(RECIBIDO)
   tipo                     TipoPedido   @default(DOMICILIO)
+  /// SPEC-004 RF-020, RF-021, SPEC-006 RF-063: NINGUNO (anterior al inventario), APARTADO, DESCONTADO o DEVUELTO.
+  inventario               String       @default("NINGUNO")
   registradoPorTelegramId  String? // SPEC-009 RF-001: empleado o administrador que lo registró
   autorizacionDatosEn      DateTime? // SPEC-009 RF-004, DEC-E119: el sistema pone la fecha y hora al guardar
   autorizacionDatosVersion String? // versión del aviso que se le leyó al cliente
@@ -297,18 +299,23 @@ model CategoriaProducto {
 }
 
 model Producto {
-  id                String            @id @default(uuid())
-  negocioId         String
-  categoriaId       String
-  categoria         CategoriaProducto @relation(fields: [categoriaId], references: [id])
-  nombre            String
-  nombreNormalizado String
-  precio            Int
-  descripcion       String?
-  imagenFileId      String? // si se subió por el bot (DEC-E63)
-  imagenUrl         String? // si se subió por la Mini App (ADR-007)
-  estado            EstadoProducto    @default(ACTIVO)
-  detalles          DetallePedido[]
+  id                 String            @id @default(uuid())
+  negocioId          String
+  categoriaId        String
+  categoria          CategoriaProducto @relation(fields: [categoriaId], references: [id])
+  nombre             String
+  nombreNormalizado  String
+  precio             Int
+  descripcion        String?
+  imagenFileId       String? // si se subió por el bot (DEC-E63)
+  imagenUrl          String? // si se subió por la Mini App (ADR-007)
+  estado             EstadoProducto    @default(ACTIVO)
+  /// SPEC-003 RF-013, RF-014 (DEC-E122): unidades que se pueden vender ahora y unidades apartadas por pedidos en curso.
+  cantidadDisponible Int               @default(0)
+  cantidadApartada   Int               @default(0)
+  /// DEC-E127: false hasta que el personal registre su cantidad por primera vez (los productos anteriores quedan en 0).
+  cantidadRegistrada Boolean           @default(false)
+  detalles           DetallePedido[]
 
   @@unique([negocioId, nombreNormalizado])
 }

@@ -273,12 +273,14 @@ test('el personal crea una categoría y un producto; un nombre repetido muestra 
   await expect(page.getByTestId('exito')).toHaveText('Categoría creada.');
   await page.getByTestId('producto-nombre').fill('Arepa');
   await page.getByTestId('producto-precio').fill('6000');
+  // SPEC-003 v1.3 RF-013 (incremento 6): la cantidad disponible es obligatoria.
+  await page.getByTestId('producto-cantidad').fill('10');
   await page.getByTestId('crear-producto').click();
   await expect(page.getByTestId('error')).toContainText('Ya existe un producto con ese nombre');
   await page.getByTestId('producto-nombre').fill('Jugo de mora');
   await page.getByTestId('crear-producto').click();
   await expect(page.getByTestId('exito')).toHaveText('Producto registrado como activo.');
-  expect(peticiones.filter((p) => p.ruta === `${base}/productos`).pop()?.cuerpo).toEqual({ categoriaId: 'c1', nombre: 'Jugo de mora', precio: 6000 });
+  expect(peticiones.filter((p) => p.ruta === `${base}/productos`).pop()?.cuerpo).toEqual({ categoriaId: 'c1', nombre: 'Jugo de mora', precio: 6000, cantidad: 10 });
 });
 
 test('el domiciliario ve que sus servicios están en el chat', async ({ page }) => {

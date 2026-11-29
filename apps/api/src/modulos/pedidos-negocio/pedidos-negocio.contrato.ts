@@ -27,6 +27,7 @@ export const ErrorPedidosNegocio = {
   CONFIRMACION_REQUERIDA: 'CONFIRMACION_REQUERIDA',
   ESTADO_NO_PERMITE: 'ESTADO_NO_PERMITE',
   NO_ENCONTRADO: 'NO_ENCONTRADO',
+  INVENTARIO_INSUFICIENTE: 'INVENTARIO_INSUFICIENTE',
 } as const;
 
 /** Un ítem del consumo: un producto del catálogo con su cantidad, o un valor libre en COP con su descripción (RF-002). */

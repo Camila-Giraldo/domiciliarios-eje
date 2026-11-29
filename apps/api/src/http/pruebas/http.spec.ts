@@ -114,7 +114,7 @@ describe('http — catálogo y pedido desde la Mini App', () => {
     const zona = await entorno.prisma.zonaCobertura.create({ data: { negocioId, nombreBarrio: 'Barrio Prueba', nombreNormalizado: 'barrio prueba', tarifaDomicilio: 5000 } });
     const pago = await entorno.prisma.formaPagoNegocio.create({ data: { negocioId, tipo: 'TRANSFERENCIA', nombre: 'Nequi', cobroAlEntregar: false } });
     const categoria = await entorno.prisma.categoriaProducto.create({ data: { negocioId, nombre: 'Comidas', nombreNormalizado: 'comidas' } });
-    const arepa = await entorno.prisma.producto.create({ data: { negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
+    const arepa = await entorno.prisma.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
     const u = await entorno.prisma.usuario.create({ data: { telegramId: CLIENTE, nombreCuenta: 'Cliente Prueba' } });
     await entorno.prisma.clienteNegocio.create({ data: { negocioId, usuarioId: u.id, telefonoVerificado: '+573000000031' } });
     const token = tokenDe(CLIENTE, negocioId, 'CLIENTE');

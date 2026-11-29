@@ -113,7 +113,7 @@ describe('bot — seguimiento en vivo (SPEC-006 REQ-011, REQ-012)', () => {
     const p = entorno.prisma;
     for (let dia = 0; dia < 7; dia++) await p.horarioAtencion.create({ data: { negocioId, diaSemana: dia, apertura: '06:00', cierre: '23:00' } });
     const categoria = await p.categoriaProducto.create({ data: { negocioId, nombre: 'Comidas', nombreNormalizado: 'comidas' } });
-    await p.producto.create({ data: { negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
+    await p.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
     const sim = new Simulador(entorno.prisma);
     await sim.texto(C1, '/pedir');
     const catalogo = sim.llamadas.find((l) => l.metodo === 'sendMessage' && String(l.datos.chat_id) === C1 && webApps(l.datos).length);

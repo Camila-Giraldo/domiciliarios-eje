@@ -29,7 +29,7 @@ async function conProducto(prisma: PrismaClient, nombre = 'Producto Prueba') {
   const n = await negocioActivo(prisma);
   const categoria = await prisma.categoriaProducto.create({ data: { negocioId: n.negocio.id, nombre: 'Categoría Prueba', nombreNormalizado: 'categoría prueba' } });
   const producto = await prisma.producto.create({
-    data: { negocioId: n.negocio.id, categoriaId: categoria.id, nombre, nombreNormalizado: nombre.toLowerCase(), precio: 5000 },
+    data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId: n.negocio.id, categoriaId: categoria.id, nombre, nombreNormalizado: nombre.toLowerCase(), precio: 5000 },
   });
   return { n, categoria, producto };
 }
@@ -52,7 +52,7 @@ describe('catalogo — gestión (REQ-005)', () => {
     const { n, categoria } = await conProducto(entorno.prisma);
     const empleado = await usuarioCon(entorno.prisma, n.negocio.id, '900000021', 'EMPLEADO');
     const { servicio } = crear(entorno.prisma);
-    const r = await servicio.registrarProducto(empleado, n.negocio.id, { categoriaId: categoria.id, nombre: 'Empanada', precio: 2500, descripcion: 'De pipián' }, 'CHAT');
+    const r = await servicio.registrarProducto(empleado, n.negocio.id, { cantidad: 10, categoriaId: categoria.id, nombre: 'Empanada', precio: 2500, descripcion: 'De pipián' }, 'CHAT');
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(await entorno.prisma.producto.findUniqueOrThrow({ where: { id: r.valor.productoId } })).toMatchObject({
@@ -96,7 +96,7 @@ describe('catalogo — gestión (REQ-005)', () => {
     const { servicio } = crear(entorno.prisma);
     for (const actor of [cliente, domiciliario]) {
       expect(await servicio.crearCategoria(actor, n.negocio.id, 'Otra', 'CHAT')).toMatchObject({ ok: false, error: ErrorCatalogo.SIN_PERMISO });
-      expect(await servicio.registrarProducto(actor, n.negocio.id, { categoriaId: categoria.id, nombre: 'X', precio: 1 }, 'CHAT')).toMatchObject({ ok: false, error: ErrorCatalogo.SIN_PERMISO });
+      expect(await servicio.registrarProducto(actor, n.negocio.id, { cantidad: 10, categoriaId: categoria.id, nombre: 'X', precio: 1 }, 'CHAT')).toMatchObject({ ok: false, error: ErrorCatalogo.SIN_PERMISO });
       expect(await servicio.cambiarEstado(actor, n.negocio.id, producto.id, 'AGOTADO', true)).toMatchObject({ ok: false, error: ErrorCatalogo.SIN_PERMISO });
       expect(await servicio.eliminarCategoria(actor, n.negocio.id, categoria.id, true)).toMatchObject({ ok: false, error: ErrorCatalogo.SIN_PERMISO });
     }
@@ -117,7 +117,7 @@ describe('catalogo — gestión (REQ-005)', () => {
     const c = await servicio.crearCategoria(n.admin, n.negocio.id, 'Bebidas', 'MINIAPP');
     expect(c.ok).toBe(true);
     if (!c.ok) return;
-    expect((await servicio.registrarProducto(n.admin, n.negocio.id, { categoriaId: c.valor.categoriaId, nombre: 'Jugo', precio: 3000 }, 'MINIAPP')).ok).toBe(true);
+    expect((await servicio.registrarProducto(n.admin, n.negocio.id, { cantidad: 10, categoriaId: c.valor.categoriaId, nombre: 'Jugo', precio: 3000 }, 'MINIAPP')).ok).toBe(true);
   });
 
   it('AC-009 / TC-060: agotado se ve como no disponible y no se puede pedir', async () => {
@@ -147,22 +147,22 @@ describe('catalogo — gestión (REQ-005)', () => {
     const miniapp = await servicio.catalogoParaCliente(cliente, n.negocio.id, 'MINIAPP');
     expect(chat.ok).toBe(true);
     expect(miniapp).toEqual(chat);
-    expect((await servicio.registrarProducto(n.admin, n.negocio.id, { categoriaId: categoria.id, nombre: 'Desde Mini App', precio: 100 }, 'MINIAPP')).ok).toBe(true);
-    expect((await servicio.registrarProducto(n.admin, n.negocio.id, { categoriaId: categoria.id, nombre: 'Desde chat', precio: 100 }, 'CHAT')).ok).toBe(true);
+    expect((await servicio.registrarProducto(n.admin, n.negocio.id, { cantidad: 10, categoriaId: categoria.id, nombre: 'Desde Mini App', precio: 100 }, 'MINIAPP')).ok).toBe(true);
+    expect((await servicio.registrarProducto(n.admin, n.negocio.id, { cantidad: 10, categoriaId: categoria.id, nombre: 'Desde chat', precio: 100 }, 'CHAT')).ok).toBe(true);
   });
 
   it('AC-012 / TC-063: no registra un nombre que ya existe aunque el producto esté desactivado', async () => {
     const { n, categoria, producto } = await conProducto(entorno.prisma, 'Hamburguesa Clásica');
     await entorno.prisma.producto.update({ where: { id: producto.id }, data: { estado: 'DESACTIVADO' } });
     const { servicio } = crear(entorno.prisma);
-    const r = await servicio.registrarProducto(n.admin, n.negocio.id, { categoriaId: categoria.id, nombre: 'Hamburguesa Clásica', precio: 9000 }, 'CHAT');
+    const r = await servicio.registrarProducto(n.admin, n.negocio.id, { cantidad: 10, categoriaId: categoria.id, nombre: 'Hamburguesa Clásica', precio: 9000 }, 'CHAT');
     expect(r).toMatchObject({ ok: false, error: ErrorCatalogo.NOMBRE_DUPLICADO });
     expect(await entorno.prisma.producto.count({ where: { negocioId: n.negocio.id } })).toBe(1);
   });
 
   it('AC-013 / TC-064: edita nombre, descripción e imagen; rechaza un nombre que ya existe', async () => {
     const { n, categoria, producto } = await conProducto(entorno.prisma, 'Arepa sencilla');
-    await entorno.prisma.producto.create({ data: { negocioId: n.negocio.id, categoriaId: categoria.id, nombre: 'Arepa de chócolo', nombreNormalizado: 'arepa de chócolo', precio: 4000 } });
+    await entorno.prisma.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId: n.negocio.id, categoriaId: categoria.id, nombre: 'Arepa de chócolo', nombreNormalizado: 'arepa de chócolo', precio: 4000 } });
     const empleado = await usuarioCon(entorno.prisma, n.negocio.id, '900000021', 'EMPLEADO');
     const cliente = await usuarioCon(entorno.prisma, n.negocio.id, '900000031', 'CLIENTE');
     const { servicio } = crear(entorno.prisma);
@@ -185,16 +185,16 @@ describe('catalogo — gestión (REQ-005)', () => {
   it('AC-015 / TC-066: acepta un producto con precio $0', async () => {
     const { n, categoria } = await conProducto(entorno.prisma);
     const { servicio } = crear(entorno.prisma);
-    expect((await servicio.registrarProducto(n.admin, n.negocio.id, { categoriaId: categoria.id, nombre: 'Salsa', precio: 0 }, 'CHAT')).ok).toBe(true);
-    expect(await servicio.registrarProducto(n.admin, n.negocio.id, { categoriaId: categoria.id, nombre: 'Negativo', precio: -1 }, 'CHAT')).toMatchObject({ ok: false, error: ErrorCatalogo.PRECIO_INVALIDO });
+    expect((await servicio.registrarProducto(n.admin, n.negocio.id, { cantidad: 10, categoriaId: categoria.id, nombre: 'Salsa', precio: 0 }, 'CHAT')).ok).toBe(true);
+    expect(await servicio.registrarProducto(n.admin, n.negocio.id, { cantidad: 10, categoriaId: categoria.id, nombre: 'Negativo', precio: -1 }, 'CHAT')).toMatchObject({ ok: false, error: ErrorCatalogo.PRECIO_INVALIDO });
   });
 });
 
 describe('catalogo — consulta del cliente (REQ-005)', () => {
   it('AC-007 / TC-058: el cliente ve activos y agotados de su negocio, nunca desactivados', async () => {
     const { n, categoria, producto } = await conProducto(entorno.prisma);
-    const agotado = await entorno.prisma.producto.create({ data: { negocioId: n.negocio.id, categoriaId: categoria.id, nombre: 'Agotado', nombreNormalizado: 'agotado', precio: 1000, estado: 'AGOTADO' } });
-    await entorno.prisma.producto.create({ data: { negocioId: n.negocio.id, categoriaId: categoria.id, nombre: 'Oculto', nombreNormalizado: 'oculto', precio: 1000, estado: 'DESACTIVADO' } });
+    const agotado = await entorno.prisma.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId: n.negocio.id, categoriaId: categoria.id, nombre: 'Agotado', nombreNormalizado: 'agotado', precio: 1000, estado: 'AGOTADO' } });
+    await entorno.prisma.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId: n.negocio.id, categoriaId: categoria.id, nombre: 'Oculto', nombreNormalizado: 'oculto', precio: 1000, estado: 'DESACTIVADO' } });
     const cliente = await usuarioCon(entorno.prisma, n.negocio.id, '900000031', 'CLIENTE');
     const { servicio } = crear(entorno.prisma);
     for (const canal of ['CHAT', 'MINIAPP'] as const) {

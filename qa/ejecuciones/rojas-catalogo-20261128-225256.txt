@@ -1,0 +1,122 @@
+$ npx jest src/modulos/catalogo/pruebas
+código 1
+
+FAIL src/modulos/catalogo/pruebas/inventario.spec.ts (19.274 s)
+  ● catálogo — cantidad por producto (SPEC-003 REQ-024) › AC-016 / TC-220: la cantidad es obligatoria; con 10 queda activo con 10 disponibles y 0 apartadas
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 1
+
+      Object {
+    -   "error": "CANTIDAD_INVALIDA",
+    -   "ok": false,
+    +   "ok": true,
+      }
+
+    [0m [90m 54 |[39m     [36mconst[39m servicio [33m=[39m crear(entorno[33m.[39mprisma)[33m;[39m
+     [90m 55 |[39m     [36mfor[39m ([36mconst[39m canal [36mof[39m [[32m'CHAT'[39m[33m,[39m [32m'MINIAPP'[39m] [36mas[39m [36mconst[39m) {
+    [31m[1m>[22m[39m[90m 56 |[39m       expect([36mawait[39m servicio[33m.[39mregistrarProducto([33mE1[39m[33m,[39m x[33m.[39mnegocioId[33m,[39m sinCantidad(x)[33m,[39m canal))[33m.[39mtoMatchObject({ ok[33m:[39m [36mfalse[39m[33m,[39m error[33m:[39m [33mErrorCatalogo[39m[33m.[39m[33mCANTIDAD_INVALIDA[39m })[33m;[39m
+     [90m    |[39m                                                                                        [31m[1m^[22m[39m
+     [90m 57 |[39m     }
+     [90m 58 |[39m     expect([36mawait[39m entorno[33m.[39mprisma[33m.[39mproducto[33m.[39mcount())[33m.[39mtoBe([35m0[39m)[33m;[39m
+     [90m 59 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m servicio[33m.[39mregistrarProducto([33mE1[39m[33m,[39m x[33m.[39mnegocioId[33m,[39m { categoriaId[33m:[39m x[33m.[39mcategoria[33m.[39mid[33m,[39m nombre[33m:[39m [32m'Arepa'[39m[33m,[39m precio[33m:[39m [35m6000[39m[33m,[39m cantidad[33m:[39m [35m10[39m }[33m,[39m [32m'CHAT'[39m)[33m;[39m[0m
+
+      at Object.<anonymous> (modulos/catalogo/pruebas/inventario.spec.ts:56:88)
+
+  ● catálogo — cantidad por producto (SPEC-003 REQ-024) › AC-017 / TC-221: cambiar la cantidad pide confirmación, no toca las apartadas y respeta los límites
+
+    No implementado
+
+    [0m [90m 273 |[39m     confirmado[33m:[39m boolean[33m,[39m
+     [90m 274 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPasoConfirmacion[39m[33m<[39m{ cantidadActual[33m:[39m number[33m;[39m cantidadNueva[33m:[39m number[33m;[39m apartadas[33m:[39m number }[33m>>>[39m {
+    [31m[1m>[22m[39m[90m 275 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 276 |[39m   }
+     [90m 277 |[39m
+     [90m 278 |[39m   [36masync[39m catalogoParaPersonal(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m canal[33m:[39m [33mCanal[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m([33mProductoParaCliente[39m [33m&[39m { estado[33m:[39m [33mEstadoProducto[39m } [33m&[39m [33mInventarioProducto[39m)[][33m>>[39m {[0m
+
+      at CatalogoServicio.cambiarCantidad (modulos/catalogo/catalogo.contrato.ts:275:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/inventario.spec.ts:74:27)
+
+  ● catálogo — cantidad por producto (SPEC-003 REQ-024) › AC-019 / TC-223: lo que ve el cliente según el estado y las disponibles
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+    @@ -5,13 +5,13 @@
+          undefined,
+        ],
+        Array [
+          "Con unidades",
+          true,
+    -     5,
+    +     undefined,
+        ],
+        Array [
+          "Sin unidades",
+    -     false,
+    +     true,
+          undefined,
+        ],
+      ]
+
+    [0m [90m  98 |[39m     [36mawait[39m producto([32m'Desactivado'[39m[33m,[39m [32m'DESACTIVADO'[39m[33m,[39m [35m5[39m)[33m;[39m
+     [90m  99 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m crear(p)[33m.[39mcatalogoParaCliente([33mC1[39m[33m,[39m x[33m.[39mnegocioId[33m,[39m [32m'CHAT'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 100 |[39m     expect(r[33m.[39mok [33m&&[39m r[33m.[39mvalor[33m.[39mmap((y) [33m=>[39m [y[33m.[39mnombre[33m,[39m y[33m.[39mdisponible[33m,[39m y[33m.[39mmaximo]))[33m.[39mtoEqual([
+     [90m     |[39m                                                                            [31m[1m^[22m[39m
+     [90m 101 |[39m       [[32m'Agotado a mano'[39m[33m,[39m [36mfalse[39m[33m,[39m undefined][33m,[39m
+     [90m 102 |[39m       [[32m'Con unidades'[39m[33m,[39m [36mtrue[39m[33m,[39m [35m5[39m][33m,[39m
+     [90m 103 |[39m       [[32m'Sin unidades'[39m[33m,[39m [36mfalse[39m[33m,[39m undefined][33m,[39m[0m
+
+      at Object.<anonymous> (modulos/catalogo/pruebas/inventario.spec.ts:100:76)
+
+  ● catálogo — cantidad por producto (SPEC-003 REQ-024) › AC-021 / TC-225: los productos sin cantidad registrada quedan en 0 y se señalan al personal
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   false,
+    -   false,
+    +   true,
+    +   true,
+      ]
+
+    [0m [90m 113 |[39m     [36mconst[39m servicio [33m=[39m crear(p)[33m;[39m
+     [90m 114 |[39m     [36mconst[39m cliente [33m=[39m [36mawait[39m servicio[33m.[39mcatalogoParaCliente([33mC1[39m[33m,[39m x[33m.[39mnegocioId[33m,[39m [32m'CHAT'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 115 |[39m     expect(cliente[33m.[39mok [33m&&[39m cliente[33m.[39mvalor[33m.[39mmap((y) [33m=>[39m y[33m.[39mdisponible))[33m.[39mtoEqual([[36mfalse[39m[33m,[39m [36mfalse[39m])[33m;[39m
+     [90m     |[39m                                                                  [31m[1m^[22m[39m
+     [90m 116 |[39m     [36mconst[39m antes [33m=[39m [36mawait[39m servicio[33m.[39mcatalogoParaPersonal([33mE1[39m[33m,[39m x[33m.[39mnegocioId[33m,[39m [32m'CHAT'[39m)[33m;[39m
+     [90m 117 |[39m     expect(antes[33m.[39mok [33m&&[39m antes[33m.[39mvalor[33m.[39mmap((y) [33m=>[39m [y[33m.[39mnombre[33m,[39m y[33m.[39mcantidadDisponible[33m,[39m y[33m.[39mcantidadRegistrada]))[33m.[39mtoEqual([[[32m'Arepa'[39m[33m,[39m [35m0[39m[33m,[39m [36mfalse[39m][33m,[39m [[32m'Jugo'[39m[33m,[39m [35m0[39m[33m,[39m [36mfalse[39m]])[33m;[39m
+     [90m 118 |[39m     [36mawait[39m servicio[33m.[39mcambiarCantidad([33mE1[39m[33m,[39m x[33m.[39mnegocioId[33m,[39m jugo[33m.[39mid[33m,[39m [35m0[39m[33m,[39m [36mtrue[39m)[33m;[39m[0m
+
+      at Object.<anonymous> (modulos/catalogo/pruebas/inventario.spec.ts:115:66)
+
+  ● catálogo — cantidad por producto (SPEC-003 REQ-024) › TC-226: solo el personal del negocio cambia la cantidad; el cliente no ve las cifras
+
+    No implementado
+
+    [0m [90m 273 |[39m     confirmado[33m:[39m boolean[33m,[39m
+     [90m 274 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mPasoConfirmacion[39m[33m<[39m{ cantidadActual[33m:[39m number[33m;[39m cantidadNueva[33m:[39m number[33m;[39m apartadas[33m:[39m number }[33m>>>[39m {
+    [31m[1m>[22m[39m[90m 275 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 276 |[39m   }
+     [90m 277 |[39m
+     [90m 278 |[39m   [36masync[39m catalogoParaPersonal(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string[33m,[39m canal[33m:[39m [33mCanal[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m([33mProductoParaCliente[39m [33m&[39m { estado[33m:[39m [33mEstadoProducto[39m } [33m&[39m [33mInventarioProducto[39m)[][33m>>[39m {[0m
+
+      at CatalogoServicio.cambiarCantidad (modulos/catalogo/catalogo.contrato.ts:275:11)
+      at Object.<anonymous> (modulos/catalogo/pruebas/inventario.spec.ts:130:29)
+
+PASS src/modulos/catalogo/pruebas/integracion.spec.ts (21.856 s)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       5 failed, 16 passed, 21 total
+Snapshots:   0 total
+Time:        22.45 s, estimated 48 s
+Ran all test suites matching /src\\modulos\\catalogo\\pruebas/i.

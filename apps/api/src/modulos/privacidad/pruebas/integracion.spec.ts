@@ -517,7 +517,7 @@ describe('privacidad — concurrencia y reglas críticas', () => {
     const zona = await entorno.prisma.zonaCobertura.create({ data: { negocioId, nombreBarrio: 'Centro', nombreNormalizado: 'centro', tarifaDomicilio: 5000 } });
     const pago = await entorno.prisma.formaPagoNegocio.create({ data: { negocioId, tipo: 'EFECTIVO', nombre: 'Efectivo', cobroAlEntregar: true } });
     const cat = await entorno.prisma.categoriaProducto.create({ data: { negocioId, nombre: 'Comidas', nombreNormalizado: 'comidas' } });
-    const prod = await entorno.prisma.producto.create({ data: { negocioId, categoriaId: cat.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
+    const prod = await entorno.prisma.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId, categoriaId: cat.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
     const r = await ctx.servicio.radicar({ titularTelegramId: C1, ambito: { negocioId }, tipo: 'RECLAMO', objeto: 'SUPRESION', descripcion: 'Borren' });
     if (!r.ok) throw new Error('no radicó');
     const borrador = { items: [{ productoId: prod.id, cantidad: 2 }], zonaId: zona.id, direccion: DIRECCION, pin: { lat: 5.07, lng: -75.51 }, formaPagoId: pago.id };

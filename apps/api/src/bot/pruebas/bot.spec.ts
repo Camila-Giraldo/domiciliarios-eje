@@ -37,7 +37,7 @@ async function negocioListo() {
   const zona = await p.zonaCobertura.create({ data: { negocioId, nombreBarrio: 'Barrio Prueba', nombreNormalizado: 'barrio prueba', tarifaDomicilio: 5000 } });
   const efectivo = await p.formaPagoNegocio.create({ data: { negocioId, tipo: 'EFECTIVO', nombre: 'Efectivo', cobroAlEntregar: true } });
   const categoria = await p.categoriaProducto.create({ data: { negocioId, nombre: 'Comidas', nombreNormalizado: 'comidas' } });
-  const arepa = await p.producto.create({ data: { negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
+  const arepa = await p.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
   const e = await p.usuario.create({ data: { telegramId: EMPLEADO, nombreCuenta: 'Empleado Prueba' } });
   await p.vinculacionPersonal.create({ data: { negocioId, usuarioId: e.id, rol: 'EMPLEADO' } });
   const d = await p.usuario.create({ data: { telegramId: DOMICILIARIO, nombreCuenta: 'Domiciliario Prueba' } });
@@ -206,10 +206,12 @@ describe('bot — catálogo por chat (SPEC-003 REQ-005)', () => {
     await sim.boton(EMPLEADO, `kN:${categoria.id}`);
     await sim.texto(EMPLEADO, 'Jugo de mora');
     await sim.texto(EMPLEADO, '$3.500');
+    // SPEC-003 v1.3 RF-013 (incremento 6): después del precio se pide la cantidad disponible.
+    await sim.texto(EMPLEADO, '12');
     await sim.boton(EMPLEADO, 'kO');
     await sim.boton(EMPLEADO, 'kO');
     const jugo = await entorno.prisma.producto.findFirstOrThrow({ where: { nombre: 'Jugo de mora' } });
-    expect(jugo).toMatchObject({ precio: 3500, estado: 'ACTIVO', categoriaId: categoria.id });
+    expect(jugo).toMatchObject({ precio: 3500, estado: 'ACTIVO', categoriaId: categoria.id, cantidadDisponible: 12, cantidadRegistrada: true });
 
     await sim.boton(EMPLEADO, `kP:${jugo.id}`);
     await sim.texto(EMPLEADO, '4000');

@@ -1,6 +1,6 @@
 # Casos de prueba: inventario por producto (incremento 6)
 
-Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; pendientes de la aprobación de Camila.
+Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; aprobados por Camila el 2026-11-28.
 Alcance: SPEC-003/REQ-024 (AC-016 a AC-021, CL-004), SPEC-004/REQ-025 (AC-029 a AC-031, CL-008), SPEC-006/REQ-026 (AC-074, AC-075) y SPEC-009/REQ-027 (AC-013, AC-014). Decisiones: DEC-E122 a DEC-E127. Revisión S1: qa/revision/informe-inventario.md (H-001 a H-003).
 
 Datos sintéticos comunes: N1 «Arepas de Prueba» con administrador A1, empleado E1, domiciliario D1 y clientes C1 y C2; N2 con empleado E2. Producto «Arepa» $6.000 de N1.

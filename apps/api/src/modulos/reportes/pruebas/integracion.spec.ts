@@ -47,7 +47,7 @@ async function escenario(p: PrismaClient) {
   const norte = await p.zonaCobertura.create({ data: { negocioId, nombreBarrio: 'Norte', nombreNormalizado: 'norte', tarifaDomicilio: 7000 } });
   const cat = await p.categoriaProducto.create({ data: { negocioId, nombre: 'Comidas', nombreNormalizado: 'comidas' } });
   const prod = (nombre: string, precio: number) =>
-    p.producto.create({ data: { negocioId, categoriaId: cat.id, nombre, nombreNormalizado: nombre.toLowerCase(), precio } });
+    p.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId, categoriaId: cat.id, nombre, nombreNormalizado: nombre.toLowerCase(), precio } });
   const arepa = await prod('Arepa', 6000);
   const jugo = await prod('Jugo', 4000);
   const pan = await prod('Pan', 2000);
@@ -353,7 +353,7 @@ describe('reportes — reportes del administrador (SPEC-007 REQ-019)', () => {
     const x = await escenario(entorno.prisma);
     const p = entorno.prisma;
     const cat = await p.categoriaProducto.findFirstOrThrow({ where: { negocioId: x.negocioId } });
-    const nuevo = (nombre: string, precio: number) => p.producto.create({ data: { negocioId: x.negocioId, categoriaId: cat.id, nombre, nombreNormalizado: nombre.toLowerCase(), precio } });
+    const nuevo = (nombre: string, precio: number) => p.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId: x.negocioId, categoriaId: cat.id, nombre, nombreNormalizado: nombre.toLowerCase(), precio } });
     const bandeja = await nuevo('Bandeja', 5000);
     const almuerzo = await nuevo('Almuerzo', 5000);
     const te = await nuevo('Té', 1000);

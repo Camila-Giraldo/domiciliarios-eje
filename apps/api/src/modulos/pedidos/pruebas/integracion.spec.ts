@@ -30,8 +30,8 @@ async function negocioListo(prisma: PrismaClient, opciones: { conCliente?: boole
   const otraZona = await prisma.zonaCobertura.create({ data: { negocioId, nombreBarrio: 'Barrio Inactivo', nombreNormalizado: 'barrio inactivo', tarifaDomicilio: 3000, activa: false } });
   const efectivo = await prisma.formaPagoNegocio.create({ data: { negocioId, tipo: 'EFECTIVO', nombre: 'Efectivo', cobroAlEntregar: true } });
   const categoria = await prisma.categoriaProducto.create({ data: { negocioId, nombre: 'Comidas', nombreNormalizado: 'comidas' } });
-  const arepa = await prisma.producto.create({ data: { negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
-  const jugo = await prisma.producto.create({ data: { negocioId, categoriaId: categoria.id, nombre: 'Jugo', nombreNormalizado: 'jugo', precio: 4000 } });
+  const arepa = await prisma.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
+  const jugo = await prisma.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId, categoriaId: categoria.id, nombre: 'Jugo', nombreNormalizado: 'jugo', precio: 4000 } });
   if (opciones.conCliente) {
     const u = await prisma.usuario.create({ data: { telegramId: CLIENTE, nombreCuenta: 'Cliente Prueba', telefonoVerificado: TELEFONO_CLIENTE } });
     await prisma.clienteNegocio.create({ data: { negocioId, usuarioId: u.id, telefonoVerificado: TELEFONO_CLIENTE } });
@@ -205,7 +205,7 @@ describe('pedidos — armado y envío (REQ-006)', () => {
 
   it('AC-020 / TC-087: con productos por $9.999 y mínimo de $10.000 bloquea el envío', async () => {
     const ctx = await negocioListo(entorno.prisma);
-    const barato = await entorno.prisma.producto.create({ data: { negocioId: ctx.negocioId, categoriaId: ctx.arepa.categoriaId, nombre: 'Combo', nombreNormalizado: 'combo', precio: 9999 } });
+    const barato = await entorno.prisma.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId: ctx.negocioId, categoriaId: ctx.arepa.categoriaId, nombre: 'Combo', nombreNormalizado: 'combo', precio: 9999 } });
     const { servicio } = crear(entorno.prisma);
     const r = await servicio.enviarPedido(CLIENTE, ctx.negocioId, borrador(ctx, { items: [{ productoId: barato.id, cantidad: 1 }] }), { confirmado: true });
     expect(r).toMatchObject({ ok: false, error: ErrorPedidos.BAJO_VALOR_MINIMO });

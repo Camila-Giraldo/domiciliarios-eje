@@ -15,7 +15,11 @@ export const ErrorCatalogo = {
   CATEGORIA_CON_PRODUCTOS: 'CATEGORIA_CON_PRODUCTOS',
   CONFIRMACION_REQUERIDA: 'CONFIRMACION_REQUERIDA',
   NO_ENCONTRADO: 'NO_ENCONTRADO',
+  CANTIDAD_INVALIDA: 'CANTIDAD_INVALIDA',
 } as const;
+
+/** SPEC-003 RF-013, TC-221: máximo de unidades por producto aprobado por Camila. */
+export const CANTIDAD_MAXIMA = 100_000;
 
 export type Canal = 'CHAT' | 'MINIAPP';
 export type EstadoProducto = 'ACTIVO' | 'AGOTADO' | 'DESACTIVADO';
@@ -24,6 +28,8 @@ export interface ProductoNuevo {
   categoriaId: string;
   nombre: string;
   precio: number;
+  /** SPEC-003 RF-013: unidades disponibles para vender, obligatoria (entero de 0 a CANTIDAD_MAXIMA). */
+  cantidad: number;
   descripcion?: string;
   imagenFileId?: string;
   imagenUrl?: string;
@@ -50,6 +56,16 @@ export interface ProductoParaCliente {
   disponible: boolean;
   /** Presente (true) si el producto tiene foto; la foto se pide aparte (imagenDeProducto). */
   conImagen?: boolean;
+  /** SPEC-003 RF-016: si está disponible, cuántas unidades se pueden pedir como máximo. */
+  maximo?: number;
+}
+
+/** SPEC-003 RF-014, RF-017: inventario que ve el personal. */
+export interface InventarioProducto {
+  cantidadDisponible: number;
+  cantidadApartada: number;
+  /** false: el producto aún no tiene cantidad registrada (DEC-E127). */
+  cantidadRegistrada: boolean;
 }
 
 /** Origen de la foto de un producto (ADR-007): file_id de Telegram si se subió por el bot, o URL pública si por la Mini App. */
@@ -219,6 +235,7 @@ export class CatalogoServicio {
       disponible: p.estado === 'ACTIVO',
       ...(p.imagenFileId || p.imagenUrl ? { conImagen: true } : {}),
       estado: p.estado as EstadoProducto,
+      cantidadDisponible: p.cantidadDisponible, cantidadApartada: p.cantidadApartada, cantidadRegistrada: p.cantidadRegistrada,
     }));
   }
 
@@ -243,11 +260,22 @@ export class CatalogoServicio {
     const puede = (await esClienteDe(this.prisma, clienteTelegramId, negocioId)) || (await esPersonal(this.prisma, clienteTelegramId, negocioId));
     if (!puede) return fallo(ErrorCatalogo.SIN_PERMISO, 'Ingresa con el enlace o el código del negocio para ver su catálogo.');
     const productos = await this.vista(negocioId, false);
-    return ok(productos.map(({ estado: _estado, ...p }) => p));
+    return ok(productos.map(({ estado: _estado, cantidadDisponible: _d, cantidadApartada: _a, cantidadRegistrada: _r, ...p }) => p));
   }
 
   /** RF-005, RF-006, AC-006, AC-011: lo que ve el personal del negocio (incluye desactivados). */
-  async catalogoParaPersonal(actorTelegramId: string, negocioId: string, canal: Canal): Promise<Resultado<(ProductoParaCliente & { estado: EstadoProducto })[]>> {
+  /** SPEC-003 RF-013, RF-014, AC-017: fija las unidades disponibles (no toca las apartadas), con confirmación previa. */
+  async cambiarCantidad(
+    actorTelegramId: string,
+    negocioId: string,
+    productoId: string,
+    cantidad: number,
+    confirmado: boolean,
+  ): Promise<Resultado<PasoConfirmacion<{ cantidadActual: number; cantidadNueva: number; apartadas: number }>>> {
+    throw new Error('No implementado');
+  }
+
+  async catalogoParaPersonal(actorTelegramId: string, negocioId: string, canal: Canal): Promise<Resultado<(ProductoParaCliente & { estado: EstadoProducto } & InventarioProducto)[]>> {
     const sinPermiso = await this.soloPersonal(actorTelegramId, negocioId);
     if (sinPermiso) return sinPermiso;
     return ok(await this.vista(negocioId, true));

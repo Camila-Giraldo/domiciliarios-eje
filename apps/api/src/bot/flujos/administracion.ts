@@ -461,7 +461,7 @@ export function registrarAdministracion(bot: Bot, s: Servicios, pasos: Pasos): v
     const negocioId = await negocioPersonal(idDe(ctx));
     if (!negocioId) return responder(ctx, SIN_NEGOCIO);
     const r = await s.catalogo.registrarProducto(idDe(ctx), negocioId, {
-      categoriaId: sesionDatos.categoriaId, nombre: sesionDatos.nombre, precio: sesionDatos.precio,
+      categoriaId: sesionDatos.categoriaId, nombre: sesionDatos.nombre, precio: sesionDatos.precio, cantidad: sesionDatos.cantidad,
       descripcion: sesionDatos.descripcion, imagenFileId: sesionDatos.imagenFileId,
     }, 'CHAT');
     await s.sesiones.terminar(idDe(ctx));

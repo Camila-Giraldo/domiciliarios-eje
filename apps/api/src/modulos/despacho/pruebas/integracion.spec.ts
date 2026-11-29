@@ -36,7 +36,7 @@ async function negocioConEquipo(prisma: PrismaClient) {
   const c = await prisma.usuario.create({ data: { telegramId: CLIENTE, nombreCuenta: 'Cliente Prueba', telefonoVerificado: '+573000000031' } });
   await prisma.clienteNegocio.create({ data: { negocioId, usuarioId: c.id, telefonoVerificado: '+573000000031' } });
   const categoria = await prisma.categoriaProducto.create({ data: { negocioId, nombre: 'Comidas', nombreNormalizado: 'comidas' } });
-  const producto = await prisma.producto.create({ data: { negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
+  const producto = await prisma.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
   return { ...n, negocioId, producto };
 }
 

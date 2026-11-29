@@ -60,9 +60,9 @@ async function escenario(p: PrismaClient) {
   for (let dia = 0; dia < 7; dia++) await p.horarioAtencion.create({ data: { negocioId, diaSemana: dia, apertura: '08:00', cierre: '20:00' } });
   await p.configuracionNegocio.create({ data: { negocioId, valorMinimoCompra: 20000 } });
   const categoria = await p.categoriaProducto.create({ data: { negocioId, nombre: 'Comidas', nombreNormalizado: 'comidas' } });
-  const arepa = await p.producto.create({ data: { negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
+  const arepa = await p.producto.create({ data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId, categoriaId: categoria.id, nombre: 'Arepa', nombreNormalizado: 'arepa', precio: 6000 } });
   const empanada = await p.producto.create({
-    data: { negocioId, categoriaId: categoria.id, nombre: 'Empanada', nombreNormalizado: 'empanada', precio: 2500, estado: 'AGOTADO' },
+    data: { cantidadDisponible: 100, cantidadRegistrada: true, negocioId, categoriaId: categoria.id, nombre: 'Empanada', nombreNormalizado: 'empanada', precio: 2500, estado: 'AGOTADO' },
   });
   const zona = await p.zonaCobertura.create({ data: { negocioId, nombreBarrio: 'Barrio Prueba', nombreNormalizado: 'barrio prueba', tarifaDomicilio: 5000 } });
   const efectivo = await p.formaPagoNegocio.create({ data: { negocioId, tipo: 'EFECTIVO', nombre: 'Efectivo', cobroAlEntregar: true } });
