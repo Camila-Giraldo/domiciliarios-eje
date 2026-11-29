@@ -63,3 +63,14 @@ S2 (hecho por el asistente) diseñó 24 TC (TC-196 a TC-219) en qa/casos/TC-repo
 | TC-210 | SPEC-007/AC-011 | Pedido del negocio con productos y valor libre | BR-009 excluye «los pedidos con valor libre» sin hablar de pedidos mixtos | Cuentan las líneas del catálogo; las de valor libre no | Aprobada por Camila (2026-11-28) | aprobado |
 
 Camila aprobó el 2026-11-28 los 24 casos del incremento 5, las cinco propuestas de S2 y el ajuste de AC en docs/mvp.md.
+
+## Incremento 6: inventario por producto (2026-11-28)
+
+S1 (hecho por el asistente) revisó los cambios en qa/revision/informe-inventario.md: APTA_CON_RESERVAS (H-001 a H-003, menores). S2 diseñó 17 TC (TC-220 a TC-236) en qa/casos/TC-inventario.md. Cuatro oráculos dependen de una interpretación de S2:
+
+| TC | AC | Resultado esperado | Origen del dato | Propuesta de S2 | Decisión humana | Estado |
+|---|---|---|---|---|---|---|
+| TC-221 | SPEC-003/AC-017 | Máximo de unidades por producto | RF-013 no pone máximo (S1 H-002) | Hasta 100.000 unidades | Pendiente | pendiente |
+| TC-224 | SPEC-003/AC-020 | Carrito en armado | RF-016 no dice si el carrito aparta (S1 H-003) | El carrito no aparta; se valida al agregar y se aparta al enviar | Pendiente | pendiente |
+| TC-225 | SPEC-003/AC-021 | Cómo se recuerda qué productos no tienen cantidad | RF-017 dice «señalar» sin decir cómo | Aviso «Productos sin cantidad registrada: …» en /catalogo y en la gestión de la Mini App, y cada producto marcado «sin cantidad» hasta que se registre (aunque sea 0) | Pendiente | pendiente |
+| TC-229 | SPEC-004/AC-031 | Cancelación automática por suscripción vencida | RF-021 nombra solo al cliente y al negocio (S1 H-001) | También devuelve las unidades, como toda cancelación | Pendiente | pendiente |

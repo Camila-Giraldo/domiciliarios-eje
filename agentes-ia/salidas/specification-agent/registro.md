@@ -66,3 +66,7 @@
 - 2026-11-28 23:40 | SPEC-004 | versión 1.4 | Candidata | ninguno (cambio manual sin modelo) | borradores\SPEC-004\SPEC-004_v1.4.md | Inventario por producto pedido por Camila tras las pruebas: cantidad obligatoria, reserva al enviar el pedido y descuento al entregar (DEC-E122 a DEC-E127).
 - 2026-11-28 23:40 | SPEC-006 | versión 1.5 | Candidata | ninguno (cambio manual sin modelo) | borradores\SPEC-006\SPEC-006_v1.5.md | Inventario por producto pedido por Camila tras las pruebas: cantidad obligatoria, reserva al enviar el pedido y descuento al entregar (DEC-E122 a DEC-E127).
 - 2026-11-28 23:40 | SPEC-009 | versión 1.3 | Candidata | ninguno (cambio manual sin modelo) | borradores\SPEC-009\SPEC-009_v1.3.md | Inventario por producto pedido por Camila tras las pruebas: cantidad obligatoria, reserva al enviar el pedido y descuento al entregar (DEC-E122 a DEC-E127).
+- 2026-11-28 23:55 | SPEC-003 | versión 1.3 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-003_v1.3.md | El equipo aprueba la SPEC-003
+- 2026-11-28 23:55 | SPEC-004 | versión 1.4 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-004_v1.4.md | El equipo aprueba la SPEC-004
+- 2026-11-28 23:55 | SPEC-006 | versión 1.5 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-006_v1.5.md | El equipo aprueba la SPEC-006
+- 2026-11-28 23:55 | SPEC-009 | versión 1.3 | Aprobada y congelada | ninguno (aprobación sin modelo) | aprobadas\SPEC-009_v1.3.md | El equipo aprueba la SPEC-009

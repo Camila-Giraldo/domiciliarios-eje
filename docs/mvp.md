@@ -40,6 +40,10 @@ rondas_de_negociacion: 0
 | SPEC-007/REQ-018 | SPEC-007 | Incremento 5 | telegram | AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-014, AC-016, AC-017 (cubre RF-001 a RF-003, RF-009) | SPEC-005/REQ-009, SPEC-006/REQ-010, SPEC-009/REQ-015 | CONFIRMADO (DEC-E33, DEC-E59, DEC-E66, DEC-E69) |
 | SPEC-007/REQ-019 | SPEC-007 | Incremento 5 | telegram | AC-007, AC-008, AC-009, AC-010, AC-011, AC-012, AC-013, AC-015 (cubre RF-004 a RF-008) | SPEC-007/REQ-018 | CONFIRMADO (DEC-E18, DEC-E28, DEC-E34, DEC-E59) |
 | SPEC-006/REQ-020 | SPEC-006 | Incremento 5 | telegram | AC-064, AC-065 (cubre RF-059, RF-060) | SPEC-006/REQ-010, SPEC-007/REQ-018 | CONFIRMADO (DEC-E15, DEC-E33) |
+| SPEC-003/REQ-024 | SPEC-003 | Incremento 6 | telegram | AC-016, AC-017, AC-018, AC-019, AC-020, AC-021 (cubre RF-013 a RF-017) | SPEC-003/REQ-005 | CONFIRMADO (DEC-E122, DEC-E125, DEC-E127) |
+| SPEC-004/REQ-025 | SPEC-004 | Incremento 6 | telegram | AC-029, AC-030, AC-031 (cubre RF-020, RF-021) | SPEC-003/REQ-024, SPEC-004/REQ-006 | CONFIRMADO (DEC-E123, DEC-E124) |
+| SPEC-006/REQ-026 | SPEC-006 | Incremento 6 | telegram | AC-074, AC-075 (cubre RF-063) | SPEC-004/REQ-025, SPEC-006/REQ-010 | CONFIRMADO (DEC-E124) |
+| SPEC-009/REQ-027 | SPEC-009 | Incremento 6 | telegram | AC-013, AC-014 (cubre RF-014, RF-015) | SPEC-004/REQ-025, SPEC-009/REQ-015 | CONFIRMADO (DEC-E124, DEC-E126) |
 
 ### Bloqueados
 - Ninguno. Todos los requisitos disponen de criterios de aceptación verificables en formato Dado/Cuando/Entonces y especificaciones aprobadas.
@@ -53,6 +57,7 @@ rondas_de_negociacion: 0
 - Incremento 3: Seguimiento visual y geográfico: mapa y ruta en la Mini App, ubicación en vivo en los chats, señal interrumpida, «ver estado» y pin obligatorio.
 - Incremento 4: Pedidos registrados por el negocio (SPEC-009) y suspensión o eliminación de personal; usa el punto de entrega en el mapa del incremento 3.
 - Incremento 5: Historial y reportes (SPEC-007) y consulta y depuración de recorridos a los 30 días; necesita pedidos del bot y del negocio.
+- Incremento 6: Inventario por producto (SPEC-003, SPEC-004, SPEC-006, SPEC-009): cantidad, reserva al enviar el pedido y descuento al entregar; se agregó tras las pruebas del MVP (DEC-E122 a DEC-E127).
 
 ## Corte técnico         (dueño: Arquitectura)
 
@@ -81,6 +86,10 @@ rondas_de_negociacion: 0
 | SPEC-007/REQ-018 | reportes | B2 | M (Historial cronológico de eventos y trazabilidad filtrable por origen/zona/estado) | Cuotas Vercel por tiempo de ejecución de reportes | real | 5.1 |
 | SPEC-007/REQ-019 | reportes | B2 | M (Reportes consolidados ventas/zonas/estados con regla de desempate alfabético) | Cuotas Vercel por tiempo de ejecución SQL | real | 5.2 |
 | SPEC-006/REQ-020 | seguimiento | B1 | S (Purga permanente de coordenadas de recorrido a los 30 días via Vercel Cron) | Pausa Supabase / Falla Vercel Cron | real | 5.3 |
+| SPEC-003/REQ-024 | catalogo | B1 | M (Cantidad disponible y apartada por producto, agotado automático y recordatorio de productos sin cantidad) | Ninguno | real | 6.1 |
+| SPEC-004/REQ-025 | pedidos | B1 | M (Reserva atómica de unidades al enviar el pedido y devolución al rechazar o cancelar) | Concurrencia: UPDATE condicional SQL | real | 6.2 |
+| SPEC-006/REQ-026 | seguimiento | B1 | S (Descuento definitivo de unidades al entregar o con novedad) | Ninguno | real | 6.3 |
+| SPEC-009/REQ-027 | pedidos_negocio | B1 | S (Reserva y descuento en pedidos del negocio; valores libres sin inventario) | Ninguno | real | 6.4 |
 
 **Orden de construcción por dependencias**:
 1. **Incremento 1 (MVP Conversacional Básico)**: `identidad` (REQ-001, REQ-002) -> `configuracion` (REQ-003, REQ-004) -> `catalogo` (REQ-005) -> `pedidos` (REQ-006, REQ-007) -> `despacho` (REQ-008, REQ-009) -> `seguimiento` (REQ-010).
@@ -88,6 +97,7 @@ rondas_de_negociacion: 0
 3. **Incremento 3 (Seguimiento Visual y Geográfico)**: `seguimiento` (REQ-011, REQ-012) -> `pedidos` (REQ-013) -> `configuracion` (REQ-014).
 4. **Incremento 4 (Pedidos Manuales del Negocio y Gestión de Personal)**: `pedidos_negocio` (REQ-015) -> `identidad` (REQ-016) -> `despacho` (REQ-017).
 5. **Incremento 5 (Historial, Reportes y Depuración)**: `reportes` (REQ-018, REQ-019) -> `seguimiento` (REQ-020).
+6. **Incremento 6 (Inventario)**: `catalogo` (REQ-024) -> `pedidos` (REQ-025) -> `seguimiento` (REQ-026) -> `pedidos_negocio` (REQ-027).
 
 **Qué no cabe en el plazo y propuesta de recorte**:
 - Todo el alcance cabe dentro del modelo serverless desplegado en Vercel Hobby + Supabase Free (DEC-E80, DEC-E96). No se requiere recortar ningún requisito. La distribución en 5 incrementos verticales garantiza la entrega progresiva y la validación continua.
@@ -115,3 +125,4 @@ rondas_de_negociacion: 0
 - Ajuste antes de S2 del incremento 2 (2026-11-28): se agregan a SPEC-008/REQ-022 los AC-016 (RF-019), AC-017 (plazo de RF-011) y AC-019 (RF-020), y a REQ-023 el AC-018 (plazo de RF-015), creados en la revisión S1 (DEC-E112). Pidió y aprobó: Camila. Aplicó: el asistente Claude Code, sin modelo.
 - Ajuste antes de S2 del incremento 4 (2026-11-28): se agregan a SPEC-009/REQ-015 los AC-011 (RF-013) y AC-012 (fecha automática de RF-002), creados en la revisión S1; la parte de AC-007 sobre el borrado del recorrido a 30 días se prueba en el incremento 5 con REQ-020 (DEC-E121). Pidió y aprobó: Camila. Aplicó: el asistente Claude Code, sin modelo.
 - Ajuste tras S2 del incremento 5 (2026-11-28): se agregan a SPEC-007/REQ-018 los AC-014, AC-016 y AC-017, y a REQ-019 el AC-015, creados en la revisión S1. Pidió y aprobó: Camila. Aplicó: el asistente Claude Code, sin modelo.
+- Incremento 6 agregado (2026-11-28): inventario por producto con SPEC-003 v1.3, SPEC-004 v1.4, SPEC-006 v1.5 y SPEC-009 v1.3 (REQ-024 a REQ-027; DEC-E122 a DEC-E127). Pidió y aprobó: Camila. Aplicó: el asistente Claude Code, sin modelo.
