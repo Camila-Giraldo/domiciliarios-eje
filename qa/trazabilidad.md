@@ -170,32 +170,32 @@ Formato del skill `matriz-de-trazabilidad`. S2 agrega AC y TC; S3 la ruta de la 
 | SPEC-004/REQ-013 | SPEC-004 | AC-025 | TC-164 | apps/api/src/modulos/pedidos/pruebas/ver-estado.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-002/REQ-014 | SPEC-002 | AC-023 | TC-165 | apps/api/src/modulos/pedidos/pruebas/ver-estado.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-002/REQ-014 | SPEC-002 | AC-024 | TC-166 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-001 | TC-167 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-001 (CL-001) | TC-168 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-002 | TC-169 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-003 | TC-170 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-004 | TC-171 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-005 | TC-172 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-006 | TC-173 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-007 | TC-174 |  |  | diseñado (S2, 2026-11-28) | parte de 30 días en el incremento 5 (DEC-E121) |
-| SPEC-009/REQ-015 | SPEC-009 | AC-008 | TC-175 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-009 | TC-176 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-010 | TC-177 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-011 | TC-178 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-012 | TC-179 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-001 (CL-003) | TC-180 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-001 (RF-002, BR-006) | TC-181 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-001 (RF-010) | TC-182 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-005 (RNF-002) | TC-183 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-001 (BR-001, datos sensibles) | TC-184 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-009/REQ-015 | SPEC-009 | AC-001 (Mini App) | TC-185 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-001/REQ-016 | SPEC-001 | AC-021 | TC-186 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-001/REQ-016 | SPEC-001 | AC-021, AC-022 (BR-007) | TC-187 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-001/REQ-016 | SPEC-001 | AC-022 | TC-188 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-001/REQ-016 | SPEC-001 | AC-026 | TC-189 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-001/REQ-016 | SPEC-001 | AC-027 | TC-190 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-001/REQ-016 | SPEC-001 | AC-021, AC-022, AC-026 (permisos) | TC-191 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-001/REQ-016 | SPEC-001 | AC-021 (varios papeles) | TC-192 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-005/REQ-017 | SPEC-005 | AC-016; SPEC-001 AC-023 | TC-193 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-005/REQ-017 | SPEC-005 | AC-015; SPEC-001 AC-024 | TC-194 |  |  | diseñado (S2, 2026-11-28) |  |
-| SPEC-005/REQ-017 | SPEC-005 | SPEC-001 AC-024 (CL-007) | TC-195 |  |  | diseñado (S2, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-001 | TC-167 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-001 (CL-001) | TC-168 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-002 | TC-169 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-003 | TC-170 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-004 | TC-171 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-005 | TC-172 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-006 | TC-173 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-007 | TC-174 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) | parte de 30 días en el incremento 5 (DEC-E121) |
+| SPEC-009/REQ-015 | SPEC-009 | AC-008 | TC-175 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-009 | TC-176 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-010 | TC-177 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-011 | TC-178 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-012 | TC-179 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-001 (CL-003) | TC-180 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-001 (RF-002, BR-006) | TC-181 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-001 (RF-010) | TC-182 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-005 (RNF-002) | TC-183 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-001 (BR-001, datos sensibles) | TC-184 | apps/api/src/modulos/pedidos-negocio/pruebas/integracion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-009/REQ-015 | SPEC-009 | AC-001 (Mini App) | TC-185 | apps/miniapp/e2e/registro-pedido.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-001/REQ-016 | SPEC-001 | AC-021 | TC-186 | apps/api/src/modulos/identidad/pruebas/personal.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-001/REQ-016 | SPEC-001 | AC-021, AC-022 (BR-007) | TC-187 | apps/api/src/modulos/identidad/pruebas/personal.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-001/REQ-016 | SPEC-001 | AC-022 | TC-188 | apps/api/src/modulos/identidad/pruebas/personal.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-001/REQ-016 | SPEC-001 | AC-026 | TC-189 | apps/api/src/modulos/identidad/pruebas/personal.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-001/REQ-016 | SPEC-001 | AC-027 | TC-190 | apps/api/src/modulos/identidad/pruebas/personal.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-001/REQ-016 | SPEC-001 | AC-021, AC-022, AC-026 (permisos) | TC-191 | apps/api/src/modulos/identidad/pruebas/personal.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-001/REQ-016 | SPEC-001 | AC-021 (varios papeles) | TC-192 | apps/api/src/modulos/identidad/pruebas/personal.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-005/REQ-017 | SPEC-005 | AC-016; SPEC-001 AC-023 | TC-193 | apps/api/src/modulos/despacho/pruebas/desvinculacion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-005/REQ-017 | SPEC-005 | AC-015; SPEC-001 AC-024 | TC-194 | apps/api/src/modulos/despacho/pruebas/desvinculacion.spec.ts |  | roja (S3, 2026-11-28) |  |
+| SPEC-005/REQ-017 | SPEC-005 | SPEC-001 AC-024 (CL-007) | TC-195 | apps/api/src/modulos/despacho/pruebas/desvinculacion.spec.ts |  | roja (S3, 2026-11-28) |  |

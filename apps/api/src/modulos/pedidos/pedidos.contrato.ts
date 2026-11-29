@@ -212,9 +212,9 @@ export class PedidosServicio {
   }
 
   /** Firma comparable del carrito: mismos productos y cantidades, sin importar el orden. */
-  private firma(items: { productoId: string; cantidad: number }[]): string {
+  private firma(items: { productoId: string | null; cantidad: number }[]): string {
     const total = new Map<string, number>();
-    for (const i of items) total.set(i.productoId, (total.get(i.productoId) ?? 0) + i.cantidad);
+    for (const i of items) total.set(i.productoId ?? '', (total.get(i.productoId ?? '') ?? 0) + i.cantidad);
     return [...total.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, c]) => `${id}:${c}`).join('|');
   }
 

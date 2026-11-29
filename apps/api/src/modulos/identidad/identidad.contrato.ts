@@ -28,7 +28,22 @@ export const ErrorIdentidad = {
   SOLICITUD_RESUELTA: 'SOLICITUD_RESUELTA',
   NO_ENCONTRADO: 'NO_ENCONTRADO',
   DATO_OBLIGATORIO: 'DATO_OBLIGATORIO',
+  MOTIVO_MUY_LARGO: 'MOTIVO_MUY_LARGO',
+  PEDIDO_EN_CURSO: 'PEDIDO_EN_CURSO',
+  ESTADO_NO_PERMITE: 'ESTADO_NO_PERMITE',
+  ROL_NO_PERMITIDO: 'ROL_NO_PERMITIDO',
 } as const;
+
+/** SPEC-001 REQ-016: una vinculación de personal del negocio vista por su administrador. */
+export interface PersonalDelNegocio {
+  vinculacionId: string;
+  nombreCuenta: string;
+  rol: 'EMPLEADO' | 'DOMICILIARIO';
+  estado: 'ACTIVA' | 'SUSPENDIDA';
+}
+
+/** Largo máximo del motivo de suspensión o eliminación aprobado por Camila (TC-187). */
+export const LARGO_MAXIMO_MOTIVO = 300;
 
 export type TipoTextoLegal = 'GENERAL_PLATAFORMA' | 'TERMINOS_Y_TRANSMISION' | 'UBICACION_DOMICILIARIO';
 
@@ -472,5 +487,27 @@ export class IdentidadServicio {
     const acceso = await this.prisma.accesoNegocio.findUnique({ where: { negocioId_tipo: { negocioId, tipo: 'PERSONAL' } } });
     if (!acceso) return fallo(ErrorIdentidad.NO_ENCONTRADO, 'El negocio no tiene acceso de personal.');
     return ok({ codigo: acceso.codigo, enlace: acceso.enlace });
+  }
+
+  // ---------- Incremento 4: suspensión, eliminación y reactivación de personal (REQ-016, REQ-017) ----------
+
+  /** Empleados y domiciliarios activos o suspendidos del negocio (solo su administrador). */
+  async listarPersonal(actorTelegramId: string, negocioId: string): Promise<Resultado<PersonalDelNegocio[]>> {
+    throw new Error('No implementado');
+  }
+
+  /** RF-021, RF-023, RF-024; AC-021, AC-023, AC-024; SPEC-005 RF-013. */
+  async suspenderPersonal(actorTelegramId: string, vinculacionId: string, motivo: string, confirmacion: Confirmacion): Promise<Resultado> {
+    throw new Error('No implementado');
+  }
+
+  /** RF-022, RF-023, RF-024; AC-022, AC-023, AC-024; SPEC-005 RF-013. */
+  async eliminarPersonal(actorTelegramId: string, vinculacionId: string, motivo: string, confirmacion: Confirmacion): Promise<Resultado> {
+    throw new Error('No implementado');
+  }
+
+  /** RF-026, AC-026. */
+  async reactivarPersonal(actorTelegramId: string, vinculacionId: string, confirmacion: Confirmacion): Promise<Resultado> {
+    throw new Error('No implementado');
   }
 }

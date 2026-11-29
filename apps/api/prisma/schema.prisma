@@ -14,16 +14,16 @@ datasource db {
 }
 
 model Usuario {
-  id                  String               @id @default(uuid())
-  telegramId          String               @unique
-  nombreCuenta        String
-  telefonoVerificado  String?
-  esDuenoPlataforma   Boolean              @default(false)
-  creadoEn            DateTime             @default(now())
-  autorizaciones      AutorizacionDatos[]
-  vinculaciones       VinculacionPersonal[]
-  solicitudesNegocio  SolicitudRegistroNegocio[]
-  solicitudesVinculo  SolicitudVinculacion[]
+  id                 String                     @id @default(uuid())
+  telegramId         String                     @unique
+  nombreCuenta       String
+  telefonoVerificado String?
+  esDuenoPlataforma  Boolean                    @default(false)
+  creadoEn           DateTime                   @default(now())
+  autorizaciones     AutorizacionDatos[]
+  vinculaciones      VinculacionPersonal[]
+  solicitudesNegocio SolicitudRegistroNegocio[]
+  solicitudesVinculo SolicitudVinculacion[]
 }
 
 enum TipoAutorizacion {
@@ -34,19 +34,19 @@ enum TipoAutorizacion {
 }
 
 model AutorizacionDatos {
-  id                       String           @id @default(uuid())
-  usuarioId                String
-  usuario                  Usuario          @relation(fields: [usuarioId], references: [id])
-  negocioId                String?
-  tipo                     TipoAutorizacion
-  version                  String
-  lecturaPreviaConfirmada  Boolean          @default(false)
-  mayorEdadConfirmada      Boolean
-  fechaAceptacion          DateTime         @default(now())
+  id                      String           @id @default(uuid())
+  usuarioId               String
+  usuario                 Usuario          @relation(fields: [usuarioId], references: [id])
+  negocioId               String?
+  tipo                    TipoAutorizacion
+  version                 String
+  lecturaPreviaConfirmada Boolean          @default(false)
+  mayorEdadConfirmada     Boolean
+  fechaAceptacion         DateTime         @default(now())
   /// Texto exacto que la persona aceptó (copia para el titular, SPEC-008 RF-005).
-  textoAceptado            String?
+  textoAceptado           String?
   /// Fecha de revocación aprobada (SPEC-008 RF-014); una autorización revocada ya no autoriza el tratamiento.
-  revocadaEn               DateTime?
+  revocadaEn              DateTime?
 }
 
 enum EstadoSolicitud {
@@ -76,16 +76,16 @@ model SolicitudRegistroNegocio {
 }
 
 model Negocio {
-  id                 String                @id @default(uuid())
+  id                 String                 @id @default(uuid())
   nombreComercial    String
   nombreNormalizado  String
   ciudad             String
   direccionFisica    String
   telefonoContacto   String
   correoHabeasData   String
-  activo             Boolean               @default(true)
-  estadoSuscripcion  EstadoSuscripcion     @default(AL_DIA)
-  creadoEn           DateTime              @default(now())
+  activo             Boolean                @default(true)
+  estadoSuscripcion  EstadoSuscripcion      @default(AL_DIA)
+  creadoEn           DateTime               @default(now())
   accesos            AccesoNegocio[]
   vinculaciones      VinculacionPersonal[]
   solicitudesVinculo SolicitudVinculacion[]
@@ -99,12 +99,12 @@ enum TipoAcceso {
 }
 
 model AccesoNegocio {
-  id         String     @id @default(uuid())
-  negocioId  String
-  negocio    Negocio    @relation(fields: [negocioId], references: [id])
-  tipo       TipoAcceso
-  codigo     String     @unique
-  enlace     String
+  id        String     @id @default(uuid())
+  negocioId String
+  negocio   Negocio    @relation(fields: [negocioId], references: [id])
+  tipo      TipoAcceso
+  codigo    String     @unique
+  enlace    String
 
   @@unique([negocioId, tipo])
 }
@@ -122,40 +122,40 @@ enum EstadoVinculacion {
 }
 
 model VinculacionPersonal {
-  id           String            @id @default(uuid())
-  negocioId    String
-  negocio      Negocio           @relation(fields: [negocioId], references: [id])
-  usuarioId    String
-  usuario      Usuario           @relation(fields: [usuarioId], references: [id])
-  rol          Rol
-  estado       EstadoVinculacion @default(ACTIVA)
-  disponible   Boolean           @default(false)
-  creadaEn     DateTime          @default(now())
-  terminadaEn  DateTime?
+  id          String            @id @default(uuid())
+  negocioId   String
+  negocio     Negocio           @relation(fields: [negocioId], references: [id])
+  usuarioId   String
+  usuario     Usuario           @relation(fields: [usuarioId], references: [id])
+  rol         Rol
+  estado      EstadoVinculacion @default(ACTIVA)
+  disponible  Boolean           @default(false)
+  creadaEn    DateTime          @default(now())
+  terminadaEn DateTime?
 }
 
 model SolicitudVinculacion {
-  id             String          @id @default(uuid())
-  negocioId      String
-  negocio        Negocio         @relation(fields: [negocioId], references: [id])
-  usuarioId      String
-  usuario        Usuario         @relation(fields: [usuarioId], references: [id])
-  rolSolicitado  Rol
-  estado         EstadoSolicitud @default(PENDIENTE)
-  motivoRechazo  String?
-  creadaEn       DateTime        @default(now())
-  resueltaEn     DateTime?
+  id            String          @id @default(uuid())
+  negocioId     String
+  negocio       Negocio         @relation(fields: [negocioId], references: [id])
+  usuarioId     String
+  usuario       Usuario         @relation(fields: [usuarioId], references: [id])
+  rolSolicitado Rol
+  estado        EstadoSolicitud @default(PENDIENTE)
+  motivoRechazo String?
+  creadaEn      DateTime        @default(now())
+  resueltaEn    DateTime?
 }
 
 model EventoAuditoria {
-  id          String   @id @default(uuid())
-  negocioId   String?
-  entidad     String
-  entidadId   String
-  accion      String
-  actorId     String?
-  motivo      String?
-  fechaHora   DateTime @default(now())
+  id        String   @id @default(uuid())
+  negocioId String?
+  entidad   String
+  entidadId String
+  accion    String
+  actorId   String?
+  motivo    String?
+  fechaHora DateTime @default(now())
 }
 
 // ---------------- configuracion (SPEC-002) ----------------
@@ -174,29 +174,29 @@ model ConfiguracionNegocio {
 }
 
 model HorarioAtencion {
-  id          String  @id @default(uuid())
-  negocioId   String
-  diaSemana   Int     // 0 = domingo ... 6 = sábado
-  apertura    String? // HH:MM
-  cierre      String? // HH:MM
-  cerrado     Boolean @default(false)
+  id        String  @id @default(uuid())
+  negocioId String
+  diaSemana Int // 0 = domingo ... 6 = sábado
+  apertura  String? // HH:MM
+  cierre    String? // HH:MM
+  cerrado   Boolean @default(false)
 
   @@unique([negocioId, diaSemana])
 }
 
 model Festivo {
-  id      String   @id @default(uuid())
-  fecha   String   @unique // AAAA-MM-DD
-  nombre  String
+  id     String @id @default(uuid())
+  fecha  String @unique // AAAA-MM-DD
+  nombre String
 }
 
 model HorarioFestivoNegocio {
-  id         String  @id @default(uuid())
-  negocioId  String
-  fecha      String  // AAAA-MM-DD, de la lista de Festivo
-  cerrado    Boolean @default(false)
-  apertura   String?
-  cierre     String?
+  id        String  @id @default(uuid())
+  negocioId String
+  fecha     String // AAAA-MM-DD, de la lista de Festivo
+  cerrado   Boolean @default(false)
+  apertura  String?
+  cierre    String?
 
   @@unique([negocioId, fecha])
 }
@@ -219,12 +219,12 @@ enum TipoFormaPago {
 }
 
 model FormaPagoNegocio {
-  id                 String        @id @default(uuid())
-  negocioId          String
-  tipo               TipoFormaPago
-  nombre             String
-  cobroAlEntregar    Boolean
-  activa             Boolean       @default(true)
+  id              String        @id @default(uuid())
+  negocioId       String
+  tipo            TipoFormaPago
+  nombre          String
+  cobroAlEntregar Boolean
+  activa          Boolean       @default(true)
 }
 
 // ---------------- pedidos (SPEC-004; SPEC-005 y SPEC-006 agregan despacho y seguimiento) ----------------
@@ -241,31 +241,41 @@ enum EstadoPedido {
   RECHAZADO
 }
 
+/// SPEC-009: un pedido que registra el negocio es «a domicilio» o «en el local»; los del bot siempre son a domicilio.
+enum TipoPedido {
+  DOMICILIO
+  LOCAL
+}
+
 model Pedido {
-  id                      String       @id @default(uuid())
-  negocioId               String
-  estado                  EstadoPedido @default(RECIBIDO)
-  clienteTelegramId       String?
-  domiciliarioTelegramId  String?
-  zonaId                  String?
-  tarifaDomicilio         Int          @default(0)
-  subtotalProductos       Int          @default(0)
-  total                   Int          @default(0)
-  direccionEntrega        String?
-  referencias             String?
-  puntoEntregaLat         Float?
-  puntoEntregaLng         Float?
-  formaPagoId             String?
-  origen                  String       @default("BOT_CLIENTE")
-  telefonoContacto        String?      // pedidos registrados por el negocio (SPEC-009); define a quién avisar (DEC-E93)
-  senalPerdidaEn          DateTime?    // señal de ubicación interrumpida (SPEC-006 RF-056)
-  senalUltimaLat          Float?
-  senalUltimaLng          Float?
-  senalUltimaEn           DateTime?
-  cobradoConfirmado       Boolean      @default(false)
-  motivoCancelacion       String?
-  canceladoPor            String?
-  creadoEn                DateTime     @default(now())
+  id                       String       @id @default(uuid())
+  negocioId                String
+  estado                   EstadoPedido @default(RECIBIDO)
+  tipo                     TipoPedido   @default(DOMICILIO)
+  registradoPorTelegramId  String? // SPEC-009 RF-001: empleado o administrador que lo registró
+  autorizacionDatosEn      DateTime? // SPEC-009 RF-004, DEC-E119: el sistema pone la fecha y hora al guardar
+  autorizacionDatosVersion String? // versión del aviso que se le leyó al cliente
+  clienteTelegramId        String?
+  domiciliarioTelegramId   String?
+  zonaId                   String?
+  tarifaDomicilio          Int          @default(0)
+  subtotalProductos        Int          @default(0)
+  total                    Int          @default(0)
+  direccionEntrega         String?
+  referencias              String?
+  puntoEntregaLat          Float?
+  puntoEntregaLng          Float?
+  formaPagoId              String?
+  origen                   String       @default("BOT_CLIENTE")
+  telefonoContacto         String? // pedidos registrados por el negocio (SPEC-009); define a quién avisar (DEC-E93)
+  senalPerdidaEn           DateTime? // señal de ubicación interrumpida (SPEC-006 RF-056)
+  senalUltimaLat           Float?
+  senalUltimaLng           Float?
+  senalUltimaEn            DateTime?
+  cobradoConfirmado        Boolean      @default(false)
+  motivoCancelacion        String?
+  canceladoPor             String?
+  creadoEn                 DateTime     @default(now())
 }
 
 // ---------------- catalogo (SPEC-003) ----------------
@@ -295,8 +305,8 @@ model Producto {
   nombreNormalizado String
   precio            Int
   descripcion       String?
-  imagenFileId      String?           // si se subió por el bot (DEC-E63)
-  imagenUrl         String?           // si se subió por la Mini App (ADR-007)
+  imagenFileId      String? // si se subió por el bot (DEC-E63)
+  imagenUrl         String? // si se subió por la Mini App (ADR-007)
   estado            EstadoProducto    @default(ACTIVO)
   detalles          DetallePedido[]
 
@@ -304,13 +314,14 @@ model Producto {
 }
 
 model DetallePedido {
-  id              String   @id @default(uuid())
-  pedidoId        String
-  productoId      String
-  producto        Producto @relation(fields: [productoId], references: [id])
-  nombreSnapshot  String
-  precioSnapshot  Int
-  cantidad        Int
+  id             String    @id @default(uuid())
+  pedidoId       String
+  /// Sin producto: ítem libre de un pedido del negocio (SPEC-009 RF-002); su descripción va en nombreSnapshot.
+  productoId     String?
+  producto       Producto? @relation(fields: [productoId], references: [id])
+  nombreSnapshot String
+  precioSnapshot Int
+  cantidad       Int
 }
 
 // ---------------- clientes por negocio (DEC-E29; SPEC-004 lo usa) ----------------
@@ -347,50 +358,50 @@ enum EstadoAsignacion {
 }
 
 model Asignacion {
-  id                      String           @id @default(uuid())
-  negocioId               String
-  pedidoId                String
-  domiciliarioTelegramId  String
-  asignadoPorTelegramId   String
-  estado                  EstadoAsignacion @default(PENDIENTE)
-  asignadoEn              DateTime         @default(now())
-  expiraEn                DateTime
-  respondidaEn            DateTime?
-  motivoLiberacion        String?
+  id                     String           @id @default(uuid())
+  negocioId              String
+  pedidoId               String
+  domiciliarioTelegramId String
+  asignadoPorTelegramId  String
+  estado                 EstadoAsignacion @default(PENDIENTE)
+  asignadoEn             DateTime         @default(now())
+  expiraEn               DateTime
+  respondidaEn           DateTime?
+  motivoLiberacion       String?
 }
 
 // ---------------- seguimiento (SPEC-006) ----------------
 
 model UbicacionDomiciliario {
-  id                      String   @id @default(uuid())
-  domiciliarioTelegramId  String   @unique
-  lat                     Float
-  lng                     Float
-  enVivo                  Boolean
-  recibidaEn              DateTime
+  id                     String    @id @default(uuid())
+  domiciliarioTelegramId String    @unique
+  lat                    Float
+  lng                    Float
+  enVivo                 Boolean
+  recibidaEn             DateTime
   /// Hasta cuándo Telegram mantiene la ubicación en tiempo real (fecha del mensaje + tiempo elegido). Un celular quieto
   /// no envía actualizaciones, así que la transmisión se considera activa hasta esta hora o hasta que la detenga.
-  vivoHasta               DateTime?
+  vivoHasta              DateTime?
 }
 
 model RecorridoUbicacion {
-  id         String   @id @default(uuid())
-  pedidoId   String
-  lat        Float
-  lng        Float
-  fechaHora  DateTime
+  id        String   @id @default(uuid())
+  pedidoId  String
+  lat       Float
+  lng       Float
+  fechaHora DateTime
 }
 
 /// Estado técnico de la conversación del bot (paso del flujo y borradores). Se borra al terminar el flujo
 /// o tras 30 minutos sin actividad. Guarda borradores (p. ej. la dirección del pedido en armado) solo hasta enviarlos;
 /// nunca guarda el teléfono personal: el contacto nativo es el último paso de cada registro y pasa directo al servicio.
 model SesionBot {
-  telegramId     String   @id
-  flujo          String?
-  paso           String?
-  datos          Json     @default("{}")
-  negocioId      String?
-  actualizadaEn  DateTime // la pone el reloj del servicio
+  telegramId    String   @id
+  flujo         String?
+  paso          String?
+  datos         Json     @default("{}")
+  negocioId     String?
+  actualizadaEn DateTime // la pone el reloj del servicio
 }
 
 // ---- Privacidad y derechos del titular (SPEC-008, incremento 2) ----
@@ -438,15 +449,15 @@ model TramitePrivacidad {
   canal                 CanalTramite       @default(BOT)
   responsable           ResponsableTramite
   negocioId             String?
-  titularTelegramId     String?            // vacío si llegó por correo (DEC-E109)
-  nombreContacto        String?            // solo trámites por correo
+  titularTelegramId     String? // vacío si llegó por correo (DEC-E109)
+  nombreContacto        String? // solo trámites por correo
   correoContacto        String?
   descripcion           String
-  valorNuevo            String?            // nombre o teléfono nuevo en una corrección (DEC-E115)
+  valorNuevo            String? // nombre o teléfono nuevo en una corrección (DEC-E115)
   estado                EstadoTramite
   recibidoEn            DateTime
-  fechaLimite           String             // AAAA-MM-DD en días hábiles (BR-007, BR-009)
-  limiteMarca           String?            // AAAA-MM-DD, 2 días hábiles (RF-011)
+  fechaLimite           String // AAAA-MM-DD en días hábiles (BR-007, BR-009)
+  limiteMarca           String? // AAAA-MM-DD, 2 días hábiles (RF-011)
   marcaActiva           Boolean            @default(false)
   prorrogado            Boolean            @default(false)
   motivoProrroga        String?

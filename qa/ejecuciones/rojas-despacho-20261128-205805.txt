@@ -1,0 +1,71 @@
+$ npx jest src/modulos/despacho/pruebas
+código 1
+
+FAIL src/modulos/despacho/pruebas/desvinculacion.spec.ts (12.76 s)
+  ● despacho — domiciliario suspendido o eliminado (SPEC-005 REQ-017) › AC-016, AC-023 / TC-193: al suspender se liberan sus pedidos no recogidos y se avisa a quien los asignó
+
+    No implementado
+
+    [0m [90m 499 |[39m   [90m/** RF-021, RF-023, RF-024; AC-021, AC-023, AC-024; SPEC-005 RF-013. */[39m
+     [90m 500 |[39m   [36masync[39m suspenderPersonal(actorTelegramId[33m:[39m string[33m,[39m vinculacionId[33m:[39m string[33m,[39m motivo[33m:[39m string[33m,[39m confirmacion[33m:[39m [33mConfirmacion[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 501 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 502 |[39m   }
+     [90m 503 |[39m
+     [90m 504 |[39m   [90m/** RF-022, RF-023, RF-024; AC-022, AC-023, AC-024; SPEC-005 RF-013. */[39m[0m
+
+      at IdentidadServicio.suspenderPersonal (modulos/identidad/identidad.contrato.ts:501:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/desvinculacion.spec.ts:70:31)
+
+  ● despacho — domiciliario suspendido o eliminado (SPEC-005 REQ-017) › AC-016, AC-023 / TC-193: al eliminar se liberan sus pedidos no recogidos y se avisa a quien los asignó
+
+    No implementado
+
+    [0m [90m 504 |[39m   [90m/** RF-022, RF-023, RF-024; AC-022, AC-023, AC-024; SPEC-005 RF-013. */[39m
+     [90m 505 |[39m   [36masync[39m eliminarPersonal(actorTelegramId[33m:[39m string[33m,[39m vinculacionId[33m:[39m string[33m,[39m motivo[33m:[39m string[33m,[39m confirmacion[33m:[39m [33mConfirmacion[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 506 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 507 |[39m   }
+     [90m 508 |[39m
+     [90m 509 |[39m   [90m/** RF-026, AC-026. */[39m[0m
+
+      at IdentidadServicio.eliminarPersonal (modulos/identidad/identidad.contrato.ts:506:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/desvinculacion.spec.ts:71:31)
+
+  ● despacho — domiciliario suspendido o eliminado (SPEC-005 REQ-017) › AC-015, AC-024 / TC-194: con un pedido «recogido» o «en camino» se rechaza y nada cambia
+
+    No implementado
+
+    [0m [90m 499 |[39m   [90m/** RF-021, RF-023, RF-024; AC-021, AC-023, AC-024; SPEC-005 RF-013. */[39m
+     [90m 500 |[39m   [36masync[39m suspenderPersonal(actorTelegramId[33m:[39m string[33m,[39m vinculacionId[33m:[39m string[33m,[39m motivo[33m:[39m string[33m,[39m confirmacion[33m:[39m [33mConfirmacion[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 501 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 502 |[39m   }
+     [90m 503 |[39m
+     [90m 504 |[39m   [90m/** RF-022, RF-023, RF-024; AC-022, AC-023, AC-024; SPEC-005 RF-013. */[39m[0m
+
+      at IdentidadServicio.suspenderPersonal (modulos/identidad/identidad.contrato.ts:501:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/desvinculacion.spec.ts:99:31)
+
+  ● despacho — domiciliario suspendido o eliminado (SPEC-005 REQ-017) › CL-007 / TC-195: suspender y marcar «recogido» a la vez: gana solo una de las dos
+
+    No implementado
+
+    [0m [90m 499 |[39m   [90m/** RF-021, RF-023, RF-024; AC-021, AC-023, AC-024; SPEC-005 RF-013. */[39m
+     [90m 500 |[39m   [36masync[39m suspenderPersonal(actorTelegramId[33m:[39m string[33m,[39m vinculacionId[33m:[39m string[33m,[39m motivo[33m:[39m string[33m,[39m confirmacion[33m:[39m [33mConfirmacion[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 501 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 502 |[39m   }
+     [90m 503 |[39m
+     [90m 504 |[39m   [90m/** RF-022, RF-023, RF-024; AC-022, AC-023, AC-024; SPEC-005 RF-013. */[39m[0m
+
+      at IdentidadServicio.suspenderPersonal (modulos/identidad/identidad.contrato.ts:501:11)
+      at Object.<anonymous> (modulos/despacho/pruebas/desvinculacion.spec.ts:119:23)
+
+PASS src/modulos/despacho/pruebas/integracion.spec.ts (17.743 s)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       4 failed, 17 passed, 21 total
+Snapshots:   0 total
+Time:        18.331 s
+Ran all test suites matching /src\\modulos\\despacho\\pruebas/i.

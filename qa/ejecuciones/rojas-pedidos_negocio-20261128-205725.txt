@@ -1,0 +1,345 @@
+$ npx jest src/modulos/pedidos-negocio/pruebas
+código 1
+
+FAIL src/modulos/pedidos-negocio/pruebas/integracion.spec.ts (21.156 s)
+  pedidos del negocio — registro (SPEC-009 REQ-015)
+    × AC-001 / TC-167: a domicilio queda «en preparación» con responsable, total con la tarifa y la autorización puesta por el sistema (402 ms)
+    × CL-001 / TC-168: sin punto en el mapa, dirección o teléfono se rechaza y no se crea el pedido (277 ms)
+    × AC-002 / TC-169: con datos de contacto la casilla de autorización es obligatoria (251 ms)
+    × AC-004 / TC-171: en el local sin datos queda «en preparación» sin zona, mapa ni casilla; tarifa 0 (254 ms)
+    × AC-005 / TC-172: domiciliario, cliente o una cuenta sin papel no pueden; el administrador sí (243 ms)
+    × AC-008 / TC-175: fuera de horario y por debajo del mínimo se guarda igual (244 ms)
+    × AC-011 / TC-178: con la suscripción vencida no se registra ningún pedido (272 ms)
+    × AC-012 / TC-179: la fecha es la del registro y se ignora la que se envíe (251 ms)
+    × CL-003 / TC-180: sin zonas activas no hay pedidos a domicilio; en el local sí (237 ms)
+    × RF-002, BR-006, BR-007 / TC-181: validación del consumo, la forma de pago, la zona y el ítem libre (253 ms)
+    × RF-010 / TC-182: sin confirmar muestra el resumen y no guarda (244 ms)
+    × datos del formulario: catálogo, zonas y formas de pago activas, y el aviso vigente (solo personal) (318 ms)
+  pedidos del negocio — avisos, despacho y cierre (SPEC-009 REQ-015)
+    × AC-003 / TC-170: sin cliente del bot con ese teléfono nadie fuera del negocio recibe avisos ni el mapa (567 ms)
+    × AC-006 / TC-173: sigue el mismo ciclo de despacho y respeta el tope del domiciliario (592 ms)
+    × AC-009 / TC-176: el cliente del bot con ese teléfono recibe avisos y el mapa, pero no lo ve como suyo ni lo cancela (579 ms)
+    × AC-010 / TC-177: un pedido en el local se entrega o se cancela en el negocio y no pasa por despacho (669 ms)
+    × RNF-002 / TC-183: el personal de otro negocio no registra, no entrega ni ve el seguimiento (662 ms)
+    × TC-184: los registros (logs) no contienen teléfono, dirección, coordenadas ni el ID del cliente (640 ms)
+  pedidos del negocio — conservación de 1 año (SPEC-009 AC-007, DEC-E118)
+    × AC-007 / TC-174: el teléfono y la dirección se borran 1 año después del último pedido de ese teléfono (663 ms)
+    × AC-007 / TC-174: si el mismo teléfono vuelve a pedir, el plazo se reinicia para todos sus pedidos (613 ms)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › AC-001 / TC-167: a domicilio queda «en preparación» con responsable, total con la tarifa y la autorización puesta por el sistema
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:99:22)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › CL-001 / TC-168: sin punto en el mapa, dirección o teléfono se rechaza y no se crea el pedido
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:125:33)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › AC-002 / TC-169: con datos de contacto la casilla de autorización es obligatoria
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:133:31)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › AC-004 / TC-171: en el local sin datos queda «en preparación» sin zona, mapa ni casilla; tarifa 0
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:149:22)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › AC-005 / TC-172: domiciliario, cliente o una cuenta sin papel no pueden; el administrador sí
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:160:33)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › AC-008 / TC-175: fuera de horario y por debajo del mínimo se guarda igual
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:171:22)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › AC-011 / TC-178: con la suscripción vencida no se registra ningún pedido
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:180:33)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › AC-012 / TC-179: la fecha es la del registro y se ignora la que se envíe
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:189:22)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › CL-003 / TC-180: sin zonas activas no hay pedidos a domicilio; en el local sí
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:197:31)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › RF-002, BR-006, BR-007 / TC-181: validación del consumo, la forma de pago, la zona y el ítem libre
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:223:33)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › RF-010 / TC-182: sin confirmar muestra el resumen y no guarda
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:233:31)
+
+  ● pedidos del negocio — registro (SPEC-009 REQ-015) › datos del formulario: catálogo, zonas y formas de pago activas, y el aviso vigente (solo personal)
+
+    No implementado
+
+    [0m [90m 74 |[39m   [90m/** Para la Mini App: catálogo, zonas y formas de pago activas del negocio, y el aviso vigente para leer al cliente. */[39m
+     [90m 75 |[39m   [36masync[39m datosRegistro(actorTelegramId[33m:[39m string[33m,[39m negocioId[33m:[39m string)[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mDatosRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 76 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 77 |[39m   }
+     [90m 78 |[39m
+     [90m 79 |[39m   [90m/** Total del pedido (consumo + tarifa de la zona si es a domicilio), sin guardar nada. */[39m[0m
+
+      at PedidosNegocioServicio.datosRegistro (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:76:11)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:243:34)
+
+  ● pedidos del negocio — avisos, despacho y cierre (SPEC-009 REQ-015) › AC-003 / TC-170: sin cliente del bot con ese teléfono nadie fuera del negocio recibe avisos ni el mapa
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:267:22)
+
+  ● pedidos del negocio — avisos, despacho y cierre (SPEC-009 REQ-015) › AC-006 / TC-173: sigue el mismo ciclo de despacho y respeta el tope del domiciliario
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:279:22)
+
+  ● pedidos del negocio — avisos, despacho y cierre (SPEC-009 REQ-015) › AC-009 / TC-176: el cliente del bot con ese teléfono recibe avisos y el mapa, pero no lo ve como suyo ni lo cancela
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:295:22)
+
+  ● pedidos del negocio — avisos, despacho y cierre (SPEC-009 REQ-015) › AC-010 / TC-177: un pedido en el local se entrega o se cancela en el negocio y no pasa por despacho
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:311:22)
+
+  ● pedidos del negocio — avisos, despacho y cierre (SPEC-009 REQ-015) › RNF-002 / TC-183: el personal de otro negocio no registra, no entrega ni ve el seguimiento
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:340:27)
+
+  ● pedidos del negocio — avisos, despacho y cierre (SPEC-009 REQ-015) › TC-184: los registros (logs) no contienen teléfono, dirección, coordenadas ni el ID del cliente
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:352:22)
+
+  ● pedidos del negocio — conservación de 1 año (SPEC-009 AC-007, DEC-E118) › AC-007 / TC-174: el teléfono y la dirección se borran 1 año después del último pedido de ese teléfono
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:365:22)
+
+  ● pedidos del negocio — conservación de 1 año (SPEC-009 AC-007, DEC-E118) › AC-007 / TC-174: si el mismo teléfono vuelve a pedir, el plazo se reinicia para todos sus pedidos
+
+    No implementado
+
+    [0m [90m 89 |[39m     opciones[33m:[39m { confirmado[33m:[39m boolean }[33m,[39m
+     [90m 90 |[39m   )[33m:[39m [33mPromise[39m[33m<[39m[33mResultado[39m[33m<[39m[33mRespuestaRegistro[39m[33m>>[39m {
+    [31m[1m>[22m[39m[90m 91 |[39m     [36mthrow[39m [36mnew[39m [33mError[39m([32m'No implementado'[39m)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 92 |[39m   }
+     [90m 93 |[39m
+     [90m 94 |[39m   [90m/** RF-012, AC-010: un pedido «en el local» pasa de «en preparación» a «entregado». */[39m[0m
+
+      at PedidosNegocioServicio.registrar (modulos/pedidos-negocio/pedidos-negocio.contrato.ts:91:11)
+      at registrado (modulos/pedidos-negocio/pruebas/integracion.spec.ts:90:32)
+      at Object.<anonymous> (modulos/pedidos-negocio/pruebas/integracion.spec.ts:383:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       20 failed, 20 total
+Snapshots:   0 total
+Time:        21.361 s
+Ran all test suites matching /src\\modulos\\pedidos-negocio\\pruebas/i.

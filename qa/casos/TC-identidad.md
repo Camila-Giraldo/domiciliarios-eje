@@ -489,7 +489,7 @@ Origen del oráculo: CONFIRMADO (proyecto.json, datos sensibles; contexto 3.3)
 
 # Incremento 4 (suspensión, eliminación y reactivación de personal)
 
-Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; pendientes de la aprobación de Camila.
+Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; aprobados por Camila el 2026-11-28.
 Alcance: SPEC-001/REQ-016 (AC-021, AC-022, AC-026, AC-027; RF-021, RF-022, RF-026; BR-005, BR-007, BR-015, BR-017). Los AC-023 y AC-024 se prueban con REQ-017 en TC-despacho.md (TC-193 a TC-195). Decisiones: DEC-E70, DEC-E83.
 
 Datos sintéticos: N1 con administrador A1, empleado E1 y domiciliario D1 (sin pedidos en curso); N2 con administrador A2. Motivo de prueba: «Ausencias sin aviso».

@@ -42,8 +42,10 @@ S2 (hecho por el asistente) diseñó 29 TC (TC-167 a TC-195) en qa/casos/TC-pedi
 
 | TC | AC | Resultado esperado | Origen del dato | Propuesta de S2 | Decisión humana | Estado |
 |---|---|---|---|---|---|---|
-| TC-176 | SPEC-009/AC-009 | Aviso al cliente del bot cuando el negocio registra el pedido | RF-006 habla de «avisos de cambio de estado»; el registro crea el pedido ya «en preparación» | Se le envía un aviso al registrarse («el negocio registró tu pedido, está en preparación») y luego uno por cada cambio | Pendiente | pendiente |
-| TC-181 | SPEC-009/AC-001 | Límites del ítem libre | RF-002 dice «valor libre en COP con texto descriptivo» sin límites | Valor entero mayor que $0; descripción de 1 a 80 caracteres (como el nombre de un producto) | Pendiente | pendiente |
-| TC-187 | SPEC-001/AC-021, AC-022 | Largo del motivo de suspensión o eliminación | BR-007 exige el motivo sin decir su largo | De 1 a 300 caracteres, como el motivo de rechazo de una solicitud | Pendiente | pendiente |
-| TC-192 | SPEC-001/AC-021 | Persona con varios papeles en el negocio | SPEC-001 no trata a una persona con dos papeles en el mismo negocio | Se suspende o elimina un papel a la vez; los demás papeles siguen activos | Pendiente | pendiente |
-| TC-193 | SPEC-005/AC-016 | Oferta de asignación sin responder | RF-013 habla de «asignaciones» de pedidos sin decir si incluye las ofertas pendientes | La oferta pendiente también se libera y se avisa a quien la hizo | Pendiente | pendiente |
+| TC-176 | SPEC-009/AC-009 | Aviso al cliente del bot cuando el negocio registra el pedido | RF-006 habla de «avisos de cambio de estado»; el registro crea el pedido ya «en preparación» | Se le envía un aviso al registrarse («el negocio registró tu pedido, está en preparación») y luego uno por cada cambio | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-181 | SPEC-009/AC-001 | Límites del ítem libre | RF-002 dice «valor libre en COP con texto descriptivo» sin límites | Valor entero mayor que $0; descripción de 1 a 80 caracteres (como el nombre de un producto) | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-187 | SPEC-001/AC-021, AC-022 | Largo del motivo de suspensión o eliminación | BR-007 exige el motivo sin decir su largo | De 1 a 300 caracteres, como el motivo de rechazo de una solicitud | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-192 | SPEC-001/AC-021 | Persona con varios papeles en el negocio | SPEC-001 no trata a una persona con dos papeles en el mismo negocio | Se suspende o elimina un papel a la vez; los demás papeles siguen activos | Aprobada por Camila (2026-11-28) | aprobado |
+| TC-193 | SPEC-005/AC-016 | Oferta de asignación sin responder | RF-013 habla de «asignaciones» de pedidos sin decir si incluye las ofertas pendientes | La oferta pendiente también se libera y se avisa a quien la hizo | Aprobada por Camila (2026-11-28) | aprobado |
+
+Camila aprobó el 2026-11-28 los 29 casos del incremento 4 y las cinco propuestas de S2.

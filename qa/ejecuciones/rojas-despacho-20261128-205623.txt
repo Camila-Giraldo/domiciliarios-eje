@@ -1,0 +1,388 @@
+$ npx jest src/modulos/despacho/pruebas
+código 1
+
+FAIL src/modulos/despacho/pruebas/desvinculacion.spec.ts
+  ● despacho — domiciliario suspendido o eliminado (SPEC-005 REQ-017) › AC-016, AC-023 / TC-193: al suspender se liberan sus pedidos no recogidos y se avisa a quien los asignó
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/desvinculacion.spec.ts:17:13)
+
+  ● despacho — domiciliario suspendido o eliminado (SPEC-005 REQ-017) › AC-016, AC-023 / TC-193: al eliminar se liberan sus pedidos no recogidos y se avisa a quien los asignó
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/desvinculacion.spec.ts:17:13)
+
+  ● despacho — domiciliario suspendido o eliminado (SPEC-005 REQ-017) › AC-015, AC-024 / TC-194: con un pedido «recogido» o «en camino» se rechaza y nada cambia
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/desvinculacion.spec.ts:17:13)
+
+  ● despacho — domiciliario suspendido o eliminado (SPEC-005 REQ-017) › CL-007 / TC-195: suspender y marcar «recogido» a la vez: gana solo una de las dos
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/desvinculacion.spec.ts:17:13)
+
+FAIL src/modulos/despacho/pruebas/integracion.spec.ts
+  ● despacho — listo para recoger y consola (REQ-008) › AC-001 / TC-094: el personal marca «listo para recoger» y queda registrado el responsable
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — listo para recoger y consola (REQ-008) › AC-002 / TC-095: cliente y domiciliario no pueden marcar «listo para recoger»
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — listo para recoger y consola (REQ-008) › AC-003 / TC-096: la consola muestra solo pedidos sin repartidor del negocio y sus domiciliarios con la carga
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — asignación (REQ-008) › AC-004 / TC-097: con 1 aceptado, 1 recogido y 1 pendiente (carga 3 = tope) no asigna más
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — asignación (REQ-008) › AC-005 / TC-098: asigna en estado pendiente, sube la carga y avisa al domiciliario con aceptar y rechazar
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — asignación (REQ-008) › AC-007 / TC-100: aceptar dentro de los 3 minutos deja la asignación aceptada
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — asignación (REQ-008) › AC-008 / TC-101: rechazar libera el pedido, baja la carga y avisa a quien asignó
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — asignación (REQ-008) › AC-009 / TC-102: sin respuesta a los 3 minutos, la asignación expira a más tardar a las 10:04:00 y se avisa
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — asignación (REQ-008) › AC-018 / TC-109: aceptar a las 10:02:59 se registra
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-010 / TC-103: al pasar a no disponible libera lo no recogido y conserva lo recogido
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-011 / TC-104: el domiciliario ve los datos del cliente mientras el pedido está activo y deja de verlos al terminar
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-012 / TC-105: si cancelan un pedido asignado, sale de sus servicios, baja la carga y se le avisa
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-013 / TC-106: el domiciliario marca «recogido» sin compartir ubicación y queda registrado
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-014 / TC-107: un pedido «recogido» no se puede cancelar
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — disponibilidad, datos del cliente y recogida (REQ-009) › AC-017 / TC-108: con la asignación pendiente no puede marcar «recogido»
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — concurrencia (REQ-008) › AC-006 / TC-099: dos asignaciones simultáneas del mismo pedido dejan una sola
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+  ● despacho — reglas críticas › Reglas críticas / TC-110: los avisos al personal y los logs no exponen datos del cliente
+
+    Could not find a working container runtime strategy
+
+    [0m [90m 63 |[39m
+     [90m 64 |[39m [36mexport[39m [36masync[39m [36mfunction[39m levantarBase()[33m:[39m [33mPromise[39m[33m<[39m[33mEntorno[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 65 |[39m   [36mconst[39m contenedor [33m=[39m [36mawait[39m [36mnew[39m [33mPostgreSqlContainer[39m([32m'postgres:16-alpine'[39m)[33m.[39mstart()[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 66 |[39m   [36mconst[39m url [33m=[39m contenedor[33m.[39mgetConnectionUri()[33m;[39m
+     [90m 67 |[39m   [36mconst[39m raiz [33m=[39m path[33m.[39mresolve(__dirname[33m,[39m [32m'../../../..'[39m)[33m;[39m
+     [90m 68 |[39m   execSync([32m'npx prisma db push --skip-generate --accept-data-loss'[39m[33m,[39m {[0m
+
+      at getContainerRuntimeClient (../node_modules/testcontainers/src/container-runtime/clients/client.ts:63:9)
+      at PostgreSqlContainer.start (../node_modules/testcontainers/src/generic-container/generic-container.ts:86:20)
+      at PostgreSqlContainer.start (../node_modules/@testcontainers/postgresql/src/postgresql-container.ts:49:43)
+      at levantarBase (modulos/identidad/pruebas/apoyo.ts:65:22)
+      at Object.<anonymous> (modulos/despacho/pruebas/integracion.spec.ts:59:13)
+
+Test Suites: 2 failed, 2 total
+Tests:       21 failed, 21 total
+Snapshots:   0 total
+Time:        3.703 s, estimated 71 s
+Ran all test suites matching /src\\modulos\\despacho\\pruebas/i.

@@ -363,7 +363,7 @@ Origen del oráculo: CONFIRMADO (proyecto.json, datos sensibles; contexto 3.3)
 
 # Incremento 4 (pedidos de un domiciliario suspendido o eliminado)
 
-Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; pendientes de la aprobación de Camila.
+Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; aprobados por Camila el 2026-11-28.
 Alcance: SPEC-005/REQ-017 (AC-015, AC-016; RF-013, BR-010, CL-006) y SPEC-001/REQ-016 (AC-023, AC-024; RF-023, RF-024, CL-007). Decisiones: DEC-E31, DEC-E70, DEC-E83.
 
 Datos sintéticos: N1 con administrador A1, empleados E1 y E2 y domiciliario D1. Motivo «Ausencias sin aviso».

@@ -1,6 +1,6 @@
 # Casos de prueba: pedidos registrados por el negocio (SPEC-009/REQ-015)
 
-Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; pendientes de la aprobación de Camila.
+Diseñados por S2 (realizado por el asistente Claude Code) el 2026-11-28; aprobados por Camila el 2026-11-28.
 Alcance: SPEC-009/REQ-015 (AC-001 a AC-012; CL-001, CL-003; RF-010; RNF-002). Decisiones: DEC-E66, DEC-E67, DEC-E82, DEC-E87, DEC-E90 a DEC-E94, DEC-E107, DEC-E108, DEC-E118 a DEC-E121.
 
 Datos sintéticos comunes (N1 «Arepas de Prueba»):
