@@ -19,6 +19,24 @@ export function Mapa({ marcas, ruta }: { marcas: Marca[]; ruta?: [number, number
   const mapa = useRef<MapaMapbox | null>(null);
   const marcadores = useRef(new Map<string, Marker>());
   const [disponible, setDisponible] = useState(!!TOKEN_MAPBOX);
+  const [listo, setListo] = useState(false);
+  // El mapa se encuadra solo al abrirlo (o cuando aparece un punto nuevo); si la persona lo mueve o hace zoom, se respeta
+  // su vista aunque lleguen posiciones nuevas cada pocos segundos. El botón «Centrar» vuelve a encuadrar.
+  const encuadrados = useRef('');
+  const movidoPorPersona = useRef(false);
+  const marcasActuales = useRef(marcas);
+  marcasActuales.current = marcas;
+
+  const encuadrar = (m: MapaMapbox, lista: Marca[]) => {
+    if (!lista.length) return;
+    if (lista.length === 1) {
+      m.jumpTo({ center: [lista[0].lng, lista[0].lat], zoom: Math.max(m.getZoom(), 15) });
+      return;
+    }
+    const lngs = lista.map((x) => x.lng);
+    const lats = lista.map((x) => x.lat);
+    m.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], { padding: 60, maxZoom: 16, duration: 0 });
+  };
 
   // Crear el mapa una sola vez.
   useEffect(() => {
@@ -29,8 +47,16 @@ export function Mapa({ marcas, ruta }: { marcas: Marca[]; ruta?: [number, number
         await import('mapbox-gl/dist/mapbox-gl.css');
         if (cancelado || !contenedor.current) return;
         mapboxgl.accessToken = TOKEN_MAPBOX;
-        const centro = marcas[0] ?? { lat: 5.07, lng: -75.51 };
-        mapa.current = new mapboxgl.Map({ container: contenedor.current, style: 'mapbox://styles/mapbox/streets-v12', center: [centro.lng, centro.lat], zoom: 14 });
+        const centro = marcasActuales.current[0] ?? { lat: 5.07, lng: -75.51 };
+        const m = new mapboxgl.Map({ container: contenedor.current, style: 'mapbox://styles/mapbox/streets-v12', center: [centro.lng, centro.lat], zoom: 14 });
+        m.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
+        // Solo los gestos de la persona (arrastrar, pellizcar, rueda) cuentan como «movido»; los encuadres propios no.
+        const alMover = (e: { originalEvent?: unknown }) => { if (e.originalEvent) movidoPorPersona.current = true; };
+        m.on('dragstart', alMover);
+        m.on('zoomstart', alMover);
+        m.on('rotatestart', alMover);
+        mapa.current = m;
+        setListo(true);
       })
       .catch(() => setDisponible(false));
     return () => {
@@ -41,7 +67,7 @@ export function Mapa({ marcas, ruta }: { marcas: Marca[]; ruta?: [number, number
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Marcadores: se crean o se mueven cuando llegan posiciones nuevas.
+  // Marcadores: se crean o se mueven cuando llegan posiciones nuevas, sin cambiar la vista que eligió la persona.
   useEffect(() => {
     const m = mapa.current;
     if (!m) return;
@@ -56,13 +82,14 @@ export function Mapa({ marcas, ruta }: { marcas: Marca[]; ruta?: [number, number
           marcadores.current.set(x.id, nuevo);
         }
       }
-      if (marcas.length > 1) {
-        const lngs = marcas.map((x) => x.lng);
-        const lats = marcas.map((x) => x.lat);
-        m.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], { padding: 60, maxZoom: 16, duration: 0 });
-      }
+      // Se encuadra al abrir y cuando cambia qué puntos hay (por ejemplo, otro domiciliario sale en ruta), salvo que la
+      // persona ya haya movido el mapa. Que un punto cambie de posición no vuelve a encuadrar.
+      const ids = [...vigentes].sort().join('|');
+      if (ids !== encuadrados.current && (!encuadrados.current || !movidoPorPersona.current)) encuadrar(m, marcas);
+      encuadrados.current = ids;
     });
-  }, [marcas]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [marcas, listo]);
 
   // Ruta dibujada como una línea (RF-061).
   useEffect(() => {
@@ -79,10 +106,22 @@ export function Mapa({ marcas, ruta }: { marcas: Marca[]; ruta?: [number, number
     };
     if (m.isStyleLoaded()) dibujar();
     else m.once('load', dibujar);
-  }, [ruta]);
+  }, [ruta, listo]);
 
   if (!disponible) return null;
-  return <div ref={contenedor} className="mapa" role="img" aria-label="Mapa" />;
+  return (
+    <div className="mapa-envoltura">
+      <div ref={contenedor} className="mapa" aria-label="Mapa" />
+      {listo && marcas.length > 0 && (
+        <button
+          type="button" className="boton secundario mapa-centrar" data-testid="centrar-mapa"
+          onClick={() => { movidoPorPersona.current = false; if (mapa.current) encuadrar(mapa.current, marcas); }}
+        >
+          Centrar
+        </button>
+      )}
+    </div>
+  );
 }
 
 /**

@@ -33,6 +33,8 @@ h2 { font-size: 1rem; margin: 20px 0 8px; color: var(--tenue); text-transform: u
 .producto .datos { display: grid; gap: 2px; flex: 1; min-width: 0; }
 .producto .encabezado { display: flex; gap: 12px; align-items: center; }
 .mapa { width: 100%; height: 55vh; min-height: 280px; border-radius: 12px; overflow: hidden; margin: 8px 0; background: var(--fondo-2); }
+.mapa-envoltura { position: relative; }
+.mapa-centrar { position: absolute; left: 8px; bottom: 16px; z-index: 2; box-shadow: 0 1px 4px rgb(0 0 0 / 0.25); }
 .leyenda { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
 .leyenda li { padding: 8px 12px; border-radius: 10px; background: var(--fondo-2); }
 .aviso-rutas { font-size: 0.85rem; color: var(--tenue); padding: 8px 12px; border-left: 3px solid var(--acento); background: var(--fondo-2); border-radius: 6px; }
