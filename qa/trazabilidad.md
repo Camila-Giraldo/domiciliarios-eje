@@ -158,7 +158,7 @@ Formato del skill `matriz-de-trazabilidad`. S2 agrega AC y TC; S3 la ruta de la 
 | SPEC-006/REQ-011 | SPEC-006 | AC-062 | TC-152 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts y apps/miniapp/e2e/seguimiento.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-006/REQ-011 | SPEC-006 | AC-063 | TC-153 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-006/REQ-011 | SPEC-006 | AC-068 | TC-154 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts y apps/miniapp/e2e/seguimiento.spec.ts |  | verde (2026-11-28) |  |
-| SPEC-006/REQ-012 | SPEC-006 | AC-057 | TC-155 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
+| SPEC-006/REQ-012 | SPEC-006 | AC-057, AC-073 | TC-155 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) | AC-073 agregado a la matriz el 2026-12-03 (el caso y la prueba ya lo cubrían). |
 | SPEC-006/REQ-012 | SPEC-006 | AC-058 | TC-156 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-006/REQ-012 | SPEC-006 | AC-069 | TC-157 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |
 | SPEC-006/REQ-012 | SPEC-006 | AC-070 | TC-158 | apps/api/src/modulos/seguimiento/pruebas/incremento3.spec.ts |  | verde (2026-11-28) |  |

@@ -1,0 +1,33 @@
+PASS src/modulos/despacho/pruebas/integracion.spec.ts (111.892 s)
+PASS src/http/pruebas/http.spec.ts (112.134 s)
+PASS src/modulos/seguimiento/pruebas/incremento3.spec.ts (114.907 s)
+PASS src/modulos/reportes/pruebas/integracion.spec.ts (126.644 s)
+PASS src/modulos/identidad/pruebas/integracion.spec.ts (127.17 s)
+PASS src/modulos/pedidos-negocio/pruebas/integracion.spec.ts (131.792 s)
+PASS src/modulos/configuracion/pruebas/integracion.spec.ts (146.988 s)
+PASS src/modulos/pedidos/pruebas/integracion.spec.ts (150.088 s)
+PASS src/modulos/despacho/pruebas/desvinculacion.spec.ts (152.38 s)
+PASS src/modulos/privacidad/pruebas/integracion.spec.ts (155.231 s)
+PASS src/modulos/pedidos/pruebas/inventario.spec.ts (166.512 s)
+PASS src/modulos/seguimiento/pruebas/recorridos.spec.ts (48.177 s)
+PASS src/bot/pruebas/privacidad.spec.ts (66.475 s)
+PASS src/modulos/seguimiento/pruebas/confirmacion.spec.ts (62.449 s)
+PASS src/modulos/seguimiento/pruebas/integracion.spec.ts (77.73 s)
+PASS src/modulos/identidad/pruebas/personal.spec.ts (62.07 s)
+PASS src/bot/pruebas/incremento5.spec.ts (33.065 s)
+PASS src/bot/pruebas/incremento4.spec.ts (53.14 s)
+PASS src/modulos/catalogo/pruebas/inventario.spec.ts (51.031 s)
+PASS src/bot/pruebas/mejoras.spec.ts (49.414 s)
+PASS src/modulos/catalogo/pruebas/integracion.spec.ts (99.275 s)
+PASS src/bot/pruebas/seguimiento.spec.ts (56.836 s)
+PASS src/bot/pruebas/confirmacion.spec.ts (38.746 s)
+PASS src/modulos/identidad/pruebas/concurrencia.spec.ts (29.691 s)
+PASS src/bot/pruebas/inventario.spec.ts (30.505 s)
+PASS src/modulos/pedidos/pruebas/ver-estado.spec.ts (39.172 s)
+PASS src/bot/pruebas/bot.spec.ts (42.248 s)
+
+Test Suites: 27 passed, 27 total
+Tests:       306 passed, 306 total
+Snapshots:   0 total
+Time:        238.073 s
+Ran all test suites.

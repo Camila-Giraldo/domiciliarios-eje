@@ -1,0 +1,36 @@
+[WebServer] [plugin:vite:reporter] [plugin vite:reporter] 
+[WebServer] (!) C:/Users/User/Documents/Universidad/2026/SW3/domiciliarios-eje/apps/miniapp/src/mapa.tsx is dynamically imported by C:/Users/User/Documents/Universidad/2026/SW3/domiciliarios-eje/apps/miniapp/src/pantallas/Consultas.tsx, C:/Users/User/Documents/Universidad/2026/SW3/domiciliarios-eje/apps/miniapp/src/pantallas/RegistrarPedido.tsx but also statically imported by C:/Users/User/Documents/Universidad/2026/SW3/domiciliarios-eje/apps/miniapp/src/pantallas/Consultas.tsx, C:/Users/User/Documents/Universidad/2026/SW3/domiciliarios-eje/apps/miniapp/src/pantallas/Seguimiento.tsx, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Running 23 tests using 5 workers
+
+  ok  1 e2e\consultas.spec.ts:20:1 › TC-218: el empleado filtra el historial y ve la trazabilidad; no tiene pestaña de reportes (2.6s)
+  ok  6 e2e\consultas.spec.ts:57:1 › TC-219: el administrador ve los tres reportes de un rango de 3 días (318ms)
+  ok  3 e2e\inventario.spec.ts:10:1 › TC-235: el personal crea un producto con cantidad y la cambia con confirmación; ve disponibles y apartadas (3.0s)
+  ok  7 e2e\inventario.spec.ts:45:1 › TC-236: el cliente no puede pasar de las unidades disponibles (250ms)
+  ok  2 e2e\registro-pedido.spec.ts:26:1 › TC-185: registrar un pedido a domicilio exige el punto de entrega, muestra el total y confirma antes de guardar (3.8s)
+  ok  5 e2e\seguimiento.spec.ts:38:1 › TC-149: el cliente ve la posición del domiciliario y su punto de entrega, y se actualiza sola (5.7s)
+  ok  8 e2e\seguimiento.spec.ts:61:1 › TC-150: con el pedido entregado el mapa se inhabilita y se avisa que el servicio terminó (109ms)
+  ok  9 e2e\seguimiento.spec.ts:72:1 › TC-152: el administrador ve a sus domiciliarios en ruta en el monitoreo (119ms)
+  ok 10 e2e\seguimiento.spec.ts:89:1 › TC-154: el domiciliario ve la ruta hasta la entrega y el aviso de Mapbox sobre las indicaciones (169ms)
+  ok  4 e2e\miniapp.spec.ts:10:1 › fuera de Telegram pide abrirla desde el bot y no llama a la API (9.7s)
+  ok 11 e2e\miniapp.spec.ts:17:1 › el inicio de sesión envía el initData firmado y el negocio del enlace (133ms)
+  ok 12 e2e\miniapp.spec.ts:28:1 › abierta desde «Hacer un pedido» pide entrar como cliente; desde /catalogo, sin papel (personal) (254ms)
+  ok 13 e2e\miniapp.spec.ts:43:1 › el cliente arma el pedido y lo entrega al chat sin enviar ubicación; la Mini App se cierra (494ms)
+  ok 14 e2e\miniapp.spec.ts:85:1 › muestra la foto de los productos que la tienen, pedida con el token de sesión (191ms)
+  ok 15 e2e\miniapp.spec.ts:110:1 › DEC-E111: el personal sube una foto; se reduce a JPEG en el celular, se ve la vista previa y se confirma (250ms)
+  ok 16 e2e\miniapp.spec.ts:143:1 › una foto que no es imagen muestra el error y no se sube (165ms)
+  ok 17 e2e\miniapp.spec.ts:155:1 › con el negocio cerrado muestra el mensaje del backend y no deja continuar (158ms)
+  ok 18 e2e\miniapp.spec.ts:167:1 › un rechazo al entregar el pedido muestra el mensaje y no cierra la Mini App (295ms)
+  ok 19 e2e\miniapp.spec.ts:190:1 › con varios negocios pide elegir uno e inicia sesión con ese negocio (168ms)
+  ok 20 e2e\miniapp.spec.ts:210:1 › el personal cambia un precio con confirmación previa que muestra el precio actual y el nuevo (283ms)
+  ok 21 e2e\miniapp.spec.ts:235:1 › el personal marca un producto agotado; cancelar la confirmación no cambia nada (339ms)
+  ok 22 e2e\miniapp.spec.ts:258:1 › el personal crea una categoría y un producto; un nombre repetido muestra el mensaje del backend (379ms)
+  ok 23 e2e\miniapp.spec.ts:286:1 › el domiciliario ve que sus servicios están en el chat (103ms)
+
+  23 passed (22.6s)
