@@ -1,6 +1,6 @@
 # 4. Evidencias de uso de los agentes de IA
 
-Registro completo: `docs/evidencias-ia.md` (129 filas, del 2026-11-19 al 2026-12-03). Cada fila dice **agente, modelo,
+Registro completo: `docs/evidencias-ia.md` (130 filas, del 2026-11-19 al 2026-12-03). Cada fila dice **agente, modelo,
 tarea, contexto suministrado, resultado y validación de la estudiante**, como pide el enunciado. Las salidas de cada
 agente se guardan por estado y versión en `agentes-ia/salidas/`.
 
@@ -18,7 +18,7 @@ archivos, `herramientas.py`, con una política fija de rutas y comandos.
 | `architecture-agent` | ARQ con drivers, alternativas y ADR; corte técnico del MVP | 5 ejecuciones: ARQ-001 v1 a v2.1 y corte del MVP |
 | `qa-s1-revisor-spec` | Revisión estática de cada SPEC | 4 intentos con el kit (ver 4.3) |
 | `backend-servicios-api` | Implementación hasta verde | 2 intentos con el kit (ver 4.3) |
-| Asistente Claude Code | Ejecutar los agentes, revisar sus salidas, aplicar correcciones elegidas, y hacer S1–S3 y B1–B4 con los prompts y skills de esos agentes | 51 filas, todas con la decisión de la estudiante |
+| Asistente Claude Code | Ejecutar los agentes, revisar sus salidas, aplicar correcciones elegidas, y hacer S1–S3 y B1–B4 con los prompts y skills de esos agentes | 52 filas, todas con la decisión de la estudiante |
 
 Modelos usados: Gemini 3.5 y 3.7 Flash para HU, SPEC y ARQ; modelos gratuitos de Groq y OpenRouter en los intentos de
 S1 y B1; Claude Code como asistente. 25 filas son aprobaciones de la estudiante sin modelo (la versión se congela tal

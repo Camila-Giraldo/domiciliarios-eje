@@ -35,7 +35,15 @@ test('cliente: catálogo y carrito', async ({ page }) => {
   // Fuera del horario del negocio no se puede continuar (SPEC-004 RF-007): entonces no hay pantalla de entrega.
   if (await page.getByTestId('continuar').isEnabled()) {
     await page.getByTestId('continuar').click();
-    await page.getByTestId('zona').waitFor();
+    // Se llena el formulario para mostrar el total con el domicilio, pero no se pulsa «Continuar en el chat».
+    const zona = page.getByTestId('zona');
+    await zona.waitFor();
+    await zona.selectOption({ index: 1 });
+    await page.getByTestId('totales').waitFor();
+    await page.getByTestId('direccion').fill('Calle 10 # 12-25');
+    await page.getByTestId('referencias').fill('Casa de rejas blancas');
+    await page.getByTestId('pago').selectOption({ index: 1 });
+    await page.getByRole('heading', { name: 'Entrega' }).click(); // quita el foco del último campo
     await foto(page, 'miniapp-03-entrega-cliente');
   }
 });

@@ -12,7 +12,8 @@ la sustentación de 15 minutos.
 - Pantalla del computador con Telegram Desktop o Telegram Web y la Mini App.
 - Negocio abierto en el horario de la demostración (`/horario todos 07:00-22:00` si hace falta) y productos con
   unidades disponibles.
-- Plan B si falla la red: los pantallazos de `docs/entrega/img/` y las pruebas automatizadas (`npx jest`).
+- Plan B si falla la red: los pantallazos de `docs/entrega/img/` (incluye la simulación del pedido en camino por
+  Manizales) y las pruebas automatizadas (`npx jest`).
 
 ## 8.2. Recorrido
 

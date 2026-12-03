@@ -2,7 +2,9 @@
 
 Todo se usa desde Telegram, en el chat con el bot **@domi_eje_bot**. Las pantallas más visuales (catálogo con fotos,
 mapa, historial y reportes) abren la **Mini App** dentro del mismo Telegram, con un botón del chat. Los pantallazos son
-del sistema publicado, con datos de prueba del negocio «Tienda Tres Esquinas».
+del sistema publicado, con datos de prueba del negocio «Tienda Tres Esquinas». Los mapas con un pedido en camino por
+Manizales (Caldas) están marcados como **simulación**: son la Mini App real con el mapa real de Mapbox, pero con datos
+de ejemplo en lugar de un domiciliario en la calle (`apps/miniapp/captura/simulacion.spec.ts`).
 
 En cualquier momento:
 
@@ -28,17 +30,19 @@ En cualquier momento:
 4. Vuelve al chat y envía el **pin de ubicación** del punto de entrega. El bot muestra el total y pide confirmar.
 5. Recibirás un aviso cuando el negocio confirme o rechace el pedido, y en cada cambio de estado.
 
-| Catálogo del cliente | Carrito |
-|---|---|
-| ![Catálogo](img/miniapp-01-catalogo-cliente.png) | ![Carrito](img/miniapp-02-carrito-cliente.png) |
+| Catálogo del cliente | Carrito | Datos de entrega |
+|---|---|---|
+| ![Catálogo](img/miniapp-01-catalogo-cliente.png) | ![Carrito](img/miniapp-02-carrito-cliente.png) | ![Entrega](img/miniapp-03-entrega-cliente.png) |
 
 Fuera del horario el negocio no recibe pedidos; el bot y la Mini App lo avisan con el horario del día:
 
 ![Negocio cerrado](img/bot-06-pedir-cerrado.jpg)
 
 **Seguir la entrega.** Cuando el pedido sale, el aviso «en camino» trae **Ver en el mapa**: el mapa muestra al
-domiciliario, el punto de entrega y la ruta. Puedes mover el mapa y hacer zoom; **Centrar** vuelve a encuadrarlo. En
-el chat también ves la ubicación en vivo del domiciliario.
+domiciliario y tu punto de entrega, con la hora de la última posición. Puedes mover el mapa y hacer zoom; **Centrar**
+vuelve a encuadrarlo. En el chat también ves la ubicación en vivo del domiciliario.
+
+![Pedido en camino (simulación en Manizales)](img/miniapp-12-en-camino-cliente.png)
 
 **Consultar el estado.** `/ver_estado` (si el negocio lo activó) o `/mis_pedidos`.
 
@@ -46,6 +50,9 @@ el chat también ves la ubicación en vivo del domiciliario.
 
 **Confirmar que lo recibiste.** Al entregar, el bot pregunta «¿Lo recibiste?» con lo que se cobró. Toca **Sí, lo
 recibí** o **No lo recibí**; si no lo recibiste, el negocio recibe el aviso para resolverlo contigo. Tienes 24 horas.
+El pantallazo es un pedido real de prueba: recogido, en camino con la ubicación en vivo, entregado y confirmado.
+
+![En camino y confirmación de recibido](img/bot-09-en-camino-y-recibido.jpg)
 
 **Cancelar.** Desde el pedido, **Cancelar pedido**, mientras no lo haya recogido el domiciliario.
 
@@ -107,7 +114,9 @@ guarda 30 días). `/reportes` (solo administrador): pedidos por estado, domicili
 
 **Domiciliarios en ruta.** En `/despacho`, **Mapa de domiciliarios** muestra a todos los que van en camino.
 
-![Monitoreo](img/miniapp-11-monitoreo.png)
+| Sin domiciliarios en ruta (sistema publicado) | Dos en ruta (simulación en Manizales) |
+|---|---|
+| ![Monitoreo](img/miniapp-11-monitoreo.png) | ![Monitoreo simulado](img/miniapp-14-monitoreo-simulado.png) |
 
 ## 6.4. Empleado o vendedor
 
@@ -125,6 +134,11 @@ configuración ni el personal.
 6. Al entregar: **Entregado** y confirma el cobro; o **Novedad** (cliente ausente, dirección no encontrada, cliente
    rechaza el pedido u otro motivo).
 7. `/servicios` muestra tus pedidos a cargo.
+
+Al salir «en camino», el bot te da el botón **Ver ruta en el mapa**: abre la Mini App con la ruta trazada hasta el punto de entrega, la distancia y el
+tiempo aproximado, y el aviso de respetar las normas de tránsito.
+
+![Ruta del domiciliario (simulación en Manizales)](img/miniapp-13-ruta-domiciliario.png)
 
 Si dejas de compartir la ubicación más de 2 minutos, el negocio recibe un aviso y el bot te pide reactivarla.
 

@@ -26,7 +26,7 @@ domiciliarios-eje/
         ├── src/pantallas/      PedidoCliente, GestionCatalogo, RegistrarPedido, Seguimiento, Consultas
         ├── src/api.ts          cliente tipado de la API
         ├── e2e/                pruebas Playwright con Telegram y la API simulados
-        └── captura/            script de pantallazos para esta documentación (no es parte de la suite)
+        └── captura/            pantallazos para esta documentación: reales y simulación del mapa (no es parte de la suite)
 ```
 
 ## 7.2. Requisitos

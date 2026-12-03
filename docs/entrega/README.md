@@ -14,7 +14,7 @@ tiempo real y el cliente sigue la entrega en un mapa y confirma que la recibió.
 | Especificación funcional y criterios de aceptación | [01-especificacion-funcional.md](01-especificacion-funcional.md) | `agentes-ia/salidas/specification-agent/aprobadas/` (9 SPEC), `docs/mvp.md`, `docs/historias/` |
 | Especificación técnica y arquitectura | [02-arquitectura.md](02-arquitectura.md) | `agentes-ia/salidas/architecture-agent/aprobadas/ARQ-001_v2.1.md`, `docs/arquitectura/propuesta-tecnologica.md` |
 | Modelo de datos y componentes | [03-modelo-de-datos-y-componentes.md](03-modelo-de-datos-y-componentes.md) | `apps/api/prisma/schema.prisma`, `apps/api/src/`, `apps/miniapp/src/` |
-| Evidencias de uso de los agentes | [04-evidencias-agentes.md](04-evidencias-agentes.md) | `docs/evidencias-ia.md` (129 filas), `agentes-ia/` |
+| Evidencias de uso de los agentes | [04-evidencias-agentes.md](04-evidencias-agentes.md) | `docs/evidencias-ia.md` (130 filas), `agentes-ia/` |
 | Código fuente organizado y ejecutable | [07-documentacion-tecnica.md](07-documentacion-tecnica.md) | `apps/api` (NestJS + grammY + Prisma), `apps/miniapp` (React + Vite) |
 | Plan y evidencias de pruebas funcionales | [05-plan-y-evidencias-de-pruebas.md](05-plan-y-evidencias-de-pruebas.md) | `qa/casos/`, `qa/trazabilidad.md`, `qa/ejecuciones/`, `qa/revision/` |
 | Manual breve de uso | [06-manual-de-uso.md](06-manual-de-uso.md) | `docs/entrega/img/` (pantallazos reales) |
@@ -40,4 +40,4 @@ Cada documento tiene su versión en PDF en `docs/entrega/pdf/`.
 | Requisitos del MVP | 29 (REQ-001 a REQ-029) en 7 incrementos |
 | Casos de prueba diseñados | 244 (TC-001 a TC-244), todos en verde |
 | Pruebas automatizadas | 306 de API (Jest + Testcontainers) y 23 de la Mini App (Playwright) |
-| Filas de evidencia de uso de agentes | 129 |
+| Filas de evidencia de uso de agentes | 130 |
